@@ -1,0 +1,11 @@
+# Laman nazieraaziz.com dibina oleh GitHub Pages (Jekyll).
+# Menu: _data/menu.yml · Kepala/kaki halaman: _includes/ · Templat: _layouts/default.html
+# Kandungan yang dikemas kini melalui Pages CMS kekal dalam folder data/ (JSON).
+title: Naziera Aziz
+url: https://nazieraaziz.com
+markdown: kramdown
+exclude:
+  - scripts
+  - README.md
+  - Gemfile
+  - Gemfile.lock

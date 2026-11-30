@@ -1,0 +1,25 @@
+# Menu utama laman. Ubah di sini sahaja: semua halaman guna senarai ini.
+- id: tentang
+  url: /tentang/
+  ms: Tentang
+  en: About
+- id: advokasi
+  url: /advokasi/
+  ms: Advokasi
+  en: Advocacy
+- id: kajian
+  url: /kajian/
+  ms: Kajian
+  en: Research
+- id: hab
+  url: /hab-ibu-bapa/
+  ms: Hab Ibu Bapa
+  en: Parent Hub
+- id: sumber
+  url: /sumber/
+  ms: Sumber
+  en: Resources
+- id: kerjasama
+  url: /kerjasama/
+  ms: Kerjasama
+  en: Collaborate

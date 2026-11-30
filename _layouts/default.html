@@ -1,0 +1,14 @@
+{%- if page.halaman == 'utama' -%}{%- assign judul = 'Naziera Aziz' -%}{%- assign judul_en = 'Naziera Aziz' -%}
+{%- else -%}{%- assign judul = page.title_ms | append: ' | Naziera Aziz' -%}{%- assign judul_en = page.title_en | append: ' | Naziera Aziz' -%}{%- endif -%}
+<!doctype html>
+<html lang="ms" data-lang="ms" data-page="{{ page.halaman }}" data-title-ms="{{ judul | escape }}" data-title-en="{{ judul_en | escape }}">
+<head>
+{% include head.html %}
+</head>
+<body>
+
+{% include header.html %}
+{{ content }}
+{% include footer.html %}
+</body>
+</html>
