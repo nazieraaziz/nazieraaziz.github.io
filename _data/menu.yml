@@ -3,23 +3,35 @@
   url: /tentang/
   ms: Tentang
   en: About
+  ket_ms: "Profil & pendidikan"
+  ket_en: "Profile & education"
 - id: advokasi
   url: /advokasi/
   ms: Advokasi
   en: Advocacy
+  ket_ms: "Komuniti & penulisan"
+  ket_en: "Community & writing"
 - id: kajian
   url: /kajian/
   ms: Kajian
   en: Research
+  ket_ms: "Kajian & penerbitan"
+  ket_en: "Research & publications"
 - id: hab
   url: /hab-ibu-bapa/
   ms: Hab Ibu Bapa
   en: Parent Hub
+  ket_ms: "Panduan untuk ibu bapa"
+  ket_en: "Guides for parents"
 - id: sumber
   url: /sumber/
   ms: Sumber
   en: Resources
+  ket_ms: "Bahan pendidikan"
+  ket_en: "Learning materials"
 - id: kerjasama
   url: /kerjasama/
   ms: Kerjasama
   en: Collaborate
+  ket_ms: "Ceramah & projek"
+  ket_en: "Speaking & projects"
