@@ -135,11 +135,11 @@ body.menu-open { overflow: hidden; }
 .byline strong { font: 600 1.125rem/1.3 var(--body); color: var(--ink); }
 .byline > span { color: var(--muted); font-size: .98rem; line-height: 1.5; }
 .lede { font-size: 1.1875rem; line-height: 1.65; max-width: 34rem; }
-.portrait { margin: 0; min-width: 0; }
-.portrait .frame { position: relative; padding: 0 0 20px 20px; }
-.portrait .frame::before { content: ""; position: absolute; inset: 20px 20px 0 0; background: var(--blush); border-radius: var(--r-m); }
-.portrait img { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-m); }
-.portrait figcaption { margin-top: .75rem; padding-left: 20px; font-size: .875rem; color: var(--muted); }
+.emblem { background: var(--blush); border-radius: var(--r-m); padding: clamp(2rem, 4vw, 3rem); display: grid; gap: 1.75rem; align-content: center; min-width: 0; }
+.emblem svg { width: 96px; height: auto; color: var(--head); }
+.emblem-q { font: italic 400 clamp(1.5rem, 2.4vw, 2rem)/1.3 var(--display); color: var(--head); }
+.emblem-w { list-style: none; margin: 0; padding: 1.25rem 0 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: .25rem .5rem; font: 600 .75rem/1.3 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.emblem-w li + li::before { content: "→"; margin-right: .5rem; color: var(--accent); letter-spacing: 0; }
 .facts { border-top: 1px solid var(--line); margin-top: clamp(3rem, 5vw, 4.5rem); padding-top: 2rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
 .facts div { display: grid; gap: .25rem; align-content: start; }
 .facts strong { font: 400 clamp(1.75rem, 3vw, 2.5rem)/1.1 var(--display); color: var(--head); }
@@ -296,9 +296,6 @@ section.block .sect-h { font-size: clamp(2.5rem, 5vw, 3.5rem); line-height: 1.08
 .contact .label { font-size: .8125rem; font-weight: 600; color: var(--muted); }
 .contact .value { font-weight: 600; color: var(--head); overflow-wrap: anywhere; }
 
-.foto { margin: .5rem 0; display: grid; gap: .75rem; }
-.foto img { display: block; width: 100%; height: auto; border-radius: var(--r-m); }
-.foto figcaption { font-size: .875rem; color: var(--muted); }
 
 /* Latest activities list (Advokasi) */
 .latest-list { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line); }
