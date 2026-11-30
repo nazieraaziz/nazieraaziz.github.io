@@ -451,3 +451,8 @@ nav a[aria-current="page"] { color: var(--accent); text-decoration: underline; t
 .ig-themes li > span { color: var(--muted); font-size: 0.9375rem; }
 .ig-method ul { margin: 0.5rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.25rem; font-size: 0.9375rem; }
 .ig .content a:not(.more-link) { color: var(--accent); }
+
+/* Tentang: family photo after the bio. */
+.foto { margin: 0; display: grid; gap: 0.5rem; }
+.foto img { width: 100%; height: auto; border-radius: 22px; }
+.foto figcaption { font-size: 0.875rem; color: var(--muted); }
