@@ -398,3 +398,54 @@
     })
     .catch(() => {});
 })();
+
+/* Phone and tablet menu: the "Menu" button opens a full-screen list under the header. */
+(function () {
+  const btn = document.querySelector('.menu-btn'), drawer = document.getElementById('drawer'), head = document.querySelector('.site-head');
+  if (!btn || !drawer || !head) return;
+  const setOpen = open => {
+    if (open) document.documentElement.style.setProperty('--head-h', Math.round(head.getBoundingClientRect().bottom) + 'px');
+    drawer.hidden = !open; btn.setAttribute('aria-expanded', String(open)); document.body.classList.toggle('menu-open', open);
+  };
+  btn.addEventListener('click', () => setOpen(drawer.hidden));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) { setOpen(false); btn.focus(); } });
+  window.addEventListener('resize', () => { if (!drawer.hidden && window.innerWidth > 1020) setOpen(false); });
+})();
+
+/* Utama: "Penulisan & aktiviti terpilih" adds the newest posts that have a picture (data/aktiviti.json) after the fixed article card. */
+(function () {
+  const list = document.querySelector('[data-pilihan]');
+  if (!list) return;
+  const n = +list.dataset.pilihan || 2;
+  const skip = (list.dataset.skip || '').split(',').filter(Boolean);
+  const lang = () => document.documentElement.dataset.lang === 'en' ? 'en' : 'ms';
+  const pick = (p, k) => (lang() === 'en' && p[k + '_en'] && String(p[k + '_en']).trim()) ? p[k + '_en'] : (p[k] || '');
+  const imgs = p => (Array.isArray(p.gambar) ? p.gambar : (p.gambar ? [p.gambar] : [])).filter(x => typeof x === 'string' && x.trim());
+  const slug = p => 'aktiviti-' + (String(p.tarikh || '').slice(0, 10) + '-' + String(p.tajuk || ''))
+    .normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
+  let posts = [], made = [];
+  function render() {
+    made.forEach(li => li.remove());
+    const fmt = new Intl.DateTimeFormat(lang() === 'en' ? 'en-GB' : 'ms-MY', { day: 'numeric', month: 'long', year: 'numeric' });
+    made = posts.slice(0, n).map(p => {
+      const li = document.createElement('li'), a = document.createElement('a'), th = document.createElement('div'), im = document.createElement('img');
+      const tag = document.createElement('span'), h = document.createElement('h3'), t = document.createElement('time');
+      li.className = 'h-post'; a.href = '/aktiviti/#' + slug(p); th.className = 'thumb';
+      im.src = imgs(p)[0]; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; th.append(im);
+      tag.className = 'tag'; tag.textContent = lang() === 'en' ? 'Activity' : 'Aktiviti';
+      h.textContent = pick(p, 'tajuk');
+      const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(p.tarikh || ''));
+      if (m) { t.dateTime = m[0]; t.textContent = fmt.format(new Date(+m[1], m[2] - 1, +m[3])); }
+      a.append(th, tag, h, t); li.append(a); list.append(li); return li;
+    });
+  }
+  document.addEventListener('langchange', () => { if (posts.length) render(); });
+  fetch('/data/aktiviti.json', { cache: 'no-cache' })
+    .then(r => r.ok ? r.json() : [])
+    .then(d => {
+      posts = (Array.isArray(d) ? d : []).filter(p => p && p.tajuk && imgs(p).length && !imgs(p).some(x => skip.includes(x)))
+        .sort((a, b) => String(b.tarikh || '').localeCompare(String(a.tarikh || '')));
+      if (posts.length) render();
+    })
+    .catch(() => {});
+})();

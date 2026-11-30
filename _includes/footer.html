@@ -1,6 +1,32 @@
-<footer>
+<footer class="site-foot">
   <div class="wrap">
-    <span class="nd"><svg viewBox="0 0 200 110" aria-hidden="true" focusable="false"><defs><linearGradient id="g-foot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--s1)"/><stop offset=".2" stop-color="var(--s2)"/><stop offset=".4" stop-color="var(--s3)"/><stop offset=".6" stop-color="var(--s4)"/><stop offset=".8" stop-color="var(--s5)"/><stop offset="1" stop-color="var(--s6)"/></linearGradient></defs><path d="M100 55C125 15 180 15 180 55S125 95 100 55 20 95 20 55 75 15 100 55Z" fill="none" stroke="url(#g-foot)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="ms">Simbol infiniti pelbagai warna mewakili neurodiversiti: spektrum autisme yang luas dan setiap insan yang unik.</span><span class="en">The multicoloured infinity symbol stands for neurodiversity: the wide autism spectrum and every unique person on it.</span></span></span>
-    <span><span class="ms">Daripada Pengalaman Peribadi kepada Ilmu, Advokasi dan Pemerkasaan.</span><span class="en">From Personal Experience to Knowledge, Advocacy and Empowerment.</span><br>© 2026 Naziera Aziz · Malaysia</span>
+    <div class="foot-grid">
+      <div>
+        <a class="mark" href="/"><svg viewBox="0 0 200 110" aria-hidden="true" focusable="false"><path d="M100 55C125 15 180 15 180 55S125 95 100 55 20 95 20 55 75 15 100 55Z" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg>Naziera Aziz</a>
+        <p class="stmt"><span class="ms">Daripada pengalaman peribadi kepada ilmu, advokasi dan pemerkasaan.</span><span class="en">From personal experience to knowledge, advocacy and empowerment.</span></p>
+      </div>
+      <div>
+        <h2><span class="ms">Laman</span><span class="en">Pages</span></h2>
+        <ul>
+{%- for t in site.data.menu %}
+          <li><a href="{{ t.url }}"><span class="ms">{{ t.ms }}</span><span class="en">{{ t.en }}</span></a></li>
+{%- endfor %}
+        </ul>
+      </div>
+      <div>
+        <h2><span class="ms">Lagi</span><span class="en">More</span></h2>
+        <ul>
+          <li><a href="/aktiviti/"><span class="ms">Aktiviti terkini</span><span class="en">Latest activities</span></a></li>
+          <li><a href="/soal-jawab/"><span class="ms">Soal Jawab</span><span class="en">Q&amp;A</span></a></li>
+          <li><a href="/kedai/"><span class="ms">Kedai</span><span class="en">Shop</span></a></li>
+          <li><a href="https://www.linkedin.com/in/nazieraaziz/" rel="noopener">LinkedIn</a></li>
+          <li><a href="mailto:nazieraaziz92@gmail.com">nazieraaziz92@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Naziera Aziz · Malaysia</span>
+      <span><span class="ms">Simbol infiniti melambangkan neurodiversiti: spektrum autisme yang luas dan setiap insan yang unik.</span><span class="en">The infinity symbol stands for neurodiversity: the wide autism spectrum and every unique person on it.</span></span>
+    </div>
   </div>
 </footer>

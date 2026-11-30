@@ -1,7 +1,7 @@
-<header>
-  <div class="band" aria-hidden="true"></div>
+{%- capture infiniti -%}<svg viewBox="0 0 200 110" aria-hidden="true" focusable="false"><path d="M100 55C125 15 180 15 180 55S125 95 100 55 20 95 20 55 75 15 100 55Z" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcapture -%}
+<header class="site-head">
   <div class="wrap">
-    <a class="mark" href="/"><svg viewBox="0 0 200 110" aria-hidden="true" focusable="false"><defs><linearGradient id="g-mark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--s1)"/><stop offset=".2" stop-color="var(--s2)"/><stop offset=".4" stop-color="var(--s3)"/><stop offset=".6" stop-color="var(--s4)"/><stop offset=".8" stop-color="var(--s5)"/><stop offset="1" stop-color="var(--s6)"/></linearGradient></defs><path d="M100 55C125 15 180 15 180 55S125 95 100 55 20 95 20 55 75 15 100 55Z" fill="none" stroke="url(#g-mark)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg>Naziera Aziz</a>
+    <a class="mark" href="/">{{ infiniti }}Naziera Aziz</a>
     <div class="head-right">
       <nav aria-label="Sections">
         <ul>
@@ -13,6 +13,30 @@
       <div class="lang" role="group" aria-label="Language / Bahasa">
         <button type="button" id="lang-ms" data-set="ms" aria-pressed="true">BM</button>
         <button type="button" id="lang-en" data-set="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="drawer">
+      <svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      <span class="ms">Menu</span><span class="en">Menu</span>
+    </button>
+  </div>
+  <div class="drawer" id="drawer" hidden>
+    <div class="wrap">
+      <nav aria-label="Menu">
+        <ul>
+{%- for t in site.data.menu %}
+          <li><a href="{{ t.url }}"{% if page.tiang == t.id %} aria-current="page"{% endif %}><span><span class="ms">{{ t.ms }}</span><span class="en">{{ t.en }}</span></span><small><span class="ms">{{ t.ket_ms }}</span><span class="en">{{ t.ket_en }}</span></small></a></li>
+{%- endfor %}
+        </ul>
+      </nav>
+      <p class="drawer-more"><a href="/aktiviti/"><span class="ms">Aktiviti</span><span class="en">Activities</span></a><a href="/soal-jawab/"><span class="ms">Soal Jawab</span><span class="en">Q&amp;A</span></a><a href="/kedai/"><span class="ms">Kedai</span><span class="en">Shop</span></a></p>
+      <div class="drawer-foot">
+        <div class="lang" role="group" aria-label="Language / Bahasa">
+          <button type="button" data-set="ms" aria-pressed="true">BM</button>
+          <button type="button" data-set="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="btn btn-primary" href="/kerjasama/"><span class="ms">Hubungi</span><span class="en">Get in touch</span></a>
       </div>
     </div>
   </div>
