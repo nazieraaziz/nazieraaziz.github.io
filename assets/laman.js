@@ -1,0 +1,367 @@
+/* Shared script for every page of nazieraaziz.com. Each part only runs on the page that has its elements. */
+
+/* Old single-page links (nazieraaziz.com/#kedai, shared #aktiviti-... or #soalan-... links) now live on their own pages. */
+(function () {
+  if (document.documentElement.dataset.page !== 'utama') return;
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (!id) return;
+  const pages = { about: '/tentang/', research: '/kajian/', education: '/pendidikan/', aktiviti: '/aktiviti/', kedai: '/kedai/', soaljawab: '/soal-jawab/', contact: '/hubungi/' };
+  if (pages[id]) location.replace(pages[id]);
+  else if (id.startsWith('aktiviti-')) location.replace('/aktiviti/' + location.hash);
+  else if (id.startsWith('soalan-')) location.replace('/soal-jawab/' + location.hash);
+})();
+
+(function () {
+  const root = document.documentElement;
+  function setLang(l) {
+    root.dataset.lang = l; root.lang = l;
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.set === l)));
+    try { localStorage.setItem('lang', l); } catch (e) {}
+    const t = root.dataset['title' + (l === 'en' ? 'En' : 'Ms')]; if (t) document.title = t;
+    document.dispatchEvent(new CustomEvent('langchange'));
+  }
+  let saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  setLang(saved === 'en' ? 'en' : 'ms');
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.set)));
+})();
+
+/* Aktiviti Terkini: reads data/aktiviti.json (written by Pages CMS) and renders newest first. */
+(function () {
+  const list = document.getElementById('posts');
+  if (!list) return;
+  const moreBtn = document.getElementById('posts-more');
+  const PAGE = 6;
+  let posts = [], shown = PAGE;
+
+  const lang = () => document.documentElement.dataset.lang === 'en' ? 'en' : 'ms';
+  const pick = (p, k) => (lang() === 'en' && p[k + '_en'] && String(p[k + '_en']).trim()) ? p[k + '_en'] : (p[k] || '');
+  const toDate = v => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(v || '')); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; };
+  const imgs = p => (Array.isArray(p.gambar) ? p.gambar : (p.gambar ? [p.gambar] : [])).filter(x => typeof x === 'string' && x.trim());
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+  function img(src, alt, eager) {
+    const i = el('img'); i.src = src; i.alt = alt; i.decoding = 'async'; if (!eager) i.loading = 'lazy'; return i;
+  }
+
+  // Each post gets a stable anchor (/aktiviti/#aktiviti-<tarikh>-<tajuk>) so a shared link opens that post.
+  const slug = p => 'aktiviti-' + (String(p.tarikh || '').slice(0, 10) + '-' + String(p.tajuk || ''))
+    .normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
+  const SITE = 'https://nazieraaziz.com/aktiviti/';
+  const ICONS = {
+    whatsapp: '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/>',
+    facebook: '<path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12Z"/>',
+    threads: '<path d="M16.7 11.1a7 7 0 0 0-.3-.1c-.2-3-1.8-4.7-4.6-4.7-1.7 0-3.1.7-3.9 2l1.5 1c.6-.9 1.6-1.1 2.4-1.1 1 0 1.7.3 2.2.9.3.4.6 1 .7 1.7a12 12 0 0 0-2.7-.1c-2.7.2-4.4 1.7-4.3 3.9.1 1.1.6 2 1.5 2.6.8.5 1.8.8 2.9.7 1.4-.1 2.5-.6 3.3-1.6.6-.7.9-1.7 1.1-2.9.7.4 1.100 1 1.4 1.6.5 1.1.5 2.8-.9 4.2-1.2 1.2-2.7 1.7-4.9 1.800-2.5 0-4.3-.8-5.5-2.3-1.1-1.4-1.7-3.4-1.7-6s.6-4.6 1.7-6c1.2-1.5 3-2.3 5.5-2.300s4.4.8 5.6 2.3c.6.7 1 1.7 1.3 2.8l1.8-.5c-.4-1.4-.9-2.6-1.7-3.6C17.6 2.1 15.2 1 12 1 8.9 1 6.5 2 4.9 4 3.500 5.8 2.8 8.3 2.8 11.4s.7 5.6 2.1 7.4C6.5 20.8 8.9 21.8 12 21.8c2.8 0 4.7-.7 6.3-2.3 2.1-2.1 2-4.7 1.3-6.3a5 5 0 0 0-2.9-2.1Zm-4.8 4.5c-1.1.1-2.3-.4-2.4-1.5 0-.8.6-1.7 2.5-1.8h.6c.7 0 1.3.1 1.9.2-.2 2.7-1.5 3-2.6 3.1Z"/>',
+    x: '<path d="M17.8 2.5h3.1l-6.8 7.7 8 10.6h-6.2l-4.9-6.4-5.6 6.4H2.3l7.2-8.3L1.8 2.5h6.4l4.4 5.9 5.2-5.9Zm-1.1 16.5h1.7L7.4 4.3H5.6L16.7 19Z"/>',
+    telegram: '<path d="M21.9 4.3 18.8 19c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.100c-.3.3-.5.5-1 .5l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L7 13l-4.6-1.4c-1-.3-1-1 .2-1.5l17.9-6.9c.8-.3 1.6.2 1.4 1.1Z"/>',
+    linkedin: '<path d="M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2ZM8 19H5V9.5h3V19ZM6.5 8.2a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.500ZM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5S12.7 13 12.7 14.3V19h-3V9.5h2.8v1.3c.4-.8 1.4-1.5 2.9-1.5 3 0 3.6 2 3.6 4.6V19Z"/>',
+    link: '<path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a1 1 0 1 1 1.4 1.4L12 13.4a1 1 0 0 1-1.4 0Zm-2.1 6.4a4.6 4.6 0 0 1-3.3-7.9l2.1-2.1a1 1 0 0 1 1.4 1.4l-2.1 2.1a2.6 2.6 0 0 0 3.7 3.7l2.1-2.1a1 1 0 0 1 1.4 1.4l-2.1 2.1a4.6 4.6 0 0 1-3.2 1.4Zm7.4-6.7a1 1 0 0 1-.7-1.7l2.1-2.1a2.6 2.6 0 0 0-3.7-3.7l-2.1 2.1a1 1 0 0 1-1.4-1.4l2.1-2.1a4.6 4.6 0 0 1 6.5 6.5l-2.1 2.1a1 1 0 0 1-.7.3Z"/>',
+    share: '<path d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 3.3L15 17a3 3 0 1 0 3-1Z"/>'
+  };
+  const icon = k => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + ICONS[k] + '</svg>';
+
+  function shareBox(p, title) {
+    const url = SITE + '#' + slug(p);
+    const msg = title + ' | Naziera Aziz';
+    const u = encodeURIComponent(url), t = encodeURIComponent(msg), tu = encodeURIComponent(msg + '\n' + url);
+    const en = lang() === 'en';
+    const box = el('div', 'share');
+    box.append(el('span', 'share-label', en ? 'Share this activity' : 'Kongsi aktiviti ini'));
+    const row = el('div', 'share-row');
+    const link = (k, label, href) => {
+      const a = el('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener';
+      a.innerHTML = icon(k); a.append(label);
+      a.setAttribute('aria-label', (en ? 'Share on ' : 'Kongsi di ') + label);
+      row.append(a);
+    };
+    if (navigator.share) {
+      const b = el('button'); b.type = 'button'; b.innerHTML = icon('share'); b.append(en ? 'Share…' : 'Kongsi…');
+      b.addEventListener('click', () => navigator.share({ title: msg, text: msg, url }).catch(() => {}));
+      row.append(b);
+    }
+    link('whatsapp', 'WhatsApp', 'https://wa.me/?text=' + tu);
+    link('facebook', 'Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + u);
+    link('threads', 'Threads', 'https://www.threads.net/intent/post?text=' + tu);
+    link('x', 'X', 'https://x.com/intent/post?text=' + t + '&url=' + u);
+    link('telegram', 'Telegram', 'https://t.me/share/url?url=' + u + '&text=' + t);
+    link('linkedin', 'LinkedIn', 'https://www.linkedin.com/sharing/share-offsite/?url=' + u);
+    const copy = el('button'); copy.type = 'button';
+    const copyLabel = en ? 'Copy link' : 'Salin pautan';
+    copy.innerHTML = icon('link'); copy.append(copyLabel);
+    copy.addEventListener('click', () => {
+      const done = () => { copy.lastChild.textContent = en ? 'Copied!' : 'Disalin!'; setTimeout(() => { copy.lastChild.textContent = copyLabel; }, 2000); };
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, () => window.prompt(copyLabel, url));
+      else window.prompt(copyLabel, url);
+    });
+    row.append(copy);
+    box.append(row);
+    return box;
+  }
+
+  // Open the post named in the URL hash (e.g. from a shared link), loading more pages if needed.
+  function focusHash() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id.startsWith('aktiviti-')) return;
+    const i = posts.findIndex(p => slug(p) === id);
+    if (i < 0) return;
+    if (i >= shown) { shown = Math.ceil((i + 1) / PAGE) * PAGE; render(); }
+    const card = document.getElementById(id);
+    if (!card) return;
+    list.querySelectorAll('.is-target').forEach(c => c.classList.remove('is-target'));
+    card.classList.add('is-target');
+    card.scrollIntoView({ block: 'start' });
+  }
+  window.addEventListener('hashchange', focusHash);
+
+  function render() {
+    list.replaceChildren();
+    const fmt = new Intl.DateTimeFormat(lang() === 'en' ? 'en-GB' : 'ms-MY', { day: 'numeric', month: 'long', year: 'numeric' });
+    posts.slice(0, shown).forEach((p, idx) => {
+      const title = pick(p, 'tajuk'), pics = imgs(p), d = toDate(p.tarikh);
+      const card = el('article', 'post');
+      card.id = slug(p);
+      if (pics.length) {
+        const cover = el('button', 'cover'); cover.type = 'button';
+        cover.setAttribute('aria-label', (lang() === 'en' ? 'View photos: ' : 'Lihat gambar: ') + title);
+        cover.append(img(pics[0], title, idx < 2));
+        if (pics.length > 1) cover.append(el('span', 'count', '1 / ' + pics.length));
+        cover.addEventListener('click', () => openViewer(pics, 0, title));
+        card.append(cover);
+      }
+      const body = el('div', 'body');
+      if (d) { const t = el('time', null, fmt.format(d)); t.dateTime = String(p.tarikh).slice(0, 10); body.append(t); }
+      body.append(el('h3', null, title));
+      const text = String(pick(p, 'cerita')).trim();
+      if (text) {
+        const box = el('div', 'text');
+        text.split(/\n\s*\n/).forEach(par => {
+          // Turn web addresses in the story into links.
+          const para = el('p');
+          par.trim().split(/(https?:\/\/[^\s<>"]+[^\s<>".,;:!?)])/).forEach((part, j) => {
+            if (j % 2) { const a = el('a', null, part); a.href = part; a.target = '_blank'; a.rel = 'noopener'; para.append(a); }
+            else if (part) para.append(part);
+          });
+          box.append(para);
+        });
+        body.append(box);
+      }
+      if (pics.length > 1) {
+        const strip = el('div', 'thumbs');
+        pics.slice(1).forEach((src, i) => {
+          const b = el('button'); b.type = 'button';
+          b.setAttribute('aria-label', (lang() === 'en' ? 'Photo ' : 'Gambar ') + (i + 2));
+          b.append(img(src, '', false));
+          b.addEventListener('click', () => openViewer(pics, i + 1, title));
+          strip.append(b);
+        });
+        body.append(strip);
+      }
+      body.append(shareBox(p, title));
+      card.append(body);
+      list.append(card);
+    });
+    moreBtn.hidden = posts.length <= shown;
+  }
+
+  // Photo viewer
+  const viewer = document.getElementById('viewer'), vImg = document.getElementById('viewer-img'), vPos = document.getElementById('viewer-pos');
+  let vPics = [], vIdx = 0, vTitle = '';
+  function show(i) {
+    vIdx = (i + vPics.length) % vPics.length;
+    vImg.src = vPics[vIdx]; vImg.alt = vTitle;
+    vPos.textContent = vPics.length > 1 ? (vIdx + 1) + ' / ' + vPics.length : '';
+    document.getElementById('viewer-prev').hidden = document.getElementById('viewer-next').hidden = vPics.length < 2;
+  }
+  function openViewer(pics, i, title) {
+    vPics = pics; vTitle = title; show(i);
+    if (typeof viewer.showModal === 'function') viewer.showModal(); else window.open(pics[i], '_blank', 'noopener');
+  }
+  document.getElementById('viewer-close').addEventListener('click', () => viewer.close());
+  document.getElementById('viewer-prev').addEventListener('click', () => show(vIdx - 1));
+  document.getElementById('viewer-next').addEventListener('click', () => show(vIdx + 1));
+  viewer.addEventListener('click', e => { if (e.target === viewer || e.target.classList.contains('stage-img')) viewer.close(); });
+  viewer.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(vIdx - 1); if (e.key === 'ArrowRight') show(vIdx + 1); });
+
+  moreBtn.addEventListener('click', () => { shown += PAGE; render(); });
+  document.addEventListener('langchange', () => { if (posts.length) render(); });
+
+  fetch('/data/aktiviti.json', { cache: 'no-cache' })
+    .then(r => r.ok ? r.json() : [])
+    .then(data => {
+      posts = (Array.isArray(data) ? data : []).filter(p => p && (p.tajuk || imgs(p).length));
+      posts.sort((a, b) => String(b.tarikh || '').localeCompare(String(a.tarikh || '')));
+      document.getElementById('posts-empty').hidden = posts.length > 0;
+      if (!posts.length) return;
+      render();
+      focusHash();
+    })
+    .catch(() => {});
+})();
+
+/* Kedai: reads data/kedai.json, which a GitHub Action (.github/workflows/kedai-etsy.yml) refreshes from the Etsy shop RSS feed. */
+(function () {
+  const list = document.getElementById('products');
+  if (!list) return;
+  const moreBtn = document.getElementById('products-more');
+  const PAGE = 6;
+  let items = [], shown = PAGE;
+  const OK_LINK = /^https:\/\/www\.etsy\.com\/listing\/\d+/;
+  const OK_IMG = /^https:\/\/i\.etsystatic\.com\//;
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const both = (cls, ms, en) => { const w = el('span', cls); w.append(el('span', 'ms', ms), el('span', 'en', en)); return w; };
+
+  function card(p) {
+    // Etsy titles are keyword lists: the first part is the product name, the next few describe it.
+    const parts = String(p.tajuk).split(/\s*,\s*/).filter(Boolean);
+    const li = el('li', 'product');
+    const a = el('a'); a.href = p.pautan; a.rel = 'noopener';
+    const pic = el('span', 'pic');
+    if (p.gambar && OK_IMG.test(p.gambar)) {
+      const i = el('img'); i.src = p.gambar; i.alt = parts[0] || ''; i.loading = 'lazy'; i.decoding = 'async'; pic.append(i);
+    }
+    const info = el('span', 'info');
+    info.append(el('h3', null, parts[0] || p.tajuk));
+    if (parts.length > 1) info.append(el('span', 'desc', parts.slice(1, 4).join(' · ')));
+    info.append(both('go', 'Lihat di Etsy ↗', 'View on Etsy ↗'));
+    a.append(pic, info); li.append(a);
+    return li;
+  }
+
+  function render() {
+    list.replaceChildren(...items.slice(0, shown).map(card));
+    list.hidden = !items.length;
+    moreBtn.hidden = items.length <= shown;
+  }
+
+  moreBtn.addEventListener('click', () => { shown += PAGE; render(); });
+  fetch('/data/kedai.json', { cache: 'no-cache' })
+    .then(r => r.ok ? r.json() : [])
+    .then(d => {
+      items = (Array.isArray(d) ? d : []).filter(p => p && p.tajuk && OK_LINK.test(String(p.pautan || '')))
+        .sort((x, y) => String(y.tarikh || '').localeCompare(String(x.tarikh || '')));
+      render();
+    })
+    .catch(() => {});
+})();
+
+/* Soal Jawab: shows answered questions from data/soaljawab.json (edited in Pages CMS) and
+   e-mails new questions to Naziera through FormSubmit. Nothing a visitor sends is published automatically. */
+(function () {
+  if (!document.getElementById('qa-list')) return;
+  const ASK_TO = 'https://formsubmit.co/ajax/nazieraaziz92@gmail.com';
+  const list = document.getElementById('qa-list'), moreBtn = document.getElementById('qa-more'), empty = document.getElementById('qa-empty');
+  const PAGE = 8;
+  let items = [], shown = PAGE;
+  const lang = () => document.documentElement.dataset.lang === 'en' ? 'en' : 'ms';
+  const pick = (p, k) => (lang() === 'en' && p[k + '_en'] && String(p[k + '_en']).trim()) ? p[k + '_en'] : (p[k] || '');
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const toDate = v => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(v || '')); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; };
+  const slug = p => 'soalan-' + (String(p.tarikh || '').slice(0, 10) + '-' + String(p.soalan || '').slice(0, 60))
+    .normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
+
+  function paras(text) {
+    const box = document.createDocumentFragment();
+    String(text).trim().split(/\n\s*\n/).forEach(par => {
+      const p = el('p');
+      par.trim().split(/(https?:\/\/[^\s<>"]+[^\s<>".,;:!?)])/).forEach((part, j) => {
+        if (j % 2) { const a = el('a', null, part); a.href = part; a.target = '_blank'; a.rel = 'noopener'; p.append(a); }
+        else if (part) p.append(part);
+      });
+      box.append(p);
+    });
+    return box;
+  }
+
+  function render() {
+    const en = lang() === 'en';
+    const fmt = new Intl.DateTimeFormat(en ? 'en-GB' : 'ms-MY', { day: 'numeric', month: 'long', year: 'numeric' });
+    list.replaceChildren(...items.slice(0, shown).map(p => {
+      const d = el('details', 'qa'); d.id = slug(p);
+      const s = el('summary');
+      s.append(el('span', 'q', en ? 'Q' : 'S'), el('span', null, pick(p, 'soalan')), el('span', 'tog'));
+      s.firstChild.setAttribute('aria-hidden', 'true'); s.lastChild.setAttribute('aria-hidden', 'true');
+      const ans = el('div', 'ans');
+      ans.append(el('span', 'by', en ? 'Naziera answers' : 'Jawapan Naziera'), paras(pick(p, 'jawapan')));
+      const meta = el('div', 'meta');
+      const dt = toDate(p.tarikh); if (dt) meta.append(el('span', null, fmt.format(dt)));
+      const copy = el('button'); copy.type = 'button';
+      const label = en ? 'Copy link to this question' : 'Salin pautan soalan ini';
+      copy.textContent = label;
+      copy.addEventListener('click', () => {
+        const url = 'https://nazieraaziz.com/soal-jawab/#' + d.id;
+        const done = () => { copy.textContent = en ? 'Copied!' : 'Disalin!'; setTimeout(() => { copy.textContent = label; }, 2000); };
+        if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, () => window.prompt(label, url)); else window.prompt(label, url);
+      });
+      meta.append(copy); ans.append(meta);
+      d.append(s, ans);
+      return d;
+    }));
+    list.hidden = !items.length; empty.hidden = !!items.length;
+    moreBtn.hidden = items.length <= shown;
+  }
+
+  function focusHash() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id.startsWith('soalan-')) return;
+    const i = items.findIndex(p => slug(p) === id);
+    if (i < 0) return;
+    if (i >= shown) { shown = Math.ceil((i + 1) / PAGE) * PAGE; render(); }
+    const d = document.getElementById(id); if (!d) return;
+    list.querySelectorAll('.is-target').forEach(x => x.classList.remove('is-target'));
+    d.open = true; d.classList.add('is-target'); d.scrollIntoView({ block: 'start' });
+  }
+  window.addEventListener('hashchange', focusHash);
+  moreBtn.addEventListener('click', () => { shown += PAGE; render(); });
+  document.addEventListener('langchange', () => { const open = [...list.querySelectorAll('details[open]')].map(x => x.id); render(); open.forEach(id => { const x = document.getElementById(id); if (x) x.open = true; }); });
+
+  fetch('/data/soaljawab.json', { cache: 'no-cache' })
+    .then(r => r.ok ? r.json() : [])
+    .then(data => {
+      // Only questions with an answer, and not switched off with "Paparkan".
+      items = (Array.isArray(data) ? data : []).filter(p => p && p.paparkan !== false && String(p.soalan || '').trim() && String(p.jawapan || '').trim());
+      items.sort((a, b) => String(b.tarikh || '').localeCompare(String(a.tarikh || '')));
+      render(); focusHash();
+    })
+    .catch(() => {});
+
+  // Question form
+  const form = document.getElementById('ask'), send = document.getElementById('ask-send'), status = document.getElementById('ask-status'), q = document.getElementById('ask-q');
+  function say(kind, ms, en, mail) {
+    status.className = 'status ' + kind; status.replaceChildren();
+    const t = lang() === 'en' ? en : ms;
+    status.append(t);
+    if (mail) {
+      const a = el('a', null, 'nazieraaziz92@gmail.com');
+      a.href = 'mailto:nazieraaziz92@gmail.com?subject=' + encodeURIComponent('Soalan untuk Naziera') + '&body=' + encodeURIComponent(q.value);
+      status.append(' ', a, '.');
+    }
+    status.hidden = false;
+  }
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (form.elements._honey.value) return;
+    if (!q.value.trim()) { say('err', 'Sila tulis soalan anda dahulu.', 'Please write your question first.'); q.focus(); return; }
+    const em = form.elements.email;
+    if (em.value && !em.checkValidity()) { say('err', 'Alamat e-mel itu nampaknya tidak lengkap.', 'That email address looks incomplete.'); em.focus(); return; }
+    send.disabled = true; status.hidden = true;
+    const body = {
+      _subject: 'Soalan baharu dari nazieraaziz.com',
+      _template: 'box',
+      Soalan: q.value.trim(),
+      Nama: form.elements.nama.value.trim() || '(tiada)',
+      Bahasa: lang() === 'en' ? 'English' : 'Bahasa Melayu',
+      Nota: 'Untuk menjawab secara awam: buka Pages CMS > Soal Jawab, tambah soalan ini bersama jawapan anda.'
+    };
+    if (em.value.trim()) body.email = em.value.trim(); // FormSubmit uses this as the reply-to address
+    fetch(ASK_TO, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(body) })
+      .then(r => r.json().catch(() => ({})).then(j => ({ ok: r.ok, j })))
+      .then(({ ok, j }) => {
+        if (ok && String(j.success) === 'true') {
+          form.reset();
+          say('ok', 'Terima kasih! Soalan anda telah dihantar kepada Naziera. Jika dijawab, ia akan dipaparkan di bahagian ini.', 'Thank you! Your question has been sent to Naziera. If answered, it will appear in this section.');
+        } else throw new Error('send failed');
+      })
+      .catch(() => say('err', 'Maaf, soalan tidak dapat dihantar sekarang. Anda boleh cuba lagi atau e-mel terus ke', 'Sorry, the question could not be sent right now. You can try again or email', true))
+      .finally(() => { send.disabled = false; });
+  });
+})();
