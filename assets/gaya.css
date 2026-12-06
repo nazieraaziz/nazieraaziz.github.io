@@ -493,3 +493,8 @@ section.block .sect-h { font-size: clamp(2.5rem, 5vw, 3.5rem); line-height: 1.08
 .site-foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
 .site-foot li a { overflow-wrap: anywhere; }
 .legal { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(244, 233, 231, .25); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; font-size: .875rem; opacity: .9; }
+
+/* Hab articles: header graphic and sign-off */
+.artikel-gambar { margin: 0; }
+.artikel-gambar img { display: block; width: 100%; height: auto; border-radius: var(--r-m); border: 1px solid var(--line); }
+.artikel-tutup { font-weight: 600; color: var(--head); }
