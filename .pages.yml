@@ -42,6 +42,13 @@ content:
         label: Cerita (English, pilihan)
         description: Kosongkan jika tiada. Laman versi English akan guna cerita BM.
         type: text
+      - name: gambar_en
+        label: Gambar (English, pilihan)
+        description: Contohnya poster versi English. Kosongkan jika tiada. Laman versi English akan guna gambar BM.
+        type: image
+        options:
+          multiple:
+            max: 12
   - name: soaljawab
     label: Soal Jawab
     description: Soalan pelawat sampai ke e-mel nazieraaziz92@gmail.com. Untuk menjawab secara awam, tambah item di sini (salin soalan, tulis jawapan). Hanya item yang ada jawapan dan bertanda "Paparkan" dipaparkan di laman. Jangan masukkan nama atau e-mel penanya.
