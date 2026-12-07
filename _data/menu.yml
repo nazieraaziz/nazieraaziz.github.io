@@ -19,10 +19,16 @@
   ket_en: "Research & publications"
 - id: hab
   url: /hab-ibu-bapa/
-  ms: Hab Ibu Bapa
-  en: Parent Hub
+  ms: Panduan Ibu Bapa
+  en: Parent Guide
   ket_ms: "Panduan untuk ibu bapa"
   ket_en: "Guides for parents"
+- id: artikel
+  url: /artikel/
+  ms: Artikel
+  en: Articles
+  ket_ms: "Ulasan berita & kajian"
+  ket_en: "News & research"
 - id: sumber
   url: /sumber/
   ms: Sumber
