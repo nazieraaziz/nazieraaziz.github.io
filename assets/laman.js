@@ -37,7 +37,9 @@
   const lang = () => document.documentElement.dataset.lang === 'en' ? 'en' : 'ms';
   const pick = (p, k) => (lang() === 'en' && p[k + '_en'] && String(p[k + '_en']).trim()) ? p[k + '_en'] : (p[k] || '');
   const toDate = v => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(v || '')); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; };
-  const imgs = p => (Array.isArray(p.gambar) ? p.gambar : (p.gambar ? [p.gambar] : [])).filter(x => typeof x === 'string' && x.trim());
+  // Optional gambar_en: pictures for the English view (e.g. an English poster); falls back to gambar.
+  const list_ = v => (Array.isArray(v) ? v : (v ? [v] : [])).filter(x => typeof x === 'string' && x.trim());
+  const imgs = p => (lang() === 'en' && list_(p.gambar_en).length) ? list_(p.gambar_en) : list_(p.gambar);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
   function img(src, alt, eager) {
@@ -420,7 +422,9 @@
   const skip = (list.dataset.skip || '').split(',').filter(Boolean);
   const lang = () => document.documentElement.dataset.lang === 'en' ? 'en' : 'ms';
   const pick = (p, k) => (lang() === 'en' && p[k + '_en'] && String(p[k + '_en']).trim()) ? p[k + '_en'] : (p[k] || '');
-  const imgs = p => (Array.isArray(p.gambar) ? p.gambar : (p.gambar ? [p.gambar] : [])).filter(x => typeof x === 'string' && x.trim());
+  // Optional gambar_en: pictures for the English view (e.g. an English poster); falls back to gambar.
+  const list_ = v => (Array.isArray(v) ? v : (v ? [v] : [])).filter(x => typeof x === 'string' && x.trim());
+  const imgs = p => (lang() === 'en' && list_(p.gambar_en).length) ? list_(p.gambar_en) : list_(p.gambar);
   const slug = p => 'aktiviti-' + (String(p.tarikh || '').slice(0, 10) + '-' + String(p.tajuk || ''))
     .normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
   let posts = [], made = [];
