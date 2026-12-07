@@ -504,3 +504,6 @@ section.block .sect-h { font-size: clamp(2.5rem, 5vw, 3.5rem); line-height: 1.08
 /* Artikel dengan teks rata kiri-kanan (justify): tambah kelas teks-rata pada <section> */
 .teks-rata .content > p:not(.status):not(.artikel-tutup):not(.note), .teks-rata .langkah p { text-align: justify; hyphens: auto; }
 >>>>>>> origin/main
+
+/* Kiraan pelawat di kaki halaman (GoatCounter) */
+.pelawat b { font-weight: 600; color: #FFFFFF; font-variant-numeric: tabular-nums; }

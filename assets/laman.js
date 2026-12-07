@@ -453,3 +453,23 @@
     })
     .catch(() => {});
 })();
+
+/* Kiraan pelawat: jumlah dari GoatCounter (counter/TOTAL.json) + nombor permulaan pelawat_mula dalam _config.yml.
+   Kekal tersembunyi jika kaunter belum aktif atau tidak dapat dicapai. */
+(function () {
+  const box = document.getElementById('pelawat');
+  if (!box) return;
+  const out = document.getElementById('pelawat-n');
+  const base = parseInt(box.dataset.mula, 10) || 0;
+  let total = null;
+  const show = () => {
+    if (total === null) return;
+    out.textContent = total.toLocaleString(document.documentElement.dataset.lang === 'en' ? 'en-GB' : 'ms-MY');
+    box.hidden = false;
+  };
+  fetch('https://' + encodeURIComponent(box.dataset.kod) + '.goatcounter.com/counter/TOTAL.json')
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(d => { total = base + (parseInt(String(d.count || '').replace(/\D/g, ''), 10) || 0); show(); })
+    .catch(() => {});
+  document.addEventListener('langchange', show);
+})();

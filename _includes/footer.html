@@ -26,6 +26,9 @@
     </div>
     <div class="legal">
       <span>© 2026 Naziera Aziz · Malaysia</span>
+{%- if site.goatcounter %}
+      <span class="pelawat" id="pelawat" data-kod="{{ site.goatcounter }}" data-mula="{{ site.pelawat_mula | default: 0 }}" hidden><b id="pelawat-n"></b> <span class="ms">pelawat sejak {{ site.pelawat_sejak_ms }}</span><span class="en">visitors since {{ site.pelawat_sejak_en }}</span></span>
+{%- endif %}
       <span><span class="ms">Simbol infiniti melambangkan neurodiversiti: spektrum autisme yang luas dan setiap insan yang unik.</span><span class="en">The infinity symbol stands for neurodiversity: the wide autism spectrum and every unique person on it.</span></span>
     </div>
   </div>

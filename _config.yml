@@ -9,3 +9,12 @@ exclude:
   - README.md
   - Gemfile
   - Gemfile.lock
+
+# Kiraan pelawat (GoatCounter, percuma, tanpa kuki).
+# goatcounter: kod akaun GoatCounter (https://KOD.goatcounter.com). Kosongkan untuk matikan.
+# pelawat_mula: nombor permulaan untuk kunjungan sebelum kaunter dipasang (cth. dari Cloudflare). 0 jika tiada.
+# pelawat_sejak_ms / _en: teks "sejak" yang dipaparkan di kaki halaman.
+goatcounter: nazieraaziz
+pelawat_mula: 0
+pelawat_sejak_ms: November 2026
+pelawat_sejak_en: November 2026
