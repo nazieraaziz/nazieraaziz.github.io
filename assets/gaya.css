@@ -498,9 +498,15 @@ section.block .sect-h { font-size: clamp(2.5rem, 5vw, 3.5rem); line-height: 1.08
 .artikel-gambar { margin: 0; }
 .artikel-gambar img { display: block; width: 100%; height: auto; border-radius: var(--r-m); border: 1px solid var(--line); }
 .artikel-tutup { font-weight: 600; color: var(--head); }
-<<<<<<< HEAD
 .artikel-gambar.tegak img { max-width: 30rem; margin-inline: auto; }
-=======
-/* Artikel dengan teks rata kiri-kanan (justify): tambah kelas teks-rata pada <section> */
-.teks-rata .content > p:not(.status):not(.artikel-tutup):not(.note), .teks-rata .langkah p { text-align: justify; hyphens: auto; }
->>>>>>> origin/main
+/* Teks rata kiri-kanan (justify) secara lalai untuk semua artikel dan panduan (<section class="block guide">).
+   Kelas teks-rata masih boleh digunakan untuk halaman lain. */
+.guide .content > p:not(.status):not(.artikel-tutup):not(.note):not(.crumb),
+.guide .langkah p, .guide .findings li,
+.teks-rata .content > p:not(.status):not(.artikel-tutup):not(.note), .teks-rata .langkah p {
+  text-align: justify; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word;
+}
+/* Skrin sangat sempit: rata kiri supaya tiada jarak besar antara perkataan */
+@media (max-width: 359px) {
+  .guide .content > p, .guide .langkah p, .guide .findings li, .teks-rata .content > p, .teks-rata .langkah p { text-align: left; }
+}
