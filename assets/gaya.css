@@ -510,3 +510,6 @@ section.block .sect-h { font-size: clamp(2.5rem, 5vw, 3.5rem); line-height: 1.08
 @media (max-width: 359px) {
   .guide .content > p, .guide .langkah p, .guide .findings li, .teks-rata .content > p, .teks-rata .langkah p { text-align: left; }
 }
+
+/* Kiraan pelawat di kaki halaman (GoatCounter) */
+.pelawat b { font-weight: 600; color: #FFFFFF; font-variant-numeric: tabular-nums; }
