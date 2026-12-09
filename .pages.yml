@@ -70,6 +70,16 @@ content:
         label: Jawapan
         description: Tinggalkan satu baris kosong untuk perenggan baharu. Soalan tanpa jawapan tidak dipaparkan.
         type: text
+      - name: sumber
+        label: Ditanya di
+        description: Platform asal soalan (pilihan).
+        type: select
+        options:
+          values: [Facebook, TikTok, Threads, Instagram, WhatsApp, E-mel, Laman web]
+      - name: tangkapan
+        label: Tangkapan skrin soalan (pilihan)
+        description: PENTING - tutup nama, gambar profil dan nombor telefon penanya SEBELUM muat naik. Gambar dalam repo GitHub boleh dilihat umum walaupun soalan disembunyikan.
+        type: image
       - name: paparkan
         label: Paparkan di laman
         description: Buang tanda untuk sembunyikan sementara tanpa memadam.

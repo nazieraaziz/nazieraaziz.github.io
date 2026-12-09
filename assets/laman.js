@@ -283,9 +283,21 @@
       s.append(el('span', 'q', en ? 'Q' : 'S'), el('span', null, pick(p, 'soalan')), el('span', 'tog'));
       s.firstChild.setAttribute('aria-hidden', 'true'); s.lastChild.setAttribute('aria-hidden', 'true');
       const ans = el('div', 'ans');
+      // Optional screenshot of the original question (names must already be covered before upload).
+      const shot = String(p.tangkapan || '').trim();
+      if (shot) {
+        const fig = el('figure', 'shot');
+        const a = el('a'); a.href = shot; a.target = '_blank'; a.rel = 'noopener';
+        const img = el('img'); img.src = shot; img.loading = 'lazy'; img.decoding = 'async';
+        img.alt = en ? 'Screenshot of the original question (name hidden)' : 'Tangkapan skrin soalan asal (nama disembunyikan)';
+        a.append(img); fig.append(a);
+        fig.append(el('figcaption', null, en ? 'Original question' + (p.sumber ? ' on ' + p.sumber : '') + ', name hidden' : 'Soalan asal' + (p.sumber ? ' di ' + p.sumber : '') + ', nama disembunyikan'));
+        ans.append(fig);
+      }
       ans.append(el('span', 'by', en ? 'Naziera answers' : 'Jawapan Naziera'), paras(pick(p, 'jawapan')));
       const meta = el('div', 'meta');
       const dt = toDate(p.tarikh); if (dt) meta.append(el('span', null, fmt.format(dt)));
+      if (p.sumber && !shot) meta.append(el('span', null, (en ? 'Asked on ' : 'Ditanya di ') + p.sumber));
       const copy = el('button'); copy.type = 'button';
       const label = en ? 'Copy link to this question' : 'Salin pautan soalan ini';
       copy.textContent = label;
