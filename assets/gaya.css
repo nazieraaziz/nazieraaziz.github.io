@@ -388,6 +388,9 @@ section.block .sect-h { font-size: clamp(2.5rem, 5vw, 3.5rem); line-height: 1.08
 .qa .meta button { font: 600 .8125rem var(--body); color: var(--head); background: none; border: 0; padding: .25rem 0; cursor: pointer; }
 @media (max-width: 520px) { .qa .ans { padding-left: 0; } }
 .qa-empty { color: var(--muted); }
+.qa .shot { margin: 0; display: grid; gap: .375rem; justify-items: start; }
+.qa .shot img { display: block; max-width: min(100%, 22rem); max-height: 28rem; width: auto; height: auto; border-radius: .75rem; box-shadow: 0 0 0 1px var(--line); }
+.qa .shot figcaption { font-size: .8125rem; color: var(--muted); }
 .ask { display: grid; gap: .875rem; padding: clamp(1.5rem, 3vw, 2rem); background: var(--surface); border-radius: var(--r-m); position: relative; }
 .ask h3 { font-size: 1.5rem; }
 .ask .hint { color: var(--muted); font-size: .9375rem; }
