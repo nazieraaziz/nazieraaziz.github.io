@@ -1,0 +1,48 @@
+# Halaman dalam bahagian P.E.A.C.E. (menu kecil di atas setiap halaman P.E.A.C.E.).
+# siap: true  = halaman sudah ada dan dipautkan.
+# siap: false = belum dibina; dipaparkan sebagai "akan datang" tanpa pautan.
+- id: utama
+  url: /peace/
+  ms: Utama
+  en: Home
+  siap: true
+- id: tentang
+  url: /peace/tentang/
+  ms: Tentang P.E.A.C.E.
+  en: About P.E.A.C.E.
+  siap: false
+- id: minggu-1
+  url: /peace/minggu-1/
+  ms: Minggu 1
+  en: Week 1
+  siap: false
+- id: minggu-2
+  url: /peace/minggu-2/
+  ms: Minggu 2
+  en: Week 2
+  siap: false
+- id: minggu-3
+  url: /peace/minggu-3/
+  ms: Minggu 3
+  en: Week 3
+  siap: false
+- id: minggu-4
+  url: /peace/minggu-4/
+  ms: Minggu 4
+  en: Week 4
+  siap: false
+- id: sumber
+  url: /peace/sumber/
+  ms: Sumber & Muat Turun
+  en: Resources & Downloads
+  siap: false
+- id: refleksi
+  url: /peace/refleksi/
+  ms: Refleksi Ibu Bapa
+  en: Parent Reflection
+  siap: false
+- id: soalan-lazim
+  url: /peace/soalan-lazim/
+  ms: Soalan Lazim
+  en: FAQ
+  siap: false
