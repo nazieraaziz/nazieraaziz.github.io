@@ -1,0 +1,14 @@
+<nav class="pc-nav" aria-label="P.E.A.C.E.">
+  <div class="wrap">
+    <a class="pc-nav-brand" href="/peace/">P.E.A.C.E.</a>
+    <ul>
+{%- for p in site.data.peace %}
+      {%- if p.siap %}
+      <li><a href="{{ p.url }}"{% if page.peace == p.id %} aria-current="page"{% endif %}><span class="ms">{{ p.ms }}</span><span class="en">{{ p.en }}</span></a></li>
+      {%- else %}
+      <li><span class="pc-soon" title="Akan datang / Coming soon"><span class="ms">{{ p.ms }}</span><span class="en">{{ p.en }}</span></span></li>
+      {%- endif %}
+{%- endfor %}
+    </ul>
+  </div>
+</nav>
