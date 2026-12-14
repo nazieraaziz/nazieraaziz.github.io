@@ -1,6 +1,6 @@
 # Halaman dalam bahagian P.E.A.C.E. (menu kecil di atas setiap halaman P.E.A.C.E.).
 # siap: true  = halaman sudah ada dan dipautkan.
-# siap: false = belum dibina; dipaparkan sebagai "akan datang" tanpa pautan.
+# siap: true = belum dibina; dipaparkan sebagai "akan datang" tanpa pautan.
 - id: utama
   url: /peace/
   ms: Utama
@@ -35,14 +35,14 @@
   url: /peace/sumber/
   ms: Sumber & Muat Turun
   en: Resources & Downloads
-  siap: false
+  siap: true
 - id: refleksi
   url: /peace/refleksi/
   ms: Refleksi Ibu Bapa
   en: Parent Reflection
-  siap: false
+  siap: true
 - id: soalan-lazim
   url: /peace/soalan-lazim/
   ms: Soalan Lazim
   en: FAQ
-  siap: false
+  siap: true

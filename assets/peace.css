@@ -271,3 +271,53 @@
 a.pc-status { text-decoration: none; }
 a.pc-status:hover { text-decoration: underline; }
 .pc-intro-grid .pc-objectives { grid-column: auto; }
+
+/* Resources & Downloads */
+.pc-dl { list-style: none; margin: 0; padding: 0; display: grid; gap: .875rem; }
+.pc-dl > li { display: grid; grid-template-columns: auto 1fr; gap: .75rem 1.25rem; align-items: center; background: var(--pc-card); border-radius: var(--pc-r); padding: 1.25rem 1.5rem; box-shadow: inset 0 0 0 1px var(--pc-line); }
+@media (min-width: 760px) { .pc-dl > li { grid-template-columns: auto 1fr auto; } }
+@media (max-width: 759px) { .pc-dl-btns { grid-column: 1 / -1; } }
+.pc-dl h3 { font-size: 1.1875rem; line-height: 1.25; }
+.pc-dl p { color: var(--pc-muted); font-size: .95rem; margin-top: .2rem; }
+.pc-dl-btns { display: flex; flex-wrap: wrap; gap: .5rem; }
+.pc-dl-btns .btn { min-height: 44px; padding: .6rem 1.125rem; font-size: .95rem; }
+.pc-dl-how { display: inline-block; margin-top: .35rem; font-size: .9rem; font-weight: 600; text-decoration: none; }
+.pc-dl-feat .pc-icon { background: var(--pc-blue); color: var(--pc-blue-d); }
+.pc-dl-feat li:nth-child(2) .pc-icon { background: var(--pc-peach); color: var(--pc-peach-d); }
+.pc-dl-head { display: grid; gap: .35rem; margin-bottom: 1.25rem; }
+.pc-dl-head .pc-week-no { color: var(--w-fg); }
+.pc-dl-head h2 a { color: var(--pc-ink) !important; text-decoration: none; }
+.pc-dl-head h2 a:hover { text-decoration: underline; }
+.pc-tag-link { text-decoration: none; }
+.pc-tag-link:hover { text-decoration: underline; }
+
+/* Parent Reflection: self-check */
+.pc-selfcheck { background: var(--pc-card); border-radius: var(--pc-r); padding: clamp(1.25rem, 3vw, 2rem); box-shadow: inset 0 0 0 1px var(--pc-line); display: grid; gap: 1rem; }
+.pc-selfcheck table { width: 100%; border-collapse: collapse; font-size: .975rem; }
+.pc-selfcheck th { text-align: left; font-weight: 600; font-size: .85rem; color: var(--pc-muted); padding: .5rem; border-bottom: 1px solid var(--pc-line); }
+.pc-selfcheck td { padding: .75rem .5rem; border-bottom: 1px solid var(--pc-line); vertical-align: middle; }
+.pc-selfcheck select { font: inherit; padding: .4rem .5rem; border-radius: 8px; border: 1px solid var(--pc-line); background: var(--pc-cream); color: var(--pc-ink); min-width: 4.5rem; }
+@media (max-width: 640px) {
+  .pc-selfcheck thead { display: none; }
+  .pc-selfcheck tr { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; padding: .75rem 0; border-bottom: 1px solid var(--pc-line); }
+  .pc-selfcheck td { border: 0; padding: 0; }
+  .pc-selfcheck td:first-child { grid-column: 1 / -1; font-weight: 500; }
+  .pc-selfcheck td[data-l]::before { content: attr(data-l); display: block; font-size: .8rem; color: var(--pc-muted); }
+}
+.pc-weekrefl { display: grid; gap: 1rem; }
+@media (min-width: 900px) { .pc-weekrefl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pc-weekrefl > div { background: var(--w-bg); border-radius: var(--pc-r); padding: 1.5rem; display: grid; gap: .75rem; align-content: start; }
+.pc-weekrefl h3 { font-size: 1.25rem; }
+.pc-weekrefl h3 a { color: var(--pc-ink) !important; text-decoration: none; }
+.pc-weekrefl ol { margin: 0; padding-left: 1.25rem; display: grid; gap: .5rem; }
+.pc-weekrefl .pc-week-no { color: var(--w-fg); }
+
+/* FAQ */
+.pc-faq { display: grid; gap: .75rem; max-width: 50rem; }
+.pc-faq details { background: var(--pc-card); border-radius: var(--pc-r-s); box-shadow: inset 0 0 0 1px var(--pc-line); }
+.pc-faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; font-weight: 600; font-size: 1.0625rem; }
+.pc-faq summary::-webkit-details-marker { display: none; }
+.pc-faq summary::after { content: "+"; color: var(--pc-sage-d); font-weight: 700; font-size: 1.25rem; line-height: 1; }
+.pc-faq details[open] summary::after { content: "−"; }
+.pc-faq details > div { padding: 0 1.25rem 1.25rem; display: grid; gap: .625rem; color: var(--pc-ink); line-height: 1.7; }
+.pc-faq-h { font-size: 1.375rem; margin: 1.5rem 0 .25rem; }

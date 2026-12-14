@@ -45,6 +45,7 @@ topik:
       - ms: "Pastikan semua barang selamat untuk umur anak, tanpa bahagian kecil yang boleh ditelan."
         en: "Make sure every item is safe for your child's age, with no small parts that could be swallowed."
     lembaran:
+      url: /peace/pdf/p3-kit-sokongan-tenang.pdf
       ms: "Senarai Semak Kit Sokongan Tenang"
       en: "Calm Support Toolkit Checklist"
       ket_ms: "Idea barang mengikut deria, dan ruang untuk mencatat apa yang membantu anak."
@@ -71,6 +72,7 @@ topik:
       - ms: "Jika anak atau orang lain berisiko cedera, utamakan keselamatan dan dapatkan bantuan profesional untuk merancang pelan keselamatan."
         en: "If your child or others are at risk of harm, put safety first and seek professional help to plan for safety."
     lembaran:
+      url: /peace/pdf/p3-kad-peringatan-ko-regulasi.pdf
       ms: "Kad Peringatan Ko-regulasi"
       en: "Co-regulation Reminder Card"
       ket_ms: "Kad kecil untuk ibu bapa dengan lima langkah, boleh ditampal di peti sejuk atau disimpan di dompet."
@@ -97,6 +99,7 @@ topik:
       - ms: "Hormati pilihan anak. Jika dia menolak, cuba lain kali atau dengan cara lain."
         en: "Respect your child's choice. If they say no, try again another time or in another way."
     lembaran:
+      url: /peace/pdf/p3-kad-pilihan-aktiviti-tenang.pdf
       ms: "Kad Pilihan Aktiviti Tenang"
       en: "Calm Activity Choice Cards"
       ket_ms: "Kad bergambar aktiviti tenang dan aktiviti pergerakan untuk anak memilih."

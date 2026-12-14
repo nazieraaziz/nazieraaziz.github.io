@@ -45,6 +45,7 @@ topik:
       - ms: "Jika tingkah laku anak berubah secara mendadak, dapatkan nasihat doktor kerana anak mungkin sakit atau tidak selesa."
         en: "If your child's behaviour changes suddenly, seek a doctor's advice, as your child may be unwell or in pain."
     lembaran:
+      url: /peace/pdf/p2-peta-pencetus-emosi.pdf
       ms: "Peta Pencetus Emosi"
       en: "Emotional Trigger Map"
       ket_ms: "Peta satu halaman: kejadian, pencetus mengikut kategori dan zon selesa anak."
@@ -71,6 +72,7 @@ topik:
       - ms: "Jika anda bimbang tentang keperluan deria anak, juru terapi carakerja boleh membuat penilaian."
         en: "If you are concerned about your child's sensory needs, an occupational therapist can carry out an assessment."
     lembaran:
+      url: /peace/pdf/p2-profil-deria-anak-saya.pdf
       ms: "Profil Deria Anak Saya"
       en: "My Child's Sensory Profile"
       ket_ms: "Jadual deria: apa yang anak elak, apa yang anak cari dan perubahan kecil untuk dicuba."
@@ -97,6 +99,7 @@ topik:
       - ms: "Jika lebih mudah, catat di telefon, contohnya nota suara atau mesej kepada diri sendiri."
         en: "If it is easier, keep notes on your phone, for example a voice note or a message to yourself."
     lembaran:
+      url: /peace/pdf/p2-log-pemerhatian-harian.pdf
       ms: "Log Pemerhatian Harian"
       en: "Daily Observation Log"
       ket_ms: "Log 7 hari dengan ruangan Sebelum, Semasa, Selepas dan Apa yang membantu."

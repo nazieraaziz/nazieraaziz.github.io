@@ -86,45 +86,7 @@ description: "P.E.A.C.E.: sumber keibubapaan digital percuma dan dwibahasa untuk
           </div>
         </div>
 
-        <div class="pc-progress" id="kemajuan" data-pc-progress>
-          <h3><span class="ms">Senarai semak kemajuan saya</span><span class="en">My progress checklist</span></h3>
-          <div class="pc-bar" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" aria-label="Kemajuan / Progress"><span></span></div>
-          <p class="pc-count" aria-live="polite"><b data-pc-done>0</b> / 12 <span class="ms">topik selesai</span><span class="en">topics done</span></p>
-          <details open>
-            <summary><span><span class="ms">Minggu 1: Memahami Anak Saya</span><span class="en">Week 1: Understanding My Child</span></span><small data-pc-week="1">0/3</small></summary>
-            <ul class="pc-checks">
-              <li><label><input type="checkbox" data-pc="m1-1"><span><span class="ms">Dunia Emosi Anak Saya</span><span class="en">My Child's Emotional World</span></span></label></li>
-              <li><label><input type="checkbox" data-pc="m1-2"><span><span class="ms">Kad Mengenal Emosi</span><span class="en">Emotion Recognition Cards</span></span></label></li>
-              <li><label><input type="checkbox" data-pc="m1-3"><span><span class="ms">Profil Komunikasi Anak Saya</span><span class="en">My Child's Communication Profile</span></span></label></li>
-            </ul>
-          </details>
-          <details>
-            <summary><span><span class="ms">Minggu 2: Mengenal Pencetus Emosi</span><span class="en">Week 2: Recognising Emotional Triggers</span></span><small data-pc-week="2">0/3</small></summary>
-            <ul class="pc-checks">
-              <li><label><input type="checkbox" data-pc="m2-1"><span><span class="ms">Peta Pencetus Emosi</span><span class="en">Emotional Trigger Map</span></span></label></li>
-              <li><label><input type="checkbox" data-pc="m2-2"><span><span class="ms">Memahami Pengalaman Deria</span><span class="en">Understanding Sensory Experiences</span></span></label></li>
-              <li><label><input type="checkbox" data-pc="m2-3"><span><span class="ms">Log Pemerhatian Harian</span><span class="en">Daily Observation Log</span></span></label></li>
-            </ul>
-          </details>
-          <details>
-            <summary><span><span class="ms">Minggu 3: Menyokong Regulasi Emosi</span><span class="en">Week 3: Supporting Emotional Regulation</span></span><small data-pc-week="3">0/3</small></summary>
-            <ul class="pc-checks">
-              <li><label><input type="checkbox" data-pc="m3-1"><span><span class="ms">Kit Sokongan Tenang Saya</span><span class="en">My Calm Support Toolkit</span></span></label></li>
-              <li><label><input type="checkbox" data-pc="m3-2"><span><span class="ms">Strategi Ko-regulasi</span><span class="en">Co-regulation Strategies</span></span></label></li>
-              <li><label><input type="checkbox" data-pc="m3-3"><span><span class="ms">Memilih Aktiviti Regulasi yang Sesuai</span><span class="en">Choosing Suitable Regulation Activities</span></span></label></li>
-            </ul>
-          </details>
-          <details>
-            <summary><span><span class="ms">Minggu 4: Membina Sokongan Emosi Harian</span><span class="en">Week 4: Building Everyday Emotional Support</span></span><small data-pc-week="4">0/3</small></summary>
-            <ul class="pc-checks">
-              <li><label><input type="checkbox" data-pc="m4-1"><span><span class="ms">Membina Rutin Harian yang Menyokong</span><span class="en">Creating a Supportive Daily Routine</span></span></label></li>
-              <li><label><input type="checkbox" data-pc="m4-2"><span><span class="ms">Refleksi Ibu Bapa</span><span class="en">Parent Reflection</span></span></label></li>
-              <li><label><input type="checkbox" data-pc="m4-3"><span><span class="ms">Pelan Sokongan Emosi Keluarga</span><span class="en">Family Emotional Support Plan</span></span></label></li>
-            </ul>
-          </details>
-          <p class="pc-small"><span class="ms">Tanda disimpan dalam pelayar anda sahaja. Tiada data dihantar kepada sesiapa.</span><span class="en">Your ticks are saved in your browser only. No data is sent to anyone.</span></p>
-          <button type="button" class="pc-reset" data-pc-reset><span class="ms">Kosongkan semua tanda</span><span class="en">Clear all ticks</span></button>
-        </div>
+        {% include peace-kemajuan.html %}
       </div>
     </div>
   </section>
@@ -222,19 +184,19 @@ description: "P.E.A.C.E.: sumber keibubapaan digital percuma dan dwibahasa untuk
         <li><span class="pc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span>
           <h3><span class="ms">Lembaran kerja dwibahasa</span><span class="en">Bilingual worksheets</span></h3>
           <p><span class="ms">Satu set untuk setiap minggu, mengikut aktiviti.</span><span class="en">One set for each week, matched to the activities.</span></p>
-          <span class="pc-tag"><span class="ms">PDF · akan datang</span><span class="en">PDF · coming soon</span></span></li>
+          <a class="pc-tag pc-tag-link" href="/peace/sumber/"><span class="ms">PDF percuma →</span><span class="en">Free PDF →</span></a></li>
         <li><span class="pc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="11" height="14" rx="2"/><path d="M17 7.5l3 .8-3.2 11.8-5-1.3"/><path d="M6.5 13q2 2 4 0"/><path d="M7 10h.01M10 10h.01"/></svg></span>
           <h3><span class="ms">Kad emosi boleh cetak</span><span class="en">Printable emotion cards</span></h3>
           <p><span class="ms">Kad bergambar ringkas untuk mengenal dan menamakan perasaan.</span><span class="en">Simple picture cards for recognising and naming feelings.</span></p>
-          <span class="pc-tag"><span class="ms">PDF · akan datang</span><span class="en">PDF · coming soon</span></span></li>
+          <a class="pc-tag pc-tag-link" href="/peace/sumber/"><span class="ms">PDF percuma →</span><span class="en">Free PDF →</span></a></li>
         <li><span class="pc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M4 9h16M8 13h2M8 17h2M13 13h3M13 17h3"/></svg></span>
           <h3><span class="ms">Log pemerhatian &amp; refleksi</span><span class="en">Observation &amp; reflection logs</span></h3>
           <p><span class="ms">Catat apa yang berlaku, bila dan apa yang membantu.</span><span class="en">Note what happened, when, and what helped.</span></p>
-          <span class="pc-tag"><span class="ms">PDF · akan datang</span><span class="en">PDF · coming soon</span></span></li>
+          <a class="pc-tag pc-tag-link" href="/peace/sumber/"><span class="ms">PDF percuma →</span><span class="en">Free PDF →</span></a></li>
         <li><span class="pc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></svg></span>
           <h3><span class="ms">Panduan ibu bapa</span><span class="en">Parent guides</span></h3>
           <p><span class="ms">Ringkasan setiap minggu yang mudah dibawa ke mana-mana.</span><span class="en">A short summary of each week that is easy to keep at hand.</span></p>
-          <span class="pc-tag"><span class="ms">PDF · akan datang</span><span class="en">PDF · coming soon</span></span></li>
+          <a class="pc-tag pc-tag-link" href="/peace/sumber/"><span class="ms">PDF percuma →</span><span class="en">Free PDF →</span></a></li>
       </ul>
     </div>
   </section>

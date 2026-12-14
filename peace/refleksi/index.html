@@ -1,0 +1,92 @@
+---
+layout: default
+halaman: peace
+tiang: peace
+peace: refleksi
+gaya_tambahan: /assets/peace.css
+title_ms: "P.E.A.C.E. Refleksi Ibu Bapa"
+title_en: "P.E.A.C.E. Parent Reflection"
+description: "Aktiviti refleksi ibu bapa dan jejak kemajuan P.E.A.C.E.: soalan refleksi mingguan, semakan diri dan senarai semak kemajuan."
+---
+{%- assign kenyataan = "Saya faham cara anak saya menunjukkan emosi.|I understand how my child shows emotions.;Saya dapat mengenal pasti beberapa pencetus emosi anak saya.|I can identify some of my child's emotional triggers.;Saya tahu beberapa cara untuk membantu anak saya bertenang.|I know some ways to help my child calm down.;Saya dapat kekal tenang ketika anak saya tertekan.|I can stay calm when my child is distressed.;Keluarga kami ada rutin yang membantu anak.|Our family has routines that help my child.;Saya tahu di mana untuk mendapatkan sokongan jika perlu.|I know where to find support if I need it." | split: ";" -%}
+<main class="peace pc-w-peach">
+{% include peace-nav.html %}
+
+  <section class="pc-week-hero" aria-labelledby="pc-title">
+    <div class="wrap">
+      <p class="pc-crumb"><a href="/peace/">P.E.A.C.E.</a></p>
+      <p class="pc-eyebrow"><span class="ms">Refleksi ibu bapa</span><span class="en">Parent reflection</span></p>
+      <h1 id="pc-title"><span class="ms">Lihat sejauh mana anda telah melangkah</span><span class="en">See how far you have come</span></h1>
+      <p class="pc-vision"><span class="ms">Refleksi membantu anda melihat apa yang berubah, apa yang membantu dan apa yang anda perlukan. Tiada jawapan betul atau salah, dan semua yang anda isi di sini kekal dalam pelayar anda sahaja.</span><span class="en">Reflection helps you notice what has changed, what helps and what you need. There are no right or wrong answers, and anything you fill in here stays in your browser only.</span></p>
+      <div class="actions"><a class="btn pc-btn" href="/peace/pdf/p4-jurnal-refleksi-ibu-bapa.pdf"><span class="ms">Muat turun jurnal refleksi (PDF)</span><span class="en">Download the reflection journal (PDF)</span></a></div>
+    </div>
+  </section>
+
+  <section class="pc-sec" aria-labelledby="h-diri">
+    <div class="wrap pc-intro-grid">
+      <div class="pc-selfcheck" data-pc-diri>
+        <h2 id="h-diri" class="pc-h2" style="font-size:1.5rem"><span class="ms">Semakan diri ibu bapa</span><span class="en">Parent self-check</span></h2>
+        <p class="pc-small"><span class="ms">Nilai setiap kenyataan dari 1 (belum lagi) hingga 5 (sangat yakin), sekali pada awal program dan sekali selepas empat minggu.</span><span class="en">Rate each statement from 1 (not yet) to 5 (very confident), once at the start and once after four weeks.</span></p>
+        <table>
+          <thead><tr><th><span class="ms">Kenyataan</span><span class="en">Statement</span></th><th><span class="ms">Awal</span><span class="en">Start</span></th><th><span class="ms">Selepas 4 minggu</span><span class="en">After 4 weeks</span></th></tr></thead>
+          <tbody>
+{%- for k in kenyataan %}{% assign bits = k | split: "|" %}
+            <tr><td><span class="ms">{{ bits[0] }}</span><span class="en">{{ bits[1] }}</span></td>
+{%- for col in (1..2) %}{% if col == 1 %}{% assign c = 'awal' %}{% else %}{% assign c = 'akhir' %}{% endif %}
+              <td data-l="{% if col == 1 %}Awal / Start{% else %}Selepas / After{% endif %}"><select data-pc-skor="s{{ forloop.parentloop.index }}-{{ c }}" aria-label="{{ bits[1] }} ({{ c }})"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></td>
+{%- endfor %}
+            </tr>
+{%- endfor %}
+          </tbody>
+        </table>
+        <p class="pc-small" data-pc-diri-ringkasan aria-live="polite"></p>
+        <p class="pc-small"><span class="ms">Ini bukan ujian atau alat penilaian. Ia hanya membantu anda melihat perubahan dalam keyakinan anda sendiri.</span><span class="en">This is not a test or an assessment tool. It simply helps you notice changes in your own confidence.</span></p>
+      </div>
+      {% include peace-kemajuan.html %}
+    </div>
+  </section>
+
+  <section class="pc-sec" aria-labelledby="h-mingguan">
+    <div class="wrap">
+      <div class="pc-head">
+        <p class="pc-eyebrow"><span class="ms">Setiap minggu</span><span class="en">Each week</span></p>
+        <h2 class="pc-h2" id="h-mingguan"><span class="ms">Soalan refleksi mingguan</span><span class="en">Weekly reflection questions</span></h2>
+        <p><span class="ms">Jawab di hujung setiap minggu, dalam buku nota, di telefon atau dalam jurnal PDF.</span><span class="en">Answer them at the end of each week, in a notebook, on your phone or in the PDF journal.</span></p>
+      </div>
+      <div class="pc-weekrefl">
+{%- for n in (1..4) %}{% assign k = 'm' | append: n %}{% assign w = site.data.peace_minggu[k] %}
+        <div class="pc-w-{{ w.warna }}">
+          <span class="pc-week-no"><span class="ms">Minggu {{ n }}</span><span class="en">Week {{ n }}</span></span>
+          <h3><a href="/peace/minggu-{{ n }}/"><span class="ms">{{ w.ms }}</span><span class="en">{{ w.en }}</span></a></h3>
+          <ol>
+{%- for q in w.refleksi %}
+            <li><span class="ms">{{ q.ms }}</span><span class="en">{{ q.en }}</span></li>
+{%- endfor %}
+          </ol>
+        </div>
+{%- endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="pc-sec" aria-labelledby="h-akhir">
+    <div class="wrap pc-intro-grid">
+      <div class="pc-reflect">
+        <h2 id="h-akhir"><span class="ms">Refleksi akhir</span><span class="en">Final reflection</span></h2>
+        <ol>
+          <li><span class="ms">Apakah tiga perkara yang kini saya lebih faham tentang anak saya?</span><span class="en">What three things do I now understand better about my child?</span></li>
+          <li><span class="ms">Strategi manakah yang membantu, dan yang mana kurang sesuai?</span><span class="en">Which strategies helped, and which didn't suit?</span></li>
+          <li><span class="ms">Apakah satu perkara yang ingin saya teruskan, dan satu perkara baharu yang ingin saya cuba?</span><span class="en">What is one thing I want to keep doing, and one new thing I want to try?</span></li>
+          <li><span class="ms">Saya bangga dengan diri saya kerana…</span><span class="en">I'm proud of myself because…</span></li>
+        </ol>
+      </div>
+      <div class="pc-explain">
+        <h2><span class="ms">Jaga diri anda juga</span><span class="en">Look after yourself too</span></h2>
+        <p><span class="ms">Menyokong anak memerlukan tenaga. Hari yang sukar adalah perkara biasa, dan berehat bukan tanda anda gagal.</span><span class="en">Supporting a child takes energy. Hard days are normal, and resting is not a sign of failure.</span></p>
+        <p><span class="ms">Jika anda berasa sangat letih, sedih atau tertekan untuk tempoh yang lama, berbual dengan orang yang anda percayai, doktor atau kaunselor. Dalam kecemasan, hubungi 999.</span><span class="en">If you feel very exhausted, low or overwhelmed for a long time, talk to someone you trust, a doctor or a counsellor. In an emergency, call 999.</span></p>
+        <p><span class="ms">Ada soalan untuk Naziera? <a href="/soal-jawab/">Tanya di Soal Jawab</a>.</span><span class="en">Have a question for Naziera? <a href="/soal-jawab/">Ask in Q&amp;A</a>.</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="/assets/peace.js?v={{ site.time | date: '%s' }}" defer></script>
