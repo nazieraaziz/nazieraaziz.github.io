@@ -1,0 +1,133 @@
+# Minggu 1: Memahami Anak Saya. Teks BM (ms) dan EN (en) bersebelahan.
+nombor: 1
+warna: sage
+ms: "Memahami Anak Saya"
+en: "Understanding My Child"
+fokus_ms: "Minggu ini kita memerhati dan memahami dunia emosi anak, cara dia berkomunikasi dan keperluan uniknya. Belum ada apa-apa untuk diubah: kita hanya belajar mengenali anak dengan lebih dekat."
+fokus_en: "This week we observe and understand your child's emotional world, how they communicate and their individual needs. Nothing needs to change yet: we are simply getting to know your child more closely."
+
+objektif:
+  - ms: "Mengenal cara anak menunjukkan pelbagai emosi melalui wajah, badan, bunyi dan tingkah laku."
+    en: "Notice how your child shows different emotions through their face, body, sounds and behaviour."
+  - ms: "Memperkenalkan nama emosi asas kepada anak dengan cara visual yang mudah."
+    en: "Introduce names for basic emotions to your child in a simple, visual way."
+  - ms: "Membina profil ringkas tentang cara anak berkomunikasi, termasuk cara bukan lisan."
+    en: "Build a short profile of how your child communicates, including non-speaking ways."
+
+penerangan:
+  - ms: "Kanak-kanak berumur 4 hingga 6 tahun masih belajar mengenal dan mengurus emosi. Ini sebahagian biasa daripada perkembangan semua kanak-kanak. Bagi anak autisme, cara emosi dialami dan ditunjukkan mungkin berbeza: ada anak yang ekspresi wajahnya kurang jelas, dan ada yang menunjukkan rasa gembira atau cemas melalui pergerakan badan, bunyi atau rutin tertentu."
+    en: "Children aged 4 to 6 are still learning to recognise and manage emotions. This is an ordinary part of every child's development. For autistic children, the way emotions are felt and shown may be different: some children's facial expressions are less obvious, and some show joy or worry through body movement, sounds or particular routines."
+  - ms: "Sesetengah anak autisme mungkin sukar mengenal pasti atau menamakan perasaan sendiri, manakala yang lain dapat melakukannya dengan baik. Setiap anak berbeza, jadi mulakan dengan apa yang anak anda sudah tunjukkan."
+    en: "Some autistic children may find it hard to identify or name their own feelings, while others do this well. Every child is different, so start from what your child already shows you."
+  - ms: "Semakin kita faham “bahasa emosi” anak, semakin mudah kita menyokongnya pada minggu-minggu seterusnya."
+    en: "The better we understand our child's “emotional language”, the easier it becomes to support them in the weeks ahead."
+
+topik:
+  - id: dunia-emosi
+    ms: "Dunia Emosi Anak Saya"
+    en: "My Child's Emotional World"
+    intro_ms: "Perhati anak dalam situasi harian selama beberapa hari, dan catat bagaimana dia menunjukkan perasaannya."
+    intro_en: "Watch your child in everyday situations over a few days, and note how they show their feelings."
+    langkah:
+      - ms: "Pilih 2 hingga 3 waktu biasa dalam sehari, contohnya waktu makan, bermain dan sebelum tidur."
+        en: "Choose 2 to 3 ordinary times in the day, for example mealtime, playtime and before bed."
+      - ms: "Perhati tanpa mengganggu. Lihat wajah, badan, suara, pergerakan dan apa yang anak lakukan."
+        en: "Observe without interrupting. Look at their face, body, voice, movements and what they are doing."
+      - ms: "Catat apa yang anda lihat, bukan tafsiran. Contohnya, tulis “melompat dan mengepak tangan” dan bukannya “terlalu aktif”."
+        en: "Write down what you see, not your interpretation. For example, write “jumping and flapping hands” rather than “too hyper”."
+      - ms: "Teka emosi di sebaliknya: gembira, teruja, cemas, kecewa, penat atau tenang. Tidak mengapa jika anda belum pasti."
+        en: "Guess the emotion behind it: happy, excited, worried, frustrated, tired or calm. It is fine if you are not sure yet."
+      - ms: "Selepas beberapa hari, cari corak. Apakah tanda awal yang biasanya muncul sebelum anak berasa tidak selesa?"
+        en: "After a few days, look for patterns. What early signs usually appear before your child feels uncomfortable?"
+    sesuaikan:
+      - ms: "Pergerakan yang sama boleh membawa maksud berbeza. Ada anak yang mengepak tangan ketika gembira, dan ada yang melakukannya ketika cemas. Konteks membantu kita membezakannya."
+        en: "The same movement can mean different things. Some children flap their hands when happy, others when anxious. Context helps us tell the difference."
+      - ms: "Stimming (rangsangan diri) boleh jadi cara anak mengurus perasaan atau deria. Perhati dan fahami dahulu sebelum cuba menghentikannya."
+        en: "Stimming can be one way a child manages feelings or senses. Observe and understand it first before trying to stop it."
+    lembaran:
+      ms: "Dunia Emosi Anak Saya"
+      en: "My Child's Emotional World"
+      ket_ms: "Jadual pemerhatian: situasi, apa yang saya lihat dan emosi yang mungkin."
+      ket_en: "An observation table: situation, what I saw and the possible emotion."
+  - id: kad-emosi
+    ms: "Kad Mengenal Emosi"
+    en: "Emotion Recognition Cards"
+    intro_ms: "Kad bergambar membantu anak melihat dan menamakan emosi. Mulakan dengan sedikit, dan ulang dalam situasi sebenar."
+    intro_en: "Picture cards help children see and name emotions. Start with just a few, and repeat them in real moments."
+    langkah:
+      - ms: "Mulakan dengan 2 hingga 4 emosi asas, contohnya gembira, sedih, marah dan tenang."
+        en: "Start with 2 to 4 basic emotions, for example happy, sad, angry and calm."
+      - ms: "Tunjuk satu kad dan sebut namanya dengan ringkas: “Gembira.” Gunakan perkataan yang sama setiap kali."
+        en: "Show one card and say its name simply: “Happy.” Use the same word every time."
+      - ms: "Kaitkan dengan saat sebenar. Apabila anak ketawa, tunjuk kad “gembira” dan sebut “Adik gembira.”"
+        en: "Link it to real moments. When your child laughs, show the “happy” card and say “You're happy.”"
+      - ms: "Main permainan ringkas: padankan kad dengan foto keluarga, watak kegemaran atau wajah dalam cermin."
+        en: "Play simple games: match the cards with family photos, favourite characters or faces in a mirror."
+      - ms: "Letakkan kad di tempat yang mudah dicapai supaya anak boleh menunjuk kad untuk memberitahu perasaannya."
+        en: "Keep the cards within easy reach so your child can point to a card to tell you how they feel."
+    sesuaikan:
+      - ms: "Jika lukisan wajah kurang menarik minat anak, gunakan foto keluarga atau watak yang anak kenal."
+        en: "If drawn faces don't interest your child, use family photos or characters they know."
+      - ms: "Jika anak menggunakan PECS atau AAC, tambahkan kad emosi ke dalam sistem yang sedia ada."
+        en: "If your child uses PECS or AAC, add the emotion cards to the system they already use."
+      - ms: "Jangan paksa anak memandang mata atau meniru wajah. Matlamatnya memahami, bukan persembahan."
+        en: "Don't make your child give eye contact or copy faces. The aim is understanding, not performance."
+    lembaran:
+      ms: "Kad Emosi Boleh Cetak"
+      en: "Printable Emotion Cards"
+      ket_ms: "Set kad emosi asas dalam BM dan English, sedia untuk dicetak dan digunting."
+      ket_en: "A set of basic emotion cards in BM and English, ready to print and cut out."
+  - id: profil-komunikasi
+    ms: "Profil Komunikasi Anak Saya"
+    en: "My Child's Communication Profile"
+    intro_ms: "Setiap anak berkomunikasi dengan cara tersendiri. Profil ringkas ini membantu anda, keluarga dan guru memahami anak."
+    intro_en: "Every child communicates in their own way. This short profile helps you, your family and teachers understand your child."
+    langkah:
+      - ms: "Senaraikan cara anak meminta sesuatu: perkataan, menunjuk, menarik tangan, gambar, AAC atau bunyi."
+        en: "List how your child asks for things: words, pointing, pulling your hand, pictures, AAC or sounds."
+      - ms: "Senaraikan cara anak menolak sesuatu atau berkata “tidak”."
+        en: "List how your child refuses something or says “no”."
+      - ms: "Catat cara anak menunjukkan dia perlukan rehat atau berasa tidak selesa."
+        en: "Note how your child shows they need a break or feel uncomfortable."
+      - ms: "Catat apa yang membantu anak memahami anda: arahan pendek, gambar, tunjuk cara atau masa menunggu yang lebih lama."
+        en: "Note what helps your child understand you: short instructions, pictures, showing them, or more time to respond."
+      - ms: "Senaraikan minat dan kekuatan anak. Ini akan membantu dalam aktiviti minggu-minggu seterusnya."
+        en: "List your child's interests and strengths. These will help with the activities in the weeks ahead."
+    sesuaikan:
+      - ms: "Semua bentuk komunikasi adalah sah. Tingkah laku juga satu cara anak memberitahu kita sesuatu."
+        en: "Every form of communication is valid. Behaviour is also one way a child tells us something."
+      - ms: "Jika anda selesa, kongsi profil ini dengan pengasuh, guru tadika atau ahli terapi anak."
+        en: "If you are comfortable, share this profile with your child's carer, preschool teacher or therapist."
+    lembaran:
+      ms: "Profil Komunikasi Anak Saya"
+      en: "My Child's Communication Profile"
+      ket_ms: "Satu halaman: cara anak meminta, menolak, berehat, memahami, serta minat dan kekuatannya."
+      ket_en: "One page: how your child asks, refuses, takes a break and understands, plus their interests and strengths."
+
+refleksi:
+  - ms: "Apakah satu perkara baharu yang saya perasan tentang cara anak saya menunjukkan emosi?"
+    en: "What is one new thing I noticed about how my child shows emotions?"
+  - ms: "Emosi manakah yang paling mudah saya kenal pada anak? Yang mana paling sukar?"
+    en: "Which emotion is easiest for me to recognise in my child? Which is hardest?"
+  - ms: "Bagaimanakah anak saya memberitahu bahawa dia perlukan bantuan atau rehat?"
+    en: "How does my child let me know they need help or a break?"
+  - ms: "Apakah yang saya sendiri rasa sepanjang minggu ini?"
+    en: "How have I been feeling myself this week?"
+
+bahan:
+  - url: /panduan/apa-itu-autisme/
+    ms: "Apa itu autisme?"
+    en: "What is autism?"
+    ket_ms: "Panduan asas tentang spektrum autisme di laman ini."
+    ket_en: "A basic guide to the autism spectrum on this site."
+  - url: /panduan/pecs/
+    ms: "Penggunaan PECS untuk anak autisme"
+    en: "Using PECS with autistic children"
+    ket_ms: "Komunikasi dengan kad gambar di rumah, sesuai digabungkan dengan kad emosi."
+    ket_en: "Picture-card communication at home, which works well alongside emotion cards."
+  - url: https://www.autism.org.uk/advice-and-guidance
+    luar: true
+    ms: "National Autistic Society: Advice and guidance"
+    en: "National Autistic Society: Advice and guidance"
+    ket_ms: "Panduan dalam Bahasa Inggeris daripada badan autisme UK."
+    ket_en: "Guidance from the UK's autism charity."

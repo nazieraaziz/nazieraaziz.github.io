@@ -1,0 +1,130 @@
+# Minggu 4: Membina Sokongan Emosi Harian. Teks BM (ms) dan EN (en) bersebelahan.
+nombor: 4
+warna: sand
+ms: "Membina Sokongan Emosi Harian"
+en: "Building Everyday Emotional Support"
+fokus_ms: "Minggu ini kita menghimpunkan semua yang dipelajari ke dalam rutin harian, refleksi ibu bapa dan pelan sokongan emosi keluarga."
+fokus_en: "This week we bring everything together into a daily routine, a parent reflection and a family emotional support plan."
+
+objektif:
+  - ms: "Membina rutin harian yang boleh dijangka dengan sokongan visual."
+    en: "Build a predictable daily routine with visual support."
+  - ms: "Merenung perjalanan empat minggu dan perkembangan diri sebagai ibu bapa."
+    en: "Reflect on the four-week journey and your own growth as a parent."
+  - ms: "Menyediakan pelan sokongan emosi keluarga yang boleh dikongsi dengan orang lain."
+    en: "Prepare a family emotional support plan that can be shared with others."
+
+penerangan:
+  - ms: "Ramai anak autisme berasa lebih selamat apabila mereka tahu apa yang akan berlaku. Rutin yang boleh dijangka dan jadual visual boleh membantu mengurangkan kebimbangan tentang perkara yang tidak diketahui."
+    en: "Many autistic children feel safer when they know what will happen next. A predictable routine and a visual schedule can help reduce worry about the unknown."
+  - ms: "Sokongan emosi bukan aktiviti sekali sahaja, tetapi sebahagian daripada kehidupan harian. Minggu ini menghimpunkan apa yang anda pelajari ke dalam satu pelan yang boleh dikongsi dengan keluarga, pengasuh dan guru."
+    en: "Emotional support is not a one-off activity but part of everyday life. This week gathers what you have learned into one plan you can share with family, carers and teachers."
+  - ms: "Kesejahteraan ibu bapa juga penting. Ambil masa untuk merenung dan menghargai usaha anda sendiri."
+    en: "Parents' wellbeing matters too. Take time to reflect and to recognise your own effort."
+
+topik:
+  - id: rutin-harian
+    ms: "Membina Rutin Harian yang Menyokong"
+    en: "Creating a Supportive Daily Routine"
+    intro_ms: "Jadual visual membantu anak melihat apa yang berlaku sekarang dan apa yang akan datang."
+    intro_en: "A visual schedule helps your child see what is happening now and what comes next."
+    langkah:
+      - ms: "Senaraikan aktiviti utama dalam sehari mengikut urutan."
+        en: "List the main activities of the day in order."
+      - ms: "Tukar senarai itu kepada jadual visual dengan gambar, lukisan atau foto bagi setiap aktiviti."
+        en: "Turn the list into a visual schedule with a picture, drawing or photo for each activity."
+      - ms: "Gunakan “Mula–Kemudian” untuk peralihan, contohnya “Mula mandi, kemudian main.”"
+        en: "Use “First–Then” for transitions, for example “First bath, then play.”"
+      - ms: "Beri amaran awal sebelum peralihan, contohnya dengan pemasa atau “5 minit lagi”."
+        en: "Give a warning before a transition, for example with a timer or “5 more minutes”."
+      - ms: "Apabila ada perubahan, tunjukkan lebih awal dalam jadual dan terangkan dengan ringkas."
+        en: "When something changes, show it early on the schedule and explain it briefly."
+    sesuaikan:
+      - ms: "Rutin tidak perlu ketat. Masukkan masa rehat dan masa bebas."
+        en: "A routine doesn't have to be rigid. Include rest and free time."
+      - ms: "Ada anak yang lebih selesa dengan jadual separuh hari, atau satu aktiviti pada satu masa."
+        en: "Some children do better with a half-day schedule, or one activity at a time."
+    lembaran:
+      ms: "Jadual Visual Harian"
+      en: "Daily Visual Schedule"
+      ket_ms: "Papan jadual dengan kad gambar aktiviti harian dan kad Mula–Kemudian."
+      ket_en: "A schedule board with picture cards for daily activities and First–Then cards."
+  - id: refleksi-ibu-bapa
+    ms: "Refleksi Ibu Bapa"
+    en: "Parent Reflection"
+    intro_ms: "Lihat semula perjalanan empat minggu ini dan apa yang anda pelajari tentang anak dan diri sendiri."
+    intro_en: "Look back over these four weeks and what you have learned about your child and yourself."
+    langkah:
+      - ms: "Baca semula catatan dan lembaran kerja daripada Minggu 1 hingga 3."
+        en: "Read back over your notes and worksheets from Weeks 1 to 3."
+      - ms: "Senaraikan tiga perkara yang kini anda lebih faham tentang anak."
+        en: "List three things you now understand better about your child."
+      - ms: "Senaraikan strategi yang membantu, dan yang kurang sesuai."
+        en: "List the strategies that helped, and those that didn't suit."
+      - ms: "Pilih satu perkara yang ingin diteruskan dan satu perkara baharu yang ingin dicuba."
+        en: "Choose one thing to keep doing and one new thing to try."
+      - ms: "Hargai diri sendiri. Perubahan kecil dan hari yang sukar adalah sebahagian daripada perjalanan."
+        en: "Appreciate yourself. Small changes and hard days are all part of the journey."
+    sesuaikan:
+      - ms: "Tiada jawapan betul atau salah. Refleksi ini untuk anda, bukan untuk dinilai."
+        en: "There are no right or wrong answers. This reflection is for you, not for anyone to judge."
+      - ms: "Jika anda berasa sangat letih atau tertekan, berbual dengan orang yang anda percayai atau dapatkan sokongan profesional."
+        en: "If you feel very exhausted or overwhelmed, talk to someone you trust or seek professional support."
+    lembaran:
+      ms: "Jurnal Refleksi Ibu Bapa"
+      en: "Parent Reflection Journal"
+      ket_ms: "Soalan panduan untuk merenung empat minggu, dengan ruang menulis."
+      ket_en: "Guided questions to reflect on the four weeks, with space to write."
+  - id: pelan-keluarga
+    ms: "Pelan Sokongan Emosi Keluarga"
+    en: "Family Emotional Support Plan"
+    intro_ms: "Himpunkan apa yang anda tahu tentang anak dalam satu pelan yang boleh dikongsi."
+    intro_en: "Bring together what you know about your child in one plan you can share."
+    langkah:
+      - ms: "Tulis ringkas tentang anak: minat, kekuatan dan cara berkomunikasi (daripada Minggu 1)."
+        en: "Write briefly about your child: interests, strengths and how they communicate (from Week 1)."
+      - ms: "Senaraikan pencetus utama dan tanda awal (daripada Minggu 2)."
+        en: "List the main triggers and early signs (from Week 2)."
+      - ms: "Senaraikan apa yang membantu anak bertenang dan apa yang patut dielak (daripada Minggu 3)."
+        en: "List what helps your child calm down and what to avoid (from Week 3)."
+      - ms: "Tetapkan peranan: siapa buat apa dalam keluarga ketika anak tertekan."
+        en: "Agree on roles: who does what in the family when your child is distressed."
+      - ms: "Kongsi pelan dengan pengasuh, datuk nenek atau guru, dan semak semula setiap beberapa bulan."
+        en: "Share the plan with carers, grandparents or teachers, and review it every few months."
+    sesuaikan:
+      - ms: "Libatkan anak jika sesuai, contohnya biar dia memilih gambar untuk pelan itu."
+        en: "Involve your child where it suits, for example letting them choose pictures for the plan."
+      - ms: "Pelan ini dokumen hidup. Ubah apabila anak membesar dan keperluannya berubah."
+        en: "This plan is a living document. Update it as your child grows and their needs change."
+    lembaran:
+      ms: "Pelan Sokongan Emosi Keluarga"
+      en: "Family Emotional Support Plan"
+      ket_ms: "Templat dua halaman yang menghimpunkan Minggu 1 hingga 3, sedia untuk dikongsi."
+      ket_en: "A two-page template bringing together Weeks 1 to 3, ready to share."
+
+refleksi:
+  - ms: "Apakah perubahan paling bermakna yang saya lihat dalam diri anak atau diri saya?"
+    en: "What is the most meaningful change I have seen in my child or in myself?"
+  - ms: "Rutin atau strategi manakah yang ingin saya kekalkan?"
+    en: "Which routines or strategies do I want to keep?"
+  - ms: "Siapakah yang boleh saya libatkan untuk sama-sama menyokong anak?"
+    en: "Who can I involve in supporting my child?"
+  - ms: "Apakah sokongan yang saya perlukan untuk diri saya sendiri?"
+    en: "What support do I need for myself?"
+
+bahan:
+  - url: /panduan/pecs/
+    ms: "Penggunaan PECS untuk anak autisme"
+    en: "Using PECS with autistic children"
+    ket_ms: "Kad gambar yang boleh digunakan juga untuk jadual visual."
+    ket_en: "Picture cards that can also be used for a visual schedule."
+  - url: /artikel/adik-beradik-anak-autisme/
+    ms: "Adik-beradik anak autisme"
+    en: "Siblings of autistic children"
+    ket_ms: "Lima cara menyokong adik-beradik sebagai sebahagian daripada keluarga."
+    ket_en: "Five ways to support siblings as part of the family."
+  - url: /soal-jawab/
+    ms: "Soal Jawab"
+    en: "Q&A"
+    ket_ms: "Ada soalan? Hantar kepada Naziera."
+    ket_en: "Have a question? Send it to Naziera."

@@ -1,0 +1,131 @@
+# Minggu 2: Mengenal Pencetus Emosi. Teks BM (ms) dan EN (en) bersebelahan.
+nombor: 2
+warna: blue
+ms: "Mengenal Pencetus Emosi"
+en: "Recognising Emotional Triggers"
+fokus_ms: "Minggu ini kita mengenal pasti apa yang sering mencetuskan rasa tidak selesa pada anak, memahami pengalaman derianya dan mencatat corak harian."
+fokus_en: "This week we identify what often leads to discomfort for your child, understand their sensory experiences and note daily patterns."
+
+objektif:
+  - ms: "Mengenal pasti situasi, tempat dan masa yang sering mencetuskan rasa tidak selesa pada anak."
+    en: "Identify the situations, places and times that often lead to discomfort for your child."
+  - ms: "Memahami bagaimana pengalaman deria boleh mempengaruhi emosi anak."
+    en: "Understand how sensory experiences can affect your child's emotions."
+  - ms: "Menggunakan log pemerhatian harian untuk melihat corak dari semasa ke semasa."
+    en: "Use a daily observation log to notice patterns over time."
+
+penerangan:
+  - ms: "Pencetus ialah apa-apa yang berlaku sebelum anak menjadi tertekan atau sukar bertenang. Ia mungkin perubahan rutin, bunyi bising, lapar, penat, menunggu, peralihan antara aktiviti, atau kesukaran menyampaikan keperluan."
+    en: "A trigger is anything that happens before a child becomes distressed or finds it hard to settle. It might be a change in routine, loud noise, hunger, tiredness, waiting, moving between activities, or difficulty getting their needs across."
+  - ms: "Ramai anak autisme mengalami deria secara berbeza. Ada yang lebih sensitif, contohnya kepada bunyi atau tekstur, dan ada yang kurang sensitif lalu mencari lebih banyak rangsangan. Ini berbeza bagi setiap anak, malah boleh berubah mengikut hari dan keadaan."
+    en: "Many autistic children experience their senses differently. Some are more sensitive, for example to sounds or textures, and some are less sensitive and seek out more input. This differs for every child, and can even change from day to day."
+  - ms: "Tingkah laku yang sukar selalunya tanda anak sedang bergelut, bukan sengaja nakal. Apabila kita kenal pencetusnya, kita boleh membuat persediaan lebih awal atau mengubah persekitaran."
+    en: "Difficult behaviour is often a sign that a child is struggling, not being naughty on purpose. When we know the triggers, we can prepare ahead or adjust the environment."
+
+topik:
+  - id: peta-pencetus
+    ms: "Peta Pencetus Emosi"
+    en: "Emotional Trigger Map"
+    intro_ms: "Lihat semula beberapa kejadian baru-baru ini untuk mencari apa yang biasanya berlaku sebelum anak tertekan."
+    intro_en: "Look back at a few recent moments to find what usually happens before your child becomes distressed."
+    langkah:
+      - ms: "Fikirkan 3 hingga 5 kejadian baru-baru ini ketika anak berasa sangat tertekan."
+        en: "Think of 3 to 5 recent moments when your child was very distressed."
+      - ms: "Untuk setiap kejadian, catat di mana, bila, siapa yang ada dan apa yang berlaku sebelumnya."
+        en: "For each one, note where, when, who was there and what happened just before."
+      - ms: "Kumpulkan pencetus mengikut kategori: deria, perubahan rutin, keperluan badan (lapar, penat, sakit), komunikasi dan sosial."
+        en: "Group the triggers into categories: sensory, change of routine, body needs (hunger, tiredness, pain), communication and social."
+      - ms: "Tandakan pencetus yang paling kerap, dan yang boleh dirancang lebih awal."
+        en: "Mark the most frequent triggers, and the ones you could plan for ahead of time."
+      - ms: "Tulis juga “zon selesa” anak: tempat, aktiviti atau orang yang membuatkan dia tenang."
+        en: "Also write down your child's “comfort zones”: places, activities or people that help them feel calm."
+    sesuaikan:
+      - ms: "Pencetus boleh bertimbun. Beberapa perkara kecil sepanjang hari boleh membawa kepada reaksi besar pada waktu petang."
+        en: "Triggers can build up. Several small things during the day can lead to a big reaction in the evening."
+      - ms: "Jika tingkah laku anak berubah secara mendadak, dapatkan nasihat doktor kerana anak mungkin sakit atau tidak selesa."
+        en: "If your child's behaviour changes suddenly, seek a doctor's advice, as your child may be unwell or in pain."
+    lembaran:
+      ms: "Peta Pencetus Emosi"
+      en: "Emotional Trigger Map"
+      ket_ms: "Peta satu halaman: kejadian, pencetus mengikut kategori dan zon selesa anak."
+      ket_en: "A one-page map: moments, triggers by category and your child's comfort zones."
+  - id: pengalaman-deria
+    ms: "Memahami Pengalaman Deria"
+    en: "Understanding Sensory Experiences"
+    intro_ms: "Bina gambaran ringkas tentang apa yang anak elak dan apa yang anak cari bagi setiap deria."
+    intro_en: "Build a simple picture of what your child avoids and what they seek for each sense."
+    langkah:
+      - ms: "Fikirkan setiap deria: bunyi, penglihatan, sentuhan, rasa, bau, pergerakan dan imbangan, serta isyarat dalaman badan seperti lapar."
+        en: "Think about each sense: sound, sight, touch, taste, smell, movement and balance, and inner body signals such as hunger."
+      - ms: "Bagi setiap deria, catat apa yang anak elak atau tidak suka, dan apa yang anak cari atau suka."
+        en: "For each sense, note what your child avoids or dislikes, and what they seek or enjoy."
+      - ms: "Perhati tanda awal beban deria, contohnya menutup telinga, berpaling, menjadi senyap atau lebih banyak bergerak."
+        en: "Watch for early signs of sensory overload, such as covering ears, turning away, going quiet or moving more."
+      - ms: "Pilih satu perubahan kecil untuk dicuba, contohnya fon kepala peredam bunyi di pasar raya atau membuang label baju."
+        en: "Choose one small change to try, such as noise-reducing headphones at the supermarket or cutting out clothing labels."
+      - ms: "Perhati sama ada perubahan itu membantu. Jika tidak, cuba cara lain."
+        en: "Notice whether the change helps. If not, try something else."
+    sesuaikan:
+      - ms: "Seorang anak boleh sensitif kepada satu deria dan pada masa yang sama mencari rangsangan bagi deria lain."
+        en: "A child can be sensitive in one sense and seek more input in another at the same time."
+      - ms: "Jika anda bimbang tentang keperluan deria anak, juru terapi carakerja boleh membuat penilaian."
+        en: "If you are concerned about your child's sensory needs, an occupational therapist can carry out an assessment."
+    lembaran:
+      ms: "Profil Deria Anak Saya"
+      en: "My Child's Sensory Profile"
+      ket_ms: "Jadual deria: apa yang anak elak, apa yang anak cari dan perubahan kecil untuk dicuba."
+      ket_en: "A senses table: what your child avoids, what they seek and small changes to try."
+  - id: log-pemerhatian
+    ms: "Log Pemerhatian Harian"
+    en: "Daily Observation Log"
+    intro_ms: "Catatan ringkas setiap hari membantu anda melihat corak yang mungkin tidak ketara."
+    intro_en: "A short daily note helps you see patterns that might otherwise go unnoticed."
+    langkah:
+      - ms: "Pilih satu atau dua minggu untuk mencatat. Log yang ringkas lebih baik daripada log panjang yang tidak diisi."
+        en: "Choose one or two weeks to keep notes. A short log is better than a long one that never gets filled in."
+      - ms: "Apabila berlaku kejadian, catat tiga perkara: Sebelum (apa yang berlaku sebelumnya), Semasa (apa yang anak lakukan) dan Selepas (apa yang berlaku kemudian dan apa yang membantu)."
+        en: "When something happens, note three things: Before (what happened first), During (what your child did) and After (what happened next and what helped)."
+      - ms: "Catat juga hari yang baik, supaya anda nampak apa yang berjalan lancar."
+        en: "Note the good days too, so you can see what is going well."
+      - ms: "Pada hujung minggu, baca semula dan cari corak: masa, tempat, aktiviti atau keadaan yang berulang."
+        en: "At the end of the week, read it back and look for patterns: times, places, activities or conditions that repeat."
+      - ms: "Bawa log ini apabila berjumpa doktor, guru atau ahli terapi. Ia membantu mereka memahami anak anda."
+        en: "Bring the log when you see a doctor, teacher or therapist. It helps them understand your child."
+    sesuaikan:
+      - ms: "Format Sebelum–Semasa–Selepas ini berasaskan kaedah pemerhatian ABC yang biasa digunakan oleh profesional."
+        en: "This Before–During–After format is based on the ABC observation method commonly used by professionals."
+      - ms: "Jika lebih mudah, catat di telefon, contohnya nota suara atau mesej kepada diri sendiri."
+        en: "If it is easier, keep notes on your phone, for example a voice note or a message to yourself."
+    lembaran:
+      ms: "Log Pemerhatian Harian"
+      en: "Daily Observation Log"
+      ket_ms: "Log 7 hari dengan ruangan Sebelum, Semasa, Selepas dan Apa yang membantu."
+      ket_en: "A 7-day log with Before, During, After and What helped columns."
+
+refleksi:
+  - ms: "Apakah pencetus yang paling kerap bagi anak saya minggu ini?"
+    en: "What was the most frequent trigger for my child this week?"
+  - ms: "Adakah ada pencetus yang saya tidak sedar sebelum ini?"
+    en: "Were there triggers I had not noticed before?"
+  - ms: "Apakah tanda awal yang muncul sebelum anak menjadi sangat tertekan?"
+    en: "What early signs appear before my child becomes very distressed?"
+  - ms: "Apakah satu perubahan kecil di rumah yang boleh saya cuba?"
+    en: "What is one small change I could try at home?"
+
+bahan:
+  - url: /artikel/perbezaan-deria-autisme/
+    ms: "Memahami perbezaan deria anak autisme"
+    en: "Understanding sensory differences in autistic children"
+    ket_ms: "Artikel di laman ini tentang deria yang terlalu sensitif dan kurang sensitif."
+    ket_en: "An article on this site about over- and under-sensitivity."
+  - url: /artikel/meltdown-atau-tantrum/
+    ms: "Meltdown atau tantrum?"
+    en: "Meltdown or tantrum?"
+    ket_ms: "Memahami perbezaannya untuk menyokong anak."
+    ket_en: "Understanding the difference so you can support your child."
+  - url: https://www.autism.org.uk/advice-and-guidance
+    luar: true
+    ms: "National Autistic Society: Advice and guidance"
+    en: "National Autistic Society: Advice and guidance"
+    ket_ms: "Panduan dalam Bahasa Inggeris, termasuk tentang deria dan kebimbangan."
+    ket_en: "Guidance including sensory differences and anxiety."
