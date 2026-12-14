@@ -1,0 +1,130 @@
+# Minggu 3: Menyokong Regulasi Emosi. Teks BM (ms) dan EN (en) bersebelahan.
+nombor: 3
+warna: peach
+ms: "Menyokong Regulasi Emosi"
+en: "Supporting Emotional Regulation"
+fokus_ms: "Minggu ini kita mencuba strategi praktikal: menyediakan kit tenang, menggunakan ko-regulasi dan memilih aktiviti yang sesuai dengan keperluan anak."
+fokus_en: "This week we try practical strategies: preparing a calm kit, using co-regulation and choosing activities that suit your child's needs."
+
+objektif:
+  - ms: "Memahami maksud ko-regulasi dan kenapa ketenangan orang dewasa penting."
+    en: "Understand what co-regulation means and why an adult's calm matters."
+  - ms: "Menyediakan kit sokongan tenang yang sesuai dengan anak."
+    en: "Put together a calm support kit that suits your child."
+  - ms: "Memilih aktiviti regulasi berdasarkan keperluan deria dan minat anak."
+    en: "Choose regulation activities based on your child's sensory needs and interests."
+
+penerangan:
+  - ms: "Regulasi emosi ialah kebolehan untuk kembali tenang selepas mengalami perasaan yang kuat. Kanak-kanak kecil, sama ada autisme atau tidak, banyak bergantung kepada orang dewasa untuk membantu mereka bertenang. Proses ini dipanggil ko-regulasi."
+    en: "Emotional regulation is the ability to return to calm after a strong feeling. Young children, autistic or not, rely a great deal on adults to help them settle. This is called co-regulation."
+  - ms: "Dalam ko-regulasi, kita menggunakan suara yang tenang, kata-kata yang sedikit, ruang yang selamat dan kehadiran kita untuk membantu anak. Sebelum menenangkan anak, kita juga perlu menjaga ketenangan sendiri, dan itu tidak selalu mudah."
+    en: "In co-regulation, we use a calm voice, few words, a safe space and our presence to help the child. Before we can calm our child, we also need to look after our own calm, and that is not always easy."
+  - ms: "Strategi yang membantu seorang anak mungkin tidak membantu anak lain. Gunakan apa yang anda pelajari pada Minggu 1 dan 2 untuk memilih."
+    en: "A strategy that helps one child may not help another. Use what you learned in Weeks 1 and 2 to choose."
+
+topik:
+  - id: kit-tenang
+    ms: "Kit Sokongan Tenang Saya"
+    en: "My Calm Support Toolkit"
+    intro_ms: "Sediakan beberapa barang dan satu sudut yang anak boleh gunakan untuk bertenang."
+    intro_en: "Prepare a few items and a corner your child can use to settle."
+    langkah:
+      - ms: "Sediakan sebuah kotak atau beg kecil."
+        en: "Find a small box or bag."
+      - ms: "Isikan 4 hingga 6 barang yang anda tahu menenangkan anak, contohnya mainan picit, kain atau patung lembut, fon kepala peredam bunyi, buku kegemaran, foto keluarga atau kad emosi."
+        en: "Fill it with 4 to 6 things you know help your child feel calm, such as a squeeze toy, a soft cloth or toy, noise-reducing headphones, a favourite book, family photos or emotion cards."
+      - ms: "Perkenalkan kit ketika anak sudah tenang, bukan ketika dia sedang tertekan."
+        en: "Introduce the kit when your child is already calm, not while they are upset."
+      - ms: "Sediakan satu “sudut tenang” di rumah: tempat yang lebih senyap, dengan lampu lembut dan bantal."
+        en: "Set up a “calm corner” at home: a quieter spot with soft light and cushions."
+      - ms: "Ajak anak, tanpa paksaan, ke sudut atau kit ini apabila anda nampak tanda awal tertekan."
+        en: "Invite your child, without forcing, to use the corner or kit when you see early signs of distress."
+    sesuaikan:
+      - ms: "Sudut tenang bukan tempat hukuman atau “time-out”. Ia tempat selamat yang anak boleh pilih sendiri."
+        en: "A calm corner is not a punishment or a “time-out”. It is a safe place your child can choose for themselves."
+      - ms: "Pastikan semua barang selamat untuk umur anak, tanpa bahagian kecil yang boleh ditelan."
+        en: "Make sure every item is safe for your child's age, with no small parts that could be swallowed."
+    lembaran:
+      ms: "Senarai Semak Kit Sokongan Tenang"
+      en: "Calm Support Toolkit Checklist"
+      ket_ms: "Idea barang mengikut deria, dan ruang untuk mencatat apa yang membantu anak."
+      ket_en: "Item ideas by sense, with space to note what helps your child."
+  - id: ko-regulasi
+    ms: "Strategi Ko-regulasi"
+    en: "Co-regulation Strategies"
+    intro_ms: "Langkah ringkas yang boleh anda gunakan ketika anak sedang berasa sangat tertekan."
+    intro_en: "Simple steps you can use when your child is very distressed."
+    langkah:
+      - ms: "Jaga diri dahulu. Tarik nafas perlahan, longgarkan bahu dan rendahkan suara."
+        en: "Look after yourself first. Breathe slowly, relax your shoulders and lower your voice."
+      - ms: "Kurangkan kata-kata. Guna ayat yang pendek dan tenang, contohnya “Ibu ada di sini.”"
+        en: "Use fewer words. Keep sentences short and calm, for example “I'm here.”"
+      - ms: "Kurangkan rangsangan. Perlahankan bunyi, malapkan lampu atau beri anak ruang."
+        en: "Reduce stimulation. Lower the noise, dim the lights or give your child space."
+      - ms: "Pastikan anak selamat. Kekal berdekatan tanpa memaksa sentuhan, kecuali anak memang suka dipeluk."
+        en: "Keep your child safe. Stay close without forcing touch, unless your child likes to be held."
+      - ms: "Tunggu. Selepas anak tenang, barulah bercakap ringkas atau namakan perasaannya: “Tadi bising sangat. Adik takut.”"
+        en: "Wait. Once your child is calm, speak briefly or name the feeling: “It was very loud. You were scared.”"
+    sesuaikan:
+      - ms: "Ketika anak dalam meltdown, itu bukan masa untuk mengajar atau memberi akibat. Fokus kepada keselamatan dan ketenangan."
+        en: "During a meltdown is not the time to teach or give consequences. Focus on safety and calm."
+      - ms: "Jika anak atau orang lain berisiko cedera, utamakan keselamatan dan dapatkan bantuan profesional untuk merancang pelan keselamatan."
+        en: "If your child or others are at risk of harm, put safety first and seek professional help to plan for safety."
+    lembaran:
+      ms: "Kad Peringatan Ko-regulasi"
+      en: "Co-regulation Reminder Card"
+      ket_ms: "Kad kecil untuk ibu bapa dengan lima langkah, boleh ditampal di peti sejuk atau disimpan di dompet."
+      ket_en: "A small card for parents with the five steps, to stick on the fridge or keep in your wallet."
+  - id: aktiviti-regulasi
+    ms: "Memilih Aktiviti Regulasi yang Sesuai"
+    en: "Choosing Suitable Regulation Activities"
+    intro_ms: "Padankan aktiviti dengan profil deria dan minat anak, dan cuba ketika anak tenang supaya ia menjadi biasa."
+    intro_en: "Match activities to your child's sensory profile and interests, and practise them when calm so they become familiar."
+    langkah:
+      - ms: "Lihat semula profil deria anak daripada Minggu 2."
+        en: "Look back at your child's sensory profile from Week 2."
+      - ms: "Pilih aktiviti mengikut keperluan. Untuk anak yang perlukan kurang rangsangan: sudut senyap, buku atau muzik perlahan. Untuk anak yang mencari pergerakan: melompat, berayun, menolak dinding atau berjalan."
+        en: "Choose activities by need. For a child who needs less input: a quiet corner, books or soft music. For a child who seeks movement: jumping, swinging, pushing against a wall or walking."
+      - ms: "Cuba satu aktiviti pada satu masa, ketika anak tenang, supaya ia menjadi biasa."
+        en: "Try one activity at a time, while your child is calm, so it becomes familiar."
+      - ms: "Gunakan gambar aktiviti supaya anak boleh memilih sendiri apa yang dia perlukan."
+        en: "Use activity pictures so your child can choose what they need."
+      - ms: "Catat apa yang membantu dan apa yang tidak."
+        en: "Note what helps and what doesn't."
+    sesuaikan:
+      - ms: "Aktiviti pernafasan seperti meniup buih sabun atau kincir angin kertas boleh dicuba, tetapi tidak semua anak berumur 4 hingga 6 tahun bersedia untuknya."
+        en: "Breathing activities such as blowing bubbles or a paper pinwheel are worth trying, but not every 4 to 6-year-old is ready for them."
+      - ms: "Hormati pilihan anak. Jika dia menolak, cuba lain kali atau dengan cara lain."
+        en: "Respect your child's choice. If they say no, try again another time or in another way."
+    lembaran:
+      ms: "Kad Pilihan Aktiviti Tenang"
+      en: "Calm Activity Choice Cards"
+      ket_ms: "Kad bergambar aktiviti tenang dan aktiviti pergerakan untuk anak memilih."
+      ket_en: "Picture cards of calming and movement activities for your child to choose from."
+
+refleksi:
+  - ms: "Strategi manakah yang paling membantu anak saya minggu ini?"
+    en: "Which strategy helped my child most this week?"
+  - ms: "Apakah yang membantu saya sendiri kekal tenang?"
+    en: "What helped me stay calm myself?"
+  - ms: "Pada saat yang sukar, apakah yang ingin saya lakukan secara berbeza lain kali?"
+    en: "In a difficult moment, what would I like to do differently next time?"
+  - ms: "Barang atau aktiviti apakah yang ingin saya tambah ke dalam kit tenang?"
+    en: "What item or activity would I like to add to the calm kit?"
+
+bahan:
+  - url: /artikel/meltdown-atau-tantrum/
+    ms: "Meltdown atau tantrum?"
+    en: "Meltdown or tantrum?"
+    ket_ms: "Cara menyokong anak semasa dan selepas meltdown."
+    ket_en: "How to support your child during and after a meltdown."
+  - url: /artikel/intervensi-melalui-ibu-bapa-autisme/
+    ms: "Intervensi melalui ibu bapa untuk anak autisme"
+    en: "Parent-mediated intervention for autistic children"
+    ket_ms: "Apa kata kajian terkini tentang peranan ibu bapa."
+    ket_en: "What recent research says about the role of parents."
+  - url: /artikel/perbezaan-deria-autisme/
+    ms: "Memahami perbezaan deria anak autisme"
+    en: "Understanding sensory differences in autistic children"
+    ket_ms: "Idea sokongan deria di rumah."
+    ket_en: "Ideas for sensory support at home."

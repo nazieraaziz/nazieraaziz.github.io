@@ -1,0 +1,154 @@
+---
+layout: default
+---
+{%- comment -%}
+  P.E.A.C.E. week page. All text lives in _data/peace_minggu/m<N>.yml (BM + EN side by side).
+  The page file only needs front matter: layout: peace-minggu, minggu: m1 (and the usual title/description).
+{%- endcomment -%}
+{%- assign m = site.data.peace_minggu[page.minggu] -%}
+{%- assign n = m.nombor -%}
+{%- assign prev_no = n | minus: 1 -%}
+{%- assign next_no = n | plus: 1 -%}
+<main class="peace pc-w-{{ m.warna }}">
+{% include peace-nav.html %}
+
+  <section class="pc-week-hero" aria-labelledby="pc-title">
+    <div class="wrap">
+      <p class="pc-crumb"><a href="/peace/#program"><span class="ms">Program 4 minggu</span><span class="en">The 4-week programme</span></a></p>
+      <p class="pc-eyebrow"><span class="ms">Minggu {{ n }} daripada 4</span><span class="en">Week {{ n }} of 4</span></p>
+      <h1 id="pc-title"><span class="ms">{{ m.ms }}</span><span class="en">{{ m.en }}</span></h1>
+      <p class="pc-vision"><span class="ms">{{ m.fokus_ms }}</span><span class="en">{{ m.fokus_en }}</span></p>
+      <ol class="pc-toc" aria-label="Topik / Topics">
+{%- for t in m.topik %}
+        <li><a href="#{{ t.id }}"><b>{{ n }}.{{ forloop.index }}</b> <span class="ms">{{ t.ms }}</span><span class="en">{{ t.en }}</span></a></li>
+{%- endfor %}
+      </ol>
+    </div>
+  </section>
+
+  <section class="pc-sec" aria-labelledby="h-objektif">
+    <div class="wrap pc-intro-grid">
+      <div class="pc-objectives">
+        <h2 id="h-objektif"><span class="ms">Objektif pembelajaran</span><span class="en">Learning objectives</span></h2>
+        <p class="pc-small"><span class="ms">Pada akhir minggu ini, ibu bapa diharap dapat:</span><span class="en">By the end of this week, parents will hopefully be able to:</span></p>
+        <ol>
+{%- for o in m.objektif %}
+          <li><span class="ms">{{ o.ms }}</span><span class="en">{{ o.en }}</span></li>
+{%- endfor %}
+        </ol>
+      </div>
+      <div class="pc-explain">
+        <h2><span class="ms">Penerangan ringkas</span><span class="en">A short explanation</span></h2>
+{%- for p in m.penerangan %}
+        <p><span class="ms">{{ p.ms }}</span><span class="en">{{ p.en }}</span></p>
+{%- endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="pc-sec" aria-labelledby="h-aktiviti">
+    <div class="wrap">
+      <div class="pc-head">
+        <p class="pc-eyebrow"><span class="ms">Aktiviti praktikal</span><span class="en">Practical activities</span></p>
+        <h2 class="pc-h2" id="h-aktiviti"><span class="ms">Tiga aktiviti untuk minggu ini</span><span class="en">Three activities for this week</span></h2>
+        <p><span class="ms">Cuba satu aktiviti pada satu masa. Tiada tarikh akhir: ambil masa yang anda dan anak perlukan.</span><span class="en">Try one activity at a time. There is no deadline: take the time you and your child need.</span></p>
+      </div>
+      <div class="pc-topics">
+{%- for t in m.topik %}
+        <article class="pc-topic" id="{{ t.id }}" aria-labelledby="{{ t.id }}-h">
+          <header>
+            <span class="pc-topic-no">{{ n }}.{{ forloop.index }}</span>
+            <h3 id="{{ t.id }}-h"><span class="ms">{{ t.ms }}</span><span class="en">{{ t.en }}</span></h3>
+          </header>
+          <p class="pc-topic-intro"><span class="ms">{{ t.intro_ms }}</span><span class="en">{{ t.intro_en }}</span></p>
+          <div class="pc-topic-body">
+            <div>
+              <h4><span class="ms">Langkah demi langkah</span><span class="en">Step by step</span></h4>
+              <ol class="pc-langkah">
+{%- for l in t.langkah %}
+                <li><span class="ms">{{ l.ms }}</span><span class="en">{{ l.en }}</span></li>
+{%- endfor %}
+              </ol>
+            </div>
+            <aside class="pc-adapt">
+              <h4><span class="ms">Sesuaikan untuk anak anda</span><span class="en">Adapt it for your child</span></h4>
+              <ul>
+{%- for s in t.sesuaikan %}
+                <li><span class="ms">{{ s.ms }}</span><span class="en">{{ s.en }}</span></li>
+{%- endfor %}
+              </ul>
+            </aside>
+          </div>
+          <p class="pc-sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>
+            <span><b><span class="ms">Lembaran kerja: {{ t.lembaran.ms }}</span><span class="en">Worksheet: {{ t.lembaran.en }}</span></b>
+            <span class="ms">{{ t.lembaran.ket_ms }}</span><span class="en">{{ t.lembaran.ket_en }}</span></span>
+{%- if t.lembaran.url %}
+            <a class="btn pc-btn" href="{{ t.lembaran.url }}"><span class="ms">Muat turun PDF</span><span class="en">Download PDF</span></a>
+{%- else %}
+            <span class="pc-tag"><span class="ms">PDF · akan datang</span><span class="en">PDF · coming soon</span></span>
+{%- endif %}
+          </p>
+        </article>
+{%- endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="pc-sec" aria-labelledby="h-refleksi">
+    <div class="wrap pc-end-grid">
+      <div class="pc-reflect">
+        <h2 id="h-refleksi"><span class="ms">Soalan refleksi</span><span class="en">Reflection questions</span></h2>
+        <p class="pc-small"><span class="ms">Tulis jawapan di buku nota, di telefon atau dalam jurnal refleksi. Tiada jawapan betul atau salah.</span><span class="en">Write your answers in a notebook, on your phone or in the reflection journal. There are no right or wrong answers.</span></p>
+        <ol>
+{%- for q in m.refleksi %}
+          <li><span class="ms">{{ q.ms }}</span><span class="en">{{ q.en }}</span></li>
+{%- endfor %}
+        </ol>
+      </div>
+
+      <div class="pc-progress" data-pc-progress>
+        <h2><span class="ms">Kemajuan minggu ini</span><span class="en">This week's progress</span></h2>
+        <div class="pc-bar" role="progressbar" aria-valuemin="0" aria-valuemax="{{ m.topik | size }}" aria-valuenow="0" aria-label="Kemajuan / Progress"><span></span></div>
+        <p class="pc-count" aria-live="polite"><b data-pc-done>0</b> / {{ m.topik | size }} <span class="ms">aktiviti dicuba</span><span class="en">activities tried</span></p>
+        <ul class="pc-checks">
+{%- for t in m.topik %}
+          <li><label><input type="checkbox" data-pc="m{{ n }}-{{ forloop.index }}"><span><span class="ms">{{ t.ms }}</span><span class="en">{{ t.en }}</span></span></label></li>
+{%- endfor %}
+        </ul>
+        <p class="pc-small"><span class="ms">Tanda disimpan dalam pelayar anda sahaja dan dikongsi dengan senarai semak di <a href="/peace/#kemajuan">halaman utama P.E.A.C.E.</a></span><span class="en">Ticks are saved in your browser only and shared with the checklist on the <a href="/peace/#kemajuan">P.E.A.C.E. home page</a>.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pc-sec" aria-labelledby="h-bahan">
+    <div class="wrap">
+      <div class="pc-head">
+        <p class="pc-eyebrow"><span class="ms">Bacaan lanjut</span><span class="en">Further reading</span></p>
+        <h2 class="pc-h2" id="h-bahan"><span class="ms">Bahan cadangan untuk ibu bapa</span><span class="en">Suggested resources for parents</span></h2>
+      </div>
+      <ul class="pc-links">
+{%- for b in m.bahan %}
+        <li><a href="{{ b.url }}"{% if b.luar %} rel="noopener"{% endif %}><span class="ms">{{ b.ms }}</span><span class="en">{{ b.en }}</span></a>
+          <span><span class="ms">{{ b.ket_ms }}</span><span class="en">{{ b.ket_en }}</span></span></li>
+{%- endfor %}
+      </ul>
+
+      <p class="pc-notice pc-notice-end"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+        <span><span class="ms">P.E.A.C.E. ialah program cadangan dan sumber pendidikan, bukan intervensi yang disahkan secara klinikal. Ia tidak menggantikan penilaian profesional, terapi carakerja, sokongan psikologi atau perkhidmatan klinikal lain. <a href="/peace/#penting">Baca penafian penuh</a>.</span><span class="en">P.E.A.C.E. is a proposed programme and an educational resource, not a clinically validated intervention. It does not replace professional assessment, occupational therapy, psychological support or other clinical services. <a href="/peace/#penting">Read the full disclaimer</a>.</span></span></p>
+
+      <nav class="pc-pager" aria-label="Minggu / Weeks">
+{%- if n > 1 %}
+        <a class="pc-prev" href="/peace/minggu-{{ prev_no }}/"><small><span class="ms">← Minggu {{ prev_no }}</span><span class="en">← Week {{ prev_no }}</span></small>{% assign pk = 'm' | append: prev_no %}<span class="ms">{{ site.data.peace_minggu[pk].ms }}</span><span class="en">{{ site.data.peace_minggu[pk].en }}</span></a>
+{%- else %}
+        <a class="pc-prev" href="/peace/tentang/"><small><span class="ms">← Sebelum bermula</span><span class="en">← Before you start</span></small><span class="ms">Tentang P.E.A.C.E.</span><span class="en">About P.E.A.C.E.</span></a>
+{%- endif %}
+{%- if n < 4 %}
+        <a class="pc-next" href="/peace/minggu-{{ next_no }}/"><small><span class="ms">Minggu {{ next_no }} →</span><span class="en">Week {{ next_no }} →</span></small>{% assign nk = 'm' | append: next_no %}<span class="ms">{{ site.data.peace_minggu[nk].ms }}</span><span class="en">{{ site.data.peace_minggu[nk].en }}</span></a>
+{%- else %}
+        <a class="pc-next" href="/peace/#kemajuan"><small><span class="ms">Selesai →</span><span class="en">Finished →</span></small><span class="ms">Kembali ke papan program</span><span class="en">Back to the programme overview</span></a>
+{%- endif %}
+      </nav>
+    </div>
+  </section>
+</main>
+<script src="/assets/peace.js?v={{ site.time | date: '%s' }}" defer></script>

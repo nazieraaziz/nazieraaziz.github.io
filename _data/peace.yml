@@ -10,27 +10,27 @@
   url: /peace/tentang/
   ms: Tentang P.E.A.C.E.
   en: About P.E.A.C.E.
-  siap: false
+  siap: true
 - id: minggu-1
   url: /peace/minggu-1/
   ms: Minggu 1
   en: Week 1
-  siap: false
+  siap: true
 - id: minggu-2
   url: /peace/minggu-2/
   ms: Minggu 2
   en: Week 2
-  siap: false
+  siap: true
 - id: minggu-3
   url: /peace/minggu-3/
   ms: Minggu 3
   en: Week 3
-  siap: false
+  siap: true
 - id: minggu-4
   url: /peace/minggu-4/
   ms: Minggu 4
   en: Week 4
-  siap: false
+  siap: true
 - id: sumber
   url: /peace/sumber/
   ms: Sumber & Muat Turun

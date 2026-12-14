@@ -1,0 +1,130 @@
+---
+layout: default
+halaman: peace
+tiang: peace
+peace: tentang
+gaya_tambahan: /assets/peace.css
+title_ms: "Tentang P.E.A.C.E."
+title_en: "About P.E.A.C.E."
+description: "Tentang P.E.A.C.E.: apa itu program ini, untuk siapa, bagaimana ia berfungsi dan pendekatannya. Program cadangan untuk ibu bapa anak autisme berumur 4–6 tahun."
+---
+<main class="peace pc-w-sage">
+{% include peace-nav.html %}
+
+  <section class="pc-week-hero" aria-labelledby="pc-title">
+    <div class="wrap">
+      <p class="pc-crumb"><a href="/peace/"><span class="ms">P.E.A.C.E.</span><span class="en">P.E.A.C.E.</span></a></p>
+      <p class="pc-eyebrow"><span class="ms">Tentang program</span><span class="en">About the programme</span></p>
+      <h1 id="pc-title"><span class="ms">Tentang P.E.A.C.E.</span><span class="en">About P.E.A.C.E.</span></h1>
+      <p class="pc-vision"><span class="ms">P.E.A.C.E. (Parent Empowerment and Children's Emotional Regulation) ialah program keibubapaan digital empat minggu yang percuma dan dwibahasa. Ia membantu ibu bapa dan penjaga memahami serta menyokong regulasi emosi anak autisme berumur 4 hingga 6 tahun melalui aktiviti praktikal di rumah.</span><span class="en">P.E.A.C.E. (Parent Empowerment and Children's Emotional Regulation) is a free, bilingual, four-week digital parenting programme. It helps parents and caregivers understand and support emotional regulation in autistic children aged 4 to 6 through practical activities at home.</span></p>
+    </div>
+  </section>
+
+  <section class="pc-sec" aria-labelledby="h-kenapa">
+    <div class="wrap pc-intro-grid">
+      <div class="pc-explain">
+        <h2 id="h-kenapa"><span class="ms">Kenapa regulasi emosi?</span><span class="en">Why emotional regulation?</span></h2>
+        <p><span class="ms">Perasaan yang kuat adalah sebahagian daripada kehidupan setiap kanak-kanak. Anak kecil belajar mengurus emosi sedikit demi sedikit, dengan bantuan orang dewasa di sekeliling mereka.</span><span class="en">Strong feelings are part of every child's life. Young children learn to manage emotions little by little, with help from the adults around them.</span></p>
+        <p><span class="ms">Bagi anak autisme, perbezaan dalam komunikasi, deria dan cara memproses perubahan boleh menjadikan sesetengah situasi lebih mencabar. Setiap anak berbeza, dan tidak semua anak mengalami cabaran yang sama.</span><span class="en">For autistic children, differences in communication, the senses and how change is processed can make some situations more challenging. Every child is different, and not every child faces the same challenges.</span></p>
+        <p><span class="ms">Ibu bapa ialah orang yang paling banyak meluangkan masa bersama anak. P.E.A.C.E. cuba membantu ibu bapa lebih memahami anak dan berasa lebih yakin menyokongnya dalam kehidupan harian.</span><span class="en">Parents are the people who spend the most time with their child. P.E.A.C.E. aims to help parents understand their child better and feel more confident supporting them in everyday life.</span></p>
+      </div>
+      <div class="pc-objectives">
+        <h2><span class="ms">Untuk siapa?</span><span class="en">Who is it for?</span></h2>
+        <ul class="pc-for">
+          <li><b><span class="ms">Ibu bapa dan penjaga</span><span class="en">Parents and caregivers</span></b> <span><span class="ms">anak autisme berumur 4 hingga 6 tahun.</span><span class="en">of autistic children aged 4 to 6.</span></span></li>
+          <li><b><span class="ms">Ahli keluarga</span><span class="en">Family members</span></b> <span><span class="ms">seperti datuk nenek dan adik-beradik yang lebih dewasa, yang turut menjaga anak.</span><span class="en">such as grandparents and older siblings who help care for the child.</span></span></li>
+          <li><b><span class="ms">Pendidik</span><span class="en">Educators</span></b> <span><span class="ms">seperti guru tadika dan pengasuh, yang ingin bekerjasama dengan ibu bapa.</span><span class="en">such as preschool teachers and childminders who want to work with parents.</span></span></li>
+        </ul>
+        <p class="pc-small"><span class="ms">Sesetengah aktiviti mungkin juga berguna untuk anak lain, tetapi program ini direka dengan anak autisme 4–6 tahun dalam fikiran.</span><span class="en">Some activities may also be useful for other children, but the programme was designed with autistic 4 to 6-year-olds in mind.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pc-sec" aria-labelledby="h-cara">
+    <div class="wrap">
+      <div class="pc-head">
+        <p class="pc-eyebrow"><span class="ms">Bagaimana ia berfungsi</span><span class="en">How it works</span></p>
+        <h2 class="pc-h2" id="h-cara"><span class="ms">Empat minggu, satu tema setiap minggu</span><span class="en">Four weeks, one theme each week</span></h2>
+        <p><span class="ms">Setiap minggu membina daripada minggu sebelumnya: dari memahami, kepada mengenal pencetus, kepada menyokong, dan akhirnya kepada sokongan harian.</span><span class="en">Each week builds on the one before: from understanding, to recognising triggers, to supporting, and finally to everyday support.</span></p>
+      </div>
+      <ol class="pc-weeks">
+{%- for n in (1..4) %}{% assign k = 'm' | append: n %}{% assign w = site.data.peace_minggu[k] %}
+        <li class="pc-week">
+          <span class="pc-week-no"><span class="ms">Minggu {{ n }}</span><span class="en">Week {{ n }}</span></span>
+          <h3><a href="/peace/minggu-{{ n }}/"><span class="ms">{{ w.ms }}</span><span class="en">{{ w.en }}</span></a></h3>
+          <ul>
+{%- for t in w.topik %}
+            <li><span class="ms">{{ t.ms }}</span><span class="en">{{ t.en }}</span></li>
+{%- endfor %}
+          </ul>
+        </li>
+{%- endfor %}
+      </ol>
+
+      <h3 class="pc-sub"><span class="ms">Setiap minggu mengandungi</span><span class="en">Each week includes</span></h3>
+      <ul class="pc-parts">
+        <li><b>1</b><span class="ms">Objektif pembelajaran</span><span class="en">Learning objectives</span></li>
+        <li><b>2</b><span class="ms">Penerangan ringkas</span><span class="en">A short explanation</span></li>
+        <li><b>3</b><span class="ms">Aktiviti langkah demi langkah</span><span class="en">Step-by-step activities</span></li>
+        <li><b>4</b><span class="ms">Lembaran kerja boleh muat turun</span><span class="en">Downloadable worksheets</span></li>
+        <li><b>5</b><span class="ms">Soalan refleksi</span><span class="en">Reflection questions</span></li>
+        <li><b>6</b><span class="ms">Bahan cadangan untuk ibu bapa</span><span class="en">Suggested resources for parents</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="pc-sec" aria-labelledby="h-pendekatan">
+    <div class="wrap">
+      <div class="pc-head">
+        <p class="pc-eyebrow"><span class="ms">Pendekatan</span><span class="en">Approach</span></p>
+        <h2 class="pc-h2" id="h-pendekatan"><span class="ms">Cara P.E.A.C.E. melihat anak dan ibu bapa</span><span class="en">How P.E.A.C.E. sees children and parents</span></h2>
+      </div>
+      <ul class="pc-principles">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>
+          <b><span class="ms">Memerhati sebelum bertindak</span><span class="en">Observe before acting</span></b>
+          <span><span class="ms">Kita bermula dengan memahami anak, bukan dengan mengubah tingkah lakunya.</span><span class="en">We start by understanding the child, not by changing their behaviour.</span></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="10" r="2.2"/><path d="M3 19c0-2.8 2.2-5 5-5s5 2.2 5 5M13 19c0-1.9 1.3-3.6 3-3.6s3 1.7 3 3.6"/></svg>
+          <b><span class="ms">Ko-regulasi</span><span class="en">Co-regulation</span></b>
+          <span><span class="ms">Anak kecil belajar bertenang bersama orang dewasa yang tenang di sisinya.</span><span class="en">Young children learn to settle alongside a calm adult.</span></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8z"/></svg>
+          <b><span class="ms">Bermula daripada kekuatan</span><span class="en">Start from strengths</span></b>
+          <span><span class="ms">Minat dan kekuatan anak digunakan sebagai jambatan untuk aktiviti.</span><span class="en">A child's interests and strengths are used as a bridge into activities.</span></span></li>
+        <li><svg viewBox="0 0 200 110" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M100 55C125 15 180 15 180 55S125 95 100 55 20 95 20 55 75 15 100 55Z"/></svg>
+          <b><span class="ms">Menghormati neurodiversiti</span><span class="en">Neurodiversity-affirming</span></b>
+          <span><span class="ms">Semua cara berkomunikasi dan keperluan deria dihormati. Matlamatnya anak berasa selamat dan difahami.</span><span class="en">Every way of communicating and every sensory need is respected. The aim is for the child to feel safe and understood.</span></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-6 8 6"/><path d="M6 10v9h12v-9"/></svg>
+          <b><span class="ms">Ibu bapa sebagai pakar tentang anak</span><span class="en">Parents as experts on their child</span></b>
+          <span><span class="ms">Anda yang paling mengenali anak. Sesuaikan, ringkaskan atau langkau mana-mana aktiviti.</span><span class="en">You know your child best. Adapt, shorten or skip any activity.</span></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <b><span class="ms">Ikut rentak sendiri</span><span class="en">Go at your own pace</span></b>
+          <span><span class="ms">Empat minggu ialah panduan, bukan peraturan. Ulang atau berhenti seketika bila perlu.</span><span class="en">Four weeks is a guide, not a rule. Repeat or pause whenever you need to.</span></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="pc-sec" aria-labelledby="h-perlu">
+    <div class="wrap pc-intro-grid">
+      <div class="pc-explain">
+        <h2 id="h-perlu"><span class="ms">Apa yang anda perlukan</span><span class="en">What you need</span></h2>
+        <ul class="pc-for">
+          <li><span class="ms">Buku nota atau telefon untuk mencatat pemerhatian.</span><span class="en">A notebook or phone to write down observations.</span></li>
+          <li><span class="ms">Pencetak (pilihan) untuk lembaran kerja dan kad emosi.</span><span class="en">A printer (optional) for worksheets and emotion cards.</span></li>
+          <li><span class="ms">Sedikit masa setiap hari, mengikut kesesuaian keluarga anda.</span><span class="en">A little time each day, whatever suits your family.</span></li>
+          <li><span class="ms">Kesabaran dengan anak, dan dengan diri sendiri.</span><span class="en">Patience with your child, and with yourself.</span></li>
+        </ul>
+        <div class="actions">
+          <a class="btn pc-btn" href="/peace/minggu-1/"><span class="ms">Mula Minggu 1</span><span class="en">Start Week 1</span></a>
+          <a class="btn pc-btn-alt" href="/peace/#kemajuan"><span class="ms">Senarai semak kemajuan</span><span class="en">Progress checklist</span></a>
+        </div>
+      </div>
+      <div class="pc-disclaimer">
+        <h2><span class="ms">Status program</span><span class="en">Programme status</span></h2>
+        <ul>
+          <li><span class="ms">P.E.A.C.E. ialah <b>program cadangan</b>. Ia belum diuji secara rasmi dan bukan intervensi yang disahkan secara klinikal.</span><span class="en">P.E.A.C.E. is a <b>proposed programme</b>. It has not been formally tested and is not a clinically validated intervention.</span></li>
+          <li><span class="ms">Ia tidak menggantikan penilaian profesional, terapi carakerja, sokongan psikologi atau perkhidmatan klinikal lain, dan tidak menjanjikan hasil perkembangan tertentu.</span><span class="en">It does not replace professional assessment, occupational therapy, psychological support or other clinical services, and does not promise specific developmental outcomes.</span></li>
+          <li><span class="ms">Maklum balas daripada ibu bapa dan pendidik amat dihargai untuk menambah baik program ini. <a href="/kerjasama/">Kongsi maklum balas</a>.</span><span class="en">Feedback from parents and educators is very welcome to help improve the programme. <a href="/kerjasama/">Share feedback</a>.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
