@@ -125,6 +125,7 @@
       if (pics.length) {
         const cover = el('button', 'cover'); cover.type = 'button';
         cover.setAttribute('aria-label', (lang() === 'en' ? 'View photos: ' : 'Lihat gambar: ') + title);
+        cover.style.setProperty('--bg', 'url("' + encodeURI(pics[0]) + '")');
         cover.append(img(pics[0], title, idx < 2));
         if (pics.length > 1) cover.append(el('span', 'count', '1 / ' + pics.length));
         cover.addEventListener('click', () => openViewer(pics, 0, title));

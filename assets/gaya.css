@@ -317,8 +317,9 @@ section.block .sect-h { font-size: clamp(2.5rem, 5vw, 3.5rem); line-height: 1.08
 /* Aktiviti: posts from data/aktiviti.json, edited through Pages CMS (.pages.yml) */
 .posts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: 1.5rem; }
 .post { background: var(--surface); border-radius: var(--r-m); overflow: hidden; display: grid; align-content: start; scroll-margin-top: 6rem; }
-.post .cover { display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; background: var(--tint); cursor: zoom-in; position: relative; }
-.post .cover img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+.post .cover { display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; background: var(--tint); cursor: zoom-in; position: relative; overflow: hidden; isolation: isolate; }
+.post .cover::before { content: ""; position: absolute; inset: -24px; z-index: -1; background: var(--bg, none) center / cover no-repeat; filter: blur(20px) saturate(1.1); opacity: .55; }
+.post .cover img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .post .count { position: absolute; right: .625rem; bottom: .625rem; padding: .125rem .625rem; border-radius: 999px; background: rgba(27, 22, 25, .75); color: #fff; font: 600 .8125rem/1.6 var(--body); }
 .post .body { padding: 1.25rem 1.375rem 1.5rem; display: grid; gap: .5rem; }
 .post time { justify-self: start; font: 600 .75rem/1.3 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
