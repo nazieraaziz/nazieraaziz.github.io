@@ -447,7 +447,7 @@
       const li = document.createElement('li'), a = document.createElement('a'), th = document.createElement('div'), im = document.createElement('img');
       const tag = document.createElement('span'), h = document.createElement('h3'), t = document.createElement('time');
       li.className = 'h-post'; a.href = '/aktiviti/#' + slug(p); th.className = 'thumb';
-      im.src = imgs(p)[0]; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; th.append(im);
+      im.src = imgs(p)[0]; th.style.setProperty('--bg', 'url("' + encodeURI(imgs(p)[0]) + '")'); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; th.append(im);
       tag.className = 'tag'; tag.textContent = lang() === 'en' ? 'Activity' : 'Aktiviti';
       h.textContent = pick(p, 'tajuk');
       const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(p.tarikh || ''));

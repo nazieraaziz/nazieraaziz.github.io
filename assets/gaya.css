@@ -191,8 +191,9 @@ body.menu-open { overflow: hidden; }
 .h-posts { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem 1.5rem; }
 @media (min-width: 760px) { .h-posts { grid-template-columns: repeat(3, 1fr); } }
 .h-post a { display: grid; gap: .875rem; align-content: start; text-decoration: none; color: inherit; }
-.h-post .thumb { border-radius: var(--r-m); overflow: hidden; background: var(--blush); }
-.h-post .thumb img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; transition: opacity .15s; }
+.h-post .thumb { position: relative; border-radius: var(--r-m); overflow: hidden; background: var(--blush); isolation: isolate; }
+.h-post .thumb::before { content: ""; position: absolute; inset: -24px; z-index: -1; background: var(--bg, none) center / cover no-repeat; filter: blur(20px) saturate(1.1); opacity: .55; }
+.h-post .thumb img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; transition: opacity .15s; }
 .h-post a:hover .thumb img { opacity: .9; }
 .h-post .tag { font: 600 .75rem/1.2 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
 .h-post h3 { font-size: 1.375rem; line-height: 1.25; }
@@ -201,7 +202,7 @@ body.menu-open { overflow: hidden; }
 @media (max-width: 759px) {
   .h-post a { grid-template-columns: 7.5rem 1fr; gap: .375rem 1rem; }
   .h-post .thumb { grid-row: span 3; }
-  .h-post .thumb img { aspect-ratio: 1; }
+  .h-post .thumb img { aspect-ratio: 4 / 3; }
   .h-post h3 { font-size: 1.125rem; }
 }
 .talks { list-style: none; margin: 3rem 0 0; padding: 0; border-top: 1px solid var(--line); }
