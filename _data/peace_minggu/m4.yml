@@ -45,6 +45,7 @@ topik:
       - ms: "Ada anak yang lebih selesa dengan jadual separuh hari, atau satu aktiviti pada satu masa."
         en: "Some children do better with a half-day schedule, or one activity at a time."
     lembaran:
+      url: /peace/pdf/p4-jadual-visual-harian.pdf
       ms: "Jadual Visual Harian"
       en: "Daily Visual Schedule"
       ket_ms: "Papan jadual dengan kad gambar aktiviti harian dan kad Mula–Kemudian."
@@ -71,6 +72,7 @@ topik:
       - ms: "Jika anda berasa sangat letih atau tertekan, berbual dengan orang yang anda percayai atau dapatkan sokongan profesional."
         en: "If you feel very exhausted or overwhelmed, talk to someone you trust or seek professional support."
     lembaran:
+      url: /peace/pdf/p4-jurnal-refleksi-ibu-bapa.pdf
       ms: "Jurnal Refleksi Ibu Bapa"
       en: "Parent Reflection Journal"
       ket_ms: "Soalan panduan untuk merenung empat minggu, dengan ruang menulis."
@@ -97,6 +99,7 @@ topik:
       - ms: "Pelan ini dokumen hidup. Ubah apabila anak membesar dan keperluannya berubah."
         en: "This plan is a living document. Update it as your child grows and their needs change."
     lembaran:
+      url: /peace/pdf/p4-pelan-sokongan-emosi-keluarga.pdf
       ms: "Pelan Sokongan Emosi Keluarga"
       en: "Family Emotional Support Plan"
       ket_ms: "Templat dua halaman yang menghimpunkan Minggu 1 hingga 3, sedia untuk dikongsi."

@@ -1,0 +1,18 @@
+{%- comment -%} Full 12-topic progress checklist (P.E.A.C.E. home + Refleksi). Ticks are shared with each week's own checklist via assets/peace.js. {%- endcomment -%}
+<div class="pc-progress" id="kemajuan" data-pc-progress>
+  <h3><span class="ms">Senarai semak kemajuan saya</span><span class="en">My progress checklist</span></h3>
+  <div class="pc-bar" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" aria-label="Kemajuan / Progress"><span></span></div>
+  <p class="pc-count" aria-live="polite"><b data-pc-done>0</b> / 12 <span class="ms">topik selesai</span><span class="en">topics done</span></p>
+{%- for n in (1..4) %}{% assign k = 'm' | append: n %}{% assign w = site.data.peace_minggu[k] %}
+  <details{% if n == 1 %} open{% endif %}>
+    <summary><span><span class="ms">Minggu {{ n }}: {{ w.ms }}</span><span class="en">Week {{ n }}: {{ w.en }}</span></span><small data-pc-week="{{ n }}">0/3</small></summary>
+    <ul class="pc-checks">
+{%- for t in w.topik %}
+      <li><label><input type="checkbox" data-pc="m{{ n }}-{{ forloop.index }}"><span><span class="ms">{{ t.ms }}</span><span class="en">{{ t.en }}</span></span></label></li>
+{%- endfor %}
+    </ul>
+  </details>
+{%- endfor %}
+  <p class="pc-small"><span class="ms">Tanda disimpan dalam pelayar anda sahaja. Tiada data dihantar kepada sesiapa.</span><span class="en">Your ticks are saved in your browser only. No data is sent to anyone.</span></p>
+  <button type="button" class="pc-reset" data-pc-reset><span class="ms">Kosongkan semua tanda</span><span class="en">Clear all ticks</span></button>
+</div>
