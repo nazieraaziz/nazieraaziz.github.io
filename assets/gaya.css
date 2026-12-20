@@ -540,3 +540,15 @@ section.block .sect-h { font-size: clamp(2.5rem, 5vw, 3.5rem); line-height: 1.08
 
 /* Kiraan pelawat di kaki halaman (GoatCounter) */
 .pelawat b { font-weight: 600; color: #FFFFFF; font-variant-numeric: tabular-nums; }
+
+/* Seruan sumbangan PhD (jalur atas halaman utama) */
+.seruan { background: var(--burgundy); color: #FFFFFF; }
+.seruan .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .9rem 1.5rem; padding-block: 1rem; }
+.seruan p { margin: 0; flex: 1 1 32rem; font-size: .98rem; line-height: 1.55; }
+.seruan strong { display: block; font: 400 1.3rem/1.25 var(--display); margin-bottom: .2rem; }
+.seruan .btn { background: #FFFFFF; color: var(--burgundy); flex: none; }
+.seruan .btn:hover { background: #F4E9E7; color: #7A244F; }
+@media (prefers-color-scheme: dark) { .seruan { background: #4A1630; } }
+.awas { margin-block: 2rem; padding: 1.1rem 1.35rem; border-left: 4px solid var(--accent); background: var(--blush); border-radius: var(--r-s); }
+.awas strong { display: block; color: var(--head); margin-bottom: .35rem; }
+.awas p { margin: 0; }
