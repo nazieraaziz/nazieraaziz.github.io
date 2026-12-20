@@ -1,0 +1,15 @@
+# Liputan media tentang Naziera (bahagian "Dalam Media" di /advokasi/).
+# Tambah item baharu di ATAS. Medan:
+#   tarikh: YYYY-MM-DD (tarikh terbitan)
+#   media: nama media/penerbit
+#   tajuk: tajuk asal artikel (biarkan seperti diterbitkan)
+#   url: pautan ke artikel
+#   ringkasan_ms / ringkasan_en: satu atau dua ayat
+# Jangan salin gambar daripada artikel media, dan jangan namakan anak.
+
+- tarikh: 2023-12-06
+  media: WORLD OF BUZZ
+  tajuk: "M'sian Father Soothes Autistic Son Who is Sensitive to Loud Sounds During Sudden Noise of Heavy Rain"
+  url: https://worldofbuzz.com/msian-father-soothes-autistic-son-who-is-sensitive-to-loud-sounds-during-sudden-noise-of-heavy-rain/
+  ringkasan_ms: "Laporan tentang video TikTok Naziera yang menunjukkan anaknya, yang sensitif kepada bunyi kuat, ditenangkan oleh bapanya ketika hujan lebat tiba-tiba di sebuah restoran. Naziera memberitahu WORLD OF BUZZ bahawa dia berharap video itu meningkatkan kesedaran tentang autisme."
+  ringkasan_en: "A report on Naziera's TikTok video of her son, who is sensitive to loud sounds, being comforted by his father when heavy rain suddenly began at a restaurant. Naziera told WORLD OF BUZZ she hoped the video would raise awareness of autism."

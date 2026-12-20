@@ -91,3 +91,33 @@ content:
       - name: jawapan_en
         label: Jawapan (English, pilihan)
         type: text
+  - name: media
+    label: Dalam Media
+    description: Liputan media tentang Naziera, dipaparkan di halaman Advokasi (bahagian "Dalam Media"). Letak item terbaru di atas. Jangan salin gambar daripada artikel media, dan jangan namakan anak.
+    type: file
+    path: _data/media.yml
+    format: yaml
+    list: true
+    fields:
+      - name: tarikh
+        label: Tarikh terbitan
+        type: date
+        required: true
+      - name: media
+        label: Nama media
+        type: string
+        required: true
+      - name: tajuk
+        label: Tajuk artikel (seperti diterbitkan)
+        type: string
+        required: true
+      - name: url
+        label: Pautan artikel
+        type: string
+        required: true
+      - name: ringkasan_ms
+        label: Ringkasan (BM)
+        type: text
+      - name: ringkasan_en
+        label: Ringkasan (English)
+        type: text
