@@ -29,12 +29,6 @@
   en: Articles
   ket_ms: "Ulasan berita & kajian"
   ket_en: "News & research"
-- id: sumber
-  url: /sumber/
-  ms: Sumber
-  en: Resources
-  ket_ms: "Bahan pendidikan"
-  ket_en: "Learning materials"
 - id: kerjasama
   url: /kerjasama/
   ms: Kerjasama
@@ -47,3 +41,9 @@
   en: P.E.A.C.E.
   ket_ms: "Program emosi anak"
   ket_en: "Children's emotions programme"
+- id: kedai
+  url: /kedai/
+  ms: Kedai
+  en: Shop
+  ket_ms: "The SEN Corner di Etsy"
+  ket_en: "The SEN Corner on Etsy"
