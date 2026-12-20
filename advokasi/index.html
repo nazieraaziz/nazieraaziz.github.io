@@ -38,11 +38,9 @@ description: "Advokasi autisme, penglibatan komuniti dan sokongan rakan sebaya i
           <h3><a href="https://neuronesthub.com/my-journey-as-a-mother-of-an-audhd-child/" target="_blank" rel="noopener">My Journey as a Mother of an AuDHD Child: Lessons I Wish I'd Known Earlier</a></h3>
           <p><span class="ms">Tulisan tentang pengalaman sebagai ibu, penerimaan autisme, advokasi dan peluang yang lebih inklusif untuk anak neurodivergen.</span><span class="en">A reflection on parenting, autism acceptance, advocacy and creating more inclusive opportunities for neurodivergent children.</span></p>
         </article>
-
-        <h2 class="sub-h" id="media"><span class="ms">Dalam media</span><span class="en">In the media</span></h2>
         {% for m in site.data.media %}
-        <article class="study">
-          <span class="tag">{{ m.media }} · <time datetime="{{ m.tarikh | date: '%Y-%m-%d' }}">{% assign bln = m.tarikh | date: '%-m' | minus: 1 %}{% assign bms = "Januari,Februari,Mac,April,Mei,Jun,Julai,Ogos,September,Oktober,November,Disember" | split: "," %}{% assign ben = "January,February,March,April,May,June,July,August,September,October,November,December" | split: "," %}{{ m.tarikh | date: '%-d' }} <span class="ms">{{ bms[bln] }}</span><span class="en">{{ ben[bln] }}</span> {{ m.tarikh | date: '%Y' }}</time></span>
+        <article class="study"{% if forloop.first %} id="media"{% endif %}>
+          <span class="tag"><span class="ms">Liputan media</span><span class="en">Media coverage</span> · {{ m.media }} · <time datetime="{{ m.tarikh | date: '%Y-%m-%d' }}">{% assign bln = m.tarikh | date: '%-m' | minus: 1 %}{% assign bms = "Januari,Februari,Mac,April,Mei,Jun,Julai,Ogos,September,Oktober,November,Disember" | split: "," %}{% assign ben = "January,February,March,April,May,June,July,August,September,October,November,December" | split: "," %}{{ m.tarikh | date: '%-d' }} <span class="ms">{{ bms[bln] }}</span><span class="en">{{ ben[bln] }}</span> {{ m.tarikh | date: '%Y' }}</time></span>
           <h3><a href="{{ m.url }}" target="_blank" rel="noopener">{{ m.tajuk }}</a></h3>
           <p><span class="ms">{{ m.ringkasan_ms }}</span><span class="en">{{ m.ringkasan_en }}</span></p>
         </article>
