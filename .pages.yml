@@ -93,7 +93,7 @@ content:
         type: text
   - name: media
     label: Dalam Media
-    description: Liputan media tentang Naziera, dipaparkan di halaman Advokasi (bawah "Penulisan awam"). Letak item terbaru di atas. Jangan salin gambar daripada artikel media, dan jangan namakan anak.
+    description: Liputan media tentang Naziera, dipaparkan di halaman Advokasi (bawah "Penulisan & Media"). Letak item terbaru di atas. Jangan salin gambar daripada artikel media, dan jangan namakan anak.
     type: file
     path: _data/media.yml
     format: yaml
