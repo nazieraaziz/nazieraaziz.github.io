@@ -549,3 +549,6 @@ section.block .sect-h { font-size: clamp(2.5rem, 5vw, 3.5rem); line-height: 1.08
 .seruan .btn { background: #FFFFFF; color: var(--burgundy); flex: none; }
 .seruan .btn:hover { background: #F4E9E7; color: #7A244F; }
 @media (prefers-color-scheme: dark) { .seruan { background: #4A1630; } }
+.awas { margin-block: 2rem; padding: 1.1rem 1.35rem; border-left: 4px solid var(--accent); background: var(--blush); border-radius: var(--r-s); }
+.awas strong { display: block; color: var(--head); margin-bottom: .35rem; }
+.awas p { margin: 0; }
