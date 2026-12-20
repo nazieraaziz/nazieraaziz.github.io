@@ -91,6 +91,10 @@ code { font-size: .9em; }
 .mark { display: inline-flex; align-items: center; gap: .625rem; white-space: nowrap; text-decoration: none; color: var(--head); font: 400 1.5rem/1 var(--display); }
 .mark svg { width: 34px; height: 19px; flex: none; color: var(--mark); }
 .mark:hover { color: var(--head); }
+.mark-text { display: inline-flex; flex-direction: column; gap: .3rem; }
+.mark-sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.mark-tag { font: 600 .68rem/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.site-foot .mark-tag { color: inherit; opacity: .8; }
 .head-right { display: flex; align-items: center; gap: 2rem; }
 .head-right nav ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
 .head-right nav a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: .98rem; white-space: nowrap; padding-block: .5rem; border-bottom: 2px solid transparent; }
