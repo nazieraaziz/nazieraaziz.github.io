@@ -110,7 +110,7 @@ code { font-size: .9em; }
 .menu-btn .x { display: none; }
 .menu-btn[aria-expanded="true"] .x { display: block; }
 .menu-btn[aria-expanded="true"] .bars { display: none; }
-@media (max-width: 1020px) {
+@media (max-width: 1180px) {
   .head-right { display: none; }
   .menu-btn { display: inline-flex; }
   .site-head > .wrap { min-height: 64px; }
@@ -126,7 +126,7 @@ code { font-size: .9em; }
 .drawer .drawer-more { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-top: 1.5rem; font-weight: 600; }
 .drawer .drawer-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 2rem; }
 body.menu-open { overflow: hidden; }
-@media (min-width: 1021px) { .drawer { display: none !important; } }
+@media (min-width: 1181px) { .drawer { display: none !important; } }
 
 /* Home: hero */
 .hero { padding-block: clamp(3rem, 6vw, 5.5rem) clamp(3.5rem, 6vw, 5rem); }
@@ -406,7 +406,7 @@ section.block .sect-h { font-size: clamp(2.5rem, 5vw, 3.5rem); line-height: 1.08
 .ask input, .ask textarea { font: 400 1rem/1.5 var(--body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-s); padding: .625rem .875rem; width: 100%; }
 .ask textarea { min-height: 8rem; resize: vertical; }
 .ask input:focus, .ask textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
-.ask .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.ask .hp { display: none !important; }
 .ask .send { justify-self: start; display: inline-flex; align-items: center; gap: .5rem; min-height: 48px; padding: .75rem 1.375rem; border: 0; border-radius: var(--r-s); background: var(--btn-bg); color: var(--btn-fg); font: 600 1rem var(--body); cursor: pointer; }
 .ask .send:hover { background: var(--btn-hover); }
 .ask .send[disabled] { opacity: .6; cursor: wait; }
@@ -553,3 +553,49 @@ section.block .sect-h { font-size: clamp(2.5rem, 5vw, 3.5rem); line-height: 1.08
 .awas { margin-block: 2rem; padding: 1.1rem 1.35rem; border-left: 4px solid var(--accent); background: var(--blush); border-radius: var(--r-s); }
 .awas strong { display: block; color: var(--head); margin-bottom: .35rem; }
 .awas p { margin: 0; }
+
+/* Akses & Peluang: senarai langkah bernombor */
+.langkah-ringkas { margin: 0; padding-left: 1.4rem; display: grid; gap: .75rem; }
+.langkah-ringkas li::marker { color: var(--accent); font-weight: 700; }
+.guide .langkah-ringkas li { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+
+/* Tanda [SAHKAN] dan "Akan datang" */
+.tanda-sahkan, .tanda-datang { display: inline-block; font: 600 .7rem/1.4 var(--body); letter-spacing: .06em; text-transform: uppercase; padding: .1rem .45rem; border-radius: 999px; vertical-align: .1em; }
+.tanda-sahkan { color: var(--accent); border: 1px solid currentColor; }
+.tanda-datang { color: var(--muted); background: var(--blush); }
+.edu li.datang .what { color: var(--muted); }
+
+/* Direktori ikut negeri */
+.direktori-semua { padding: clamp(1.25rem, 3vw, 1.75rem); background: var(--surface); border-radius: var(--r-m); border-left: 3px solid var(--accent); }
+.direktori-semua h3 { font-size: 1.375rem; margin-bottom: .5rem; }
+.direktori-semua ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .5rem; }
+.direktori-negeri { display: grid; gap: .625rem; }
+.negeri { background: var(--surface); border-radius: var(--r-m); border: 1px solid var(--line); }
+.negeri summary { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .9rem 1.15rem; cursor: pointer; list-style: none; }
+.negeri summary::-webkit-details-marker { display: none; }
+.negeri summary::before { content: "+"; font-weight: 700; color: var(--accent); width: 1rem; flex: none; }
+.negeri[open] summary::before { content: "−"; }
+.negeri-nama { font: 400 1.25rem/1.3 var(--display); color: var(--head); flex: 1; }
+.negeri-bil { font-size: .85rem; color: var(--muted); white-space: nowrap; }
+.negeri .entri { list-style: none; margin: 0; padding: 0 1.15rem 1rem; display: grid; gap: .875rem; }
+.negeri .entri li { display: grid; gap: .2rem; padding-top: .875rem; border-top: 1px solid var(--line); }
+.entri-jenis { font: 600 .72rem/1.3 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.entri-nama { color: var(--head); font-weight: 600; }
+.entri-nota { color: var(--ink); font-size: .95rem; }
+.entri-sumber { font-size: .875rem; justify-self: start; }
+.entri-sumber::after { content: " ↗"; }
+
+/* Artikel: label kategori dan penapis */
+.tapis { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 .5rem; }
+.tapis button { font: 500 .9rem/1.2 var(--body); padding: .45rem .9rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.tapis button:hover { border-color: var(--accent); color: var(--accent); }
+.tapis button[aria-pressed="true"] { background: var(--burgundy); border-color: var(--burgundy); color: #FFFFFF; }
+.tapis-kira { font-size: .875rem; color: var(--muted); margin: 0; }
+.kategori { display: inline-block; font: 600 .7rem/1.4 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); background: var(--blush); padding: .1rem .5rem; border-radius: 999px; margin-right: .4rem; vertical-align: .15em; }
+
+/* Kajian: implikasi */
+.implikasi { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.implikasi > div { padding: 1.25rem 1.35rem; background: var(--surface); border-radius: var(--r-m); border-top: 3px solid var(--accent); }
+.implikasi h3 { font-size: 1.3rem; margin-bottom: .5rem; }
+.implikasi ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .45rem; font-size: .96rem; }
+.edu li[hidden] { display: none; }
