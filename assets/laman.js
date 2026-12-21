@@ -424,7 +424,7 @@
   };
   btn.addEventListener('click', () => setOpen(drawer.hidden));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) { setOpen(false); btn.focus(); } });
-  window.addEventListener('resize', () => { if (!drawer.hidden && window.innerWidth > 1020) setOpen(false); });
+  window.addEventListener('resize', () => { if (!drawer.hidden && window.innerWidth > 1180) setOpen(false); });
 })();
 
 /* Utama: "Penulisan & aktiviti terpilih" adds the newest posts that have a picture (data/aktiviti.json) after the fixed article card. */
@@ -485,4 +485,31 @@
     .then(d => { total = base + (parseInt(String(d.count || '').replace(/\D/g, ''), 10) || 0); show(); })
     .catch(() => {});
   document.addEventListener('langchange', show);
+})();
+
+/* Artikel: tapis mengikut kategori (butang .tapis, item li[data-kategori]) */
+(function () {
+  const group = document.querySelector('.tapis');
+  const list = document.getElementById('senarai-artikel');
+  if (!group || !list) return;
+  const items = Array.from(list.querySelectorAll('li[data-kategori]'));
+  const buttons = Array.from(group.querySelectorAll('button[data-kategori]'));
+  const count = document.querySelector('.tapis-kira');
+  let current = 'semua';
+  const label = n => document.documentElement.dataset.lang === 'en'
+    ? n + (n === 1 ? ' article' : ' articles')
+    : n + ' artikel';
+  const apply = () => {
+    let shown = 0;
+    items.forEach(li => {
+      const match = current === 'semua' || li.dataset.kategori.split(' ').includes(current);
+      li.hidden = !match;
+      if (match) shown++;
+    });
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.kategori === current)));
+    if (count) count.textContent = label(shown);
+  };
+  buttons.forEach(b => b.addEventListener('click', () => { current = b.dataset.kategori; apply(); }));
+  document.addEventListener('langchange', apply);
+  apply();
 })();

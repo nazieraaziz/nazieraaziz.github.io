@@ -1,0 +1,101 @@
+---
+layout: default
+halaman: direktori
+tiang: akses
+title_ms: "Direktori Perkhidmatan Ikut Negeri"
+title_en: "Directory of Services by State"
+description: "Senarai hospital kerajaan, pusat intervensi awal, pejabat JKM dan NGO autisme mengikut negeri di Malaysia, dengan pautan sumber rasmi, perbezaan kos kerajaan dan swasta, dan pilihan untuk keluarga luar bandar."
+---
+{%- assign d = site.data.direktori -%}
+<main>
+  <section class="block guide" id="direktori">
+    <div class="wrap">
+      <div>
+        <p class="crumb"><a href="/akses/"><span class="ms">Akses &amp; Peluang</span><span class="en">Access &amp; Opportunity</span></a></p>
+        <h1 class="sect-h"><span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/></svg></span><span><span class="ms">Direktori Perkhidmatan Ikut Negeri</span><span class="en">Directory of Services by State</span></span></h1>
+      </div>
+      <div class="content">
+        <p class="lead"><span class="ms">Hospital kerajaan, pusat intervensi awal, pejabat kebajikan dan NGO autisme di setiap negeri, dengan pautan kepada sumber rasmi untuk disemak sendiri.</span><span class="en">Government hospitals, early intervention centres, welfare offices and autism NGOs in each state, with links to official sources you can check yourself.</span></p>
+        <p class="status"><span class="ms">Disemak pada <b>{{ d.disemak_ms }}</b>. Perkhidmatan dan syarat boleh berubah; hubungi pihak berkaitan sebelum pergi.</span><span class="en">Checked on <b>{{ d.disemak_en }}</b>. Services and conditions can change; contact the provider before you go.</span></p>
+
+        <h2 class="sub-h"><span class="ms">Cara menggunakan senarai ini</span><span class="en">How to use this list</span></h2>
+        <ul class="findings">
+          <li><span class="ms">Di hospital kerajaan, klinik pakar biasanya memerlukan surat rujukan. Mulakan di Klinik Kesihatan berdekatan. Langkahnya ada dalam <a href="/panduan/diagnosis/">Memahami proses diagnosis autisme</a>.</span><span class="en">At government hospitals, specialist clinics usually need a referral letter. Start at your nearest Klinik Kesihatan. The steps are in <a href="/panduan/diagnosis/">Understanding the autism diagnosis process</a>.</span></li>
+          <li><span class="ms">Senarai ini tidak lengkap. Ia memaparkan perkhidmatan yang dapat disahkan melalui sumber dalam talian pada tarikh semakan. Tanda <span class="tanda-sahkan">Sahkan</span> bermaksud butiran perkhidmatan tidak dapat disahkan sepenuhnya dalam talian.</span><span class="en">This list is not complete. It shows services that could be confirmed through online sources on the date checked. The <span class="tanda-sahkan">Confirm</span> tag means the service details could not be fully confirmed online.</span></li>
+          <li><span class="ms">Alamat dan nombor telefon tidak disalin ke sini supaya tidak ketinggalan zaman. Ikut pautan sumber untuk maklumat hubungan terkini.</span><span class="en">Addresses and phone numbers are not copied here so they do not go out of date. Follow the source link for current contact details.</span></li>
+        </ul>
+
+        <div class="direktori-semua">
+          <h3><span class="ms">Untuk semua negeri</span><span class="en">For every state</span></h3>
+          <ul>
+            <li><span class="ms"><b>Pejabat Kebajikan Masyarakat Daerah (PKMD)</b> untuk pendaftaran OKU: <a href="{{ d.jkm_daerah }}" rel="noopener">senarai rasmi JKM mengikut daerah</a> dan <a href="{{ d.jkm_negeri }}" rel="noopener">JKM negeri</a>. Permohonan juga boleh dimulakan dalam talian melalui <a href="{{ d.mydaftar_oku }}" rel="noopener">MyDaftar OKU</a>.</span><span class="en"><b>District Social Welfare Offices (PKMD)</b> for OKU registration: <a href="{{ d.jkm_daerah }}" rel="noopener">JKM's official list by district</a> and <a href="{{ d.jkm_negeri }}" rel="noopener">state JKM offices</a>. You can also start online through <a href="{{ d.mydaftar_oku }}" rel="noopener">MyDaftar OKU</a>.</span></li>
+            <li><span class="ms"><b>PERMATA Kurnia</b> (pusat intervensi awal autisme kerajaan, umur 4–6 tahun menurut laman kemasukan): <a href="{{ d.permata_kurnia }}" rel="noopener">syarat kemasukan dan panel diagnosis</a>. Pertanyaan: 03-4026 8200 atau kurnia@moe.gov.my.</span><span class="en"><b>PERMATA Kurnia</b> (the government autism early intervention centre, ages 4–6 according to its admissions page): <a href="{{ d.permata_kurnia }}" rel="noopener">admission rules and diagnostic panel</a>. Enquiries: 03-4026 8200 or kurnia@moe.gov.my.</span></li>
+            <li><span class="ms"><b>NASOM</b> (Persatuan Autisme Kebangsaan Malaysia): <a href="{{ d.nasom }}" rel="noopener">senarai penuh pusat NASOM</a>.</span><span class="en"><b>NASOM</b> (National Autism Society of Malaysia): <a href="{{ d.nasom }}" rel="noopener">full list of NASOM centres</a>.</span></li>
+          </ul>
+        </div>
+
+        <h2 class="sub-h" id="negeri"><span class="ms">Ikut negeri</span><span class="en">By state</span></h2>
+        <div class="direktori-negeri">
+{%- for n in d.negeri %}
+          <details class="negeri" id="{{ n.nama | slugify }}">
+            <summary><span class="negeri-nama">{{ n.nama }}</span><span class="negeri-bil">{{ n.entri.size }} <span class="ms">entri</span><span class="en">{% if n.entri.size == 1 %}entry{% else %}entries{% endif %}</span></span></summary>
+            <ul class="entri">
+{%- for e in n.entri %}
+              <li class="entri-{{ e.jenis }}">
+                <span class="entri-jenis">{% case e.jenis %}{% when 'hospital' %}<span class="ms">Hospital kerajaan</span><span class="en">Government hospital</span>{% when 'intervensi' %}<span class="ms">Pusat intervensi awal</span><span class="en">Early intervention centre</span>{% else %}<span class="ms">NGO</span><span class="en">NGO</span>{% endcase %}</span>
+                <b class="entri-nama">{{ e.nama }}</b>{% if e.sahkan %} <span class="tanda-sahkan"><span class="ms">Sahkan</span><span class="en">Confirm</span></span>{% endif %}
+                <span class="entri-nota"><span class="ms">{{ e.nota_ms }}</span><span class="en">{{ e.nota_en }}</span></span>
+                <a class="entri-sumber" href="{{ e.sumber }}" rel="noopener"><span class="ms">Sumber</span><span class="en">Source</span></a>
+              </li>
+{%- endfor %}
+              <li class="entri-jkm">
+                <span class="entri-jenis">JKM</span>
+                <b class="entri-nama"><span class="ms">Pejabat Kebajikan Masyarakat Daerah, {{ n.nama }}</span><span class="en">District Social Welfare Offices, {{ n.nama }}</span></b>
+                <span class="entri-nota"><span class="ms">Pendaftaran OKU dan bantuan kebajikan. Cari daerah anda dalam senarai rasmi JKM.</span><span class="en">OKU registration and welfare support. Find your district in JKM's official list.</span></span>
+                <a class="entri-sumber" href="{{ d.jkm_daerah }}" rel="noopener"><span class="ms">Sumber</span><span class="en">Source</span></a>
+              </li>
+            </ul>
+          </details>
+{%- endfor %}
+        </div>
+
+        <h2 class="sub-h" id="kerajaan-swasta"><span class="ms">Kerajaan atau swasta: kos dan masa menunggu</span><span class="en">Government or private: costs and waiting times</span></h2>
+        <div class="ig-table-wrap">
+          <table class="ig-table">
+            <thead><tr><th scope="col"></th><th scope="col"><span class="ms">Hospital kerajaan (KKM)</span><span class="en">Government hospital (KKM)</span></th><th scope="col"><span class="ms">Klinik pakar swasta</span><span class="en">Private specialist clinic</span></th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="ms">Lawatan pertama ke klinik pakar</span><span class="en">First specialist clinic visit</span></th><td><span class="ms">Percuma jika dirujuk oleh pegawai perubatan kerajaan; RM30 jika dirujuk oleh doktor swasta</span><span class="en">Free if referred by a government medical officer; RM30 if referred by a private doctor</span></td><td><span class="ms">RM80–RM235 (konsultasi sahaja)</span><span class="en">RM80–RM235 (consultation only)</span></td></tr>
+              <tr><th scope="row"><span class="ms">Lawatan susulan</span><span class="en">Follow-up visit</span></th><td><span class="ms">RM5 setiap lawatan</span><span class="en">RM5 per visit</span></td><td><span class="ms">RM40–RM105 (konsultasi sahaja)</span><span class="en">RM40–RM105 (consultation only)</span></td></tr>
+              <tr><th scope="row"><span class="ms">Ujian dan terapi</span><span class="en">Tests and therapy</span></th><td><span class="ms">Termasuk siasatan bagi rujukan kerajaan</span><span class="en">Investigations included for government referrals</span></td><td><span class="ms">Dicaj berasingan <span class="tanda-sahkan">Sahkan</span></span><span class="en">Charged separately <span class="tanda-sahkan">Confirm</span></span></td></tr>
+              <tr><th scope="row"><span class="ms">Masa menunggu</span><span class="en">Waiting time</span></th><td><span class="ms">Tiada angka rasmi diterbitkan <span class="tanda-sahkan">Sahkan</span></span><span class="en">No official figures published <span class="tanda-sahkan">Confirm</span></span></td><td><span class="ms">Tiada angka rasmi diterbitkan <span class="tanda-sahkan">Sahkan</span></span><span class="en">No official figures published <span class="tanda-sahkan">Confirm</span></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note"><span class="ms">Kadar kerajaan seperti yang dipaparkan oleh Jabatan Kesihatan Negeri Pahang berdasarkan jadual caj KKM (JKN Pahang, t.t.). Kadar swasta ialah julat fi konsultasi doktor pakar di klinik perubatan swasta mengikut perintah pindaan jadual fi 2026 yang berkuat kuasa 2 April 2026 (Malaysia, 2026); hospital swasta mempunyai jadual fi yang lain.</span><span class="en">Government rates as shown by the Pahang State Health Department based on the KKM charge schedule (JKN Pahang, n.d.). Private rates are the specialist consultation fee range at private medical clinics under the 2026 Order in force from 2 April 2026 (Malaysia, 2026); private hospitals follow a different fee schedule.</span></p>
+        <p><span class="ms">Tiada sumber rasmi yang menerbitkan masa menunggu untuk penilaian autisme di hospital kerajaan atau swasta. Pengerusi NASOM memberitahu The Star bahawa ramai keluarga hanya mendapat diagnosis atau tempat dalam program menjelang umur tujuh tahun kerana senarai menunggu yang panjang dan kekurangan pakar pediatrik perkembangan (Jeevita, 2026). Tanya terus hospital atau klinik tentang anggaran tarikh temu janji, dan sama ada anak boleh dirujuk untuk terapi sementara menunggu.</span><span class="en">No official source publishes waiting times for autism assessment at government or private hospitals. NASOM's chairman told The Star that many families only get a diagnosis or a programme place close to age seven because of long waiting lists and a shortage of developmental paediatricians (Jeevita, 2026). Ask the hospital or clinic directly for an estimated appointment date, and whether your child can be referred for therapy while waiting.</span></p>
+
+        <h2 class="sub-h" id="luar-bandar"><span class="ms">Untuk keluarga di luar bandar</span><span class="en">For families in rural areas</span></h2>
+        <ul class="findings">
+          <li><span class="ms"><b>Klinik Kesihatan.</b> Menurut jawapan bertulis Menteri Kesihatan di Dewan Negara, saringan dan penilaian semula autisme dan ADHD boleh dibuat di 1,095 Klinik Kesihatan dan 80 Klinik Kesihatan Ibu dan Anak (KKIA) di seluruh negara (Sinar Harian, 2025).</span><span class="en"><b>Klinik Kesihatan.</b> According to the Health Minister's written reply in the Dewan Negara, autism and ADHD screening and reassessment are available at 1,095 government health clinics and 80 maternal and child health clinics (KKIA) nationwide (Sinar Harian, 2025).</span></li>
+          <li><span class="ms"><b>Pakar perubatan keluarga dengan subkepakaran kesihatan kanak-kanak.</b> Jawapan yang sama menyebut lima pakar sedemikian di Klinik Kesihatan, dengan tiga lagi dalam latihan, di beberapa negeri termasuk Perak, Selangor, Kuala Lumpur, Pulau Pinang, Melaka, Terengganu dan Sabah (Sinar Harian, 2025). Tanya Klinik Kesihatan anda sama ada pakar ini ada di daerah anda.</span><span class="en"><b>Family medicine specialists with a child health subspecialty.</b> The same reply mentions five such specialists in health clinics, with three more in training, across several states including Perak, Selangor, Kuala Lumpur, Penang, Melaka, Terengganu and Sabah (Sinar Harian, 2025). Ask your Klinik Kesihatan whether one serves your district.</span></li>
+          <li><span class="ms"><b>Konsultasi maya (telekonsultasi).</b> Garis panduan KKM 2022 membenarkan konsultasi secara maya di Klinik Kesihatan untuk pesakit yang sudah berdaftar dan mempunyai rekod rawatan di klinik itu. Ia termasuk latihan terapi cara kerja untuk penjaga anak berkeperluan khas, dan pemantauan anak autisme atau ADHD bersama ibu bapa. Penilaian pertama tetap dibuat secara bersemuka, dan ibu bapa perlu ada e-mel, peranti dan internet yang stabil (KKM, 2022). Tanya klinik anda sama ada perkhidmatan ini ditawarkan.</span><span class="en"><b>Virtual consultation (teleconsultation).</b> A 2022 KKM guideline allows virtual consultations at health clinics for patients already registered there with a treatment record. It covers occupational therapy training for carers of children with special needs, and monitoring of autistic children or children with ADHD with their parents. The first assessment is still face-to-face, and parents need an email address, a device and a stable internet connection (KKM, 2022). Ask your clinic whether it offers this.</span></li>
+          <li><span class="ms"><b>Program Pemulihan Dalam Komuniti (PDK) JKM.</b> Program pemulihan berasaskan komuniti untuk OKU. Butiran lokasi dan kelayakan tidak dapat disemak dalam talian semasa semakan; tanya PKMD anda. <span class="tanda-sahkan">Sahkan</span></span><span class="en"><b>JKM Community-Based Rehabilitation (PDK).</b> A community-based rehabilitation programme for people with disabilities. Locations and eligibility could not be checked online at the time; ask your district welfare office. <span class="tanda-sahkan">Confirm</span></span></li>
+        </ul>
+
+        <h2 class="sub-h"><span class="ms">Rujukan</span><span class="en">References</span></h2>
+        <ol class="refs">
+          <li><a href="https://jknpahang.moh.gov.my/index.php/informasi2/caj-rawatan?showall=1" rel="noopener"><span class="ms">Jabatan Kesihatan Negeri Pahang. (t.t.). Caj rawatan. Dicapai 21 Disember 2026.</span><span class="en">Jabatan Kesihatan Negeri Pahang. (n.d.). Caj rawatan [Treatment charges]. Retrieved 21 December 2026.</span></a></li>
+          <li><a href="https://www.thestar.com.my/news/education/2026/04/12/closing-autism-divide" rel="noopener">Jeevita, J. (2026, April 12). Closing autism divide. The Star.</a></li>
+          <li><a href="https://hq.moh.gov.my/bpkk/images/3.Penerbitan/2.Orang_Awam/10.Pembangunan_Polisi_Primer/PDF/garis_panduan_perkhidmatan_konsultasi_secara_maya_di_klinik_kesihatan.pdf" rel="noopener">Kementerian Kesihatan Malaysia, Bahagian Pembangunan Kesihatan Keluarga. (2022). Garis panduan perkhidmatan konsultasi secara maya di Klinik Kesihatan.</a></li>
+          <li><a href="https://www.moh.gov.my/images/04-penerbitan/akta-kesihatan/PUA%20150%202026.pdf" rel="noopener">Malaysia. (2026). Private Healthcare Facilities and Services (Private Medical Clinics or Private Dental Clinics) (Amendment of Fee Schedule) Order 2026 [P.U. (A) 150/2026].</a></li>
+          <li><a href="https://www.nasom.org.my/our-centre/" rel="noopener"><span class="ms">National Autism Society of Malaysia (NASOM). (t.t.). Our centres. Dicapai 21 Disember 2026.</span><span class="en">National Autism Society of Malaysia (NASOM). (n.d.). Our centres. Retrieved 21 December 2026.</span></a></li>
+          <li><a href="https://sites.google.com/iautism.edu.my/permata-kurnia/kemasukan" rel="noopener"><span class="ms">PERMATA Kurnia. (t.t.). Kemasukan. Dicapai 21 Disember 2026.</span><span class="en">PERMATA Kurnia. (n.d.). Kemasukan [Admissions]. Retrieved 21 December 2026.</span></a></li>
+          <li><a href="https://www.sinarharian.com.my/article/746697" rel="noopener">Siti Noor Faezah Muda. (2025, September 5). Lima pakar perubatan keluarga KKM kini miliki subkepakaran pediatrik - Dr Dzulkefly. Sinar Harian.</a></li>
+          <li><span class="ms">Sumber setiap entri negeri dipautkan terus pada entri itu.</span><span class="en">The source for each state entry is linked on that entry.</span></li>
+        </ol>
+
+        <p class="note"><span class="ms">Direktori ini disediakan sebagai maklumat umum dan tidak bermaksud sokongan terhadap mana-mana penyedia. Jika anda dapati maklumat yang salah atau perkhidmatan yang patut ditambah, maklumkan melalui <a href="/soal-jawab/">Soal Jawab</a> atau e-mel nazieraaziz92@gmail.com.</span><span class="en">This directory is general information and does not endorse any provider. If you spot an error or a service that should be added, let us know through <a href="/soal-jawab/">Q&amp;A</a> or email nazieraaziz92@gmail.com.</span></p>
+      </div>
+    </div>
+  </section>
+</main>

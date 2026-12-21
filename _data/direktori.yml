@@ -1,0 +1,242 @@
+# Direktori perkhidmatan ikut negeri (/direktori/).
+# Setiap entri: jenis (hospital | intervensi | ngo), nama, nota_ms, nota_en, sumber (URL rasmi), sahkan (true = perlu disemak).
+# Kemas kini tarikh "disemak" di bawah setiap kali senarai disemak semula.
+disemak_ms: 21 Disember 2026
+disemak_en: 21 December 2026
+
+# Pautan JKM yang sama untuk semua negeri (senarai rasmi Pejabat Kebajikan Masyarakat Daerah).
+jkm_daerah: https://www.jkm.gov.my/bm/hubungi-kami/pejabat-kebajikan-masyarakat-daerah-jajahan-bahagian-cawangan
+jkm_negeri: https://www.jkm.gov.my/bm/hubungi-kami/jabatan-kebajikan-masyarakat-negeri
+mydaftar_oku: https://oku.jkm.gov.my/daftar_oku/create
+permata_kurnia: https://sites.google.com/iautism.edu.my/permata-kurnia/kemasukan
+nasom: https://www.nasom.org.my/our-centre/
+
+negeri:
+  - nama: Perlis
+    entri:
+      - jenis: hospital
+        nama: Hospital Tuanku Fauziah, Kangar
+        nota_ms: "Pakar perunding perkembangan kanak-kanak (pediatrik) tersenarai dalam panel diagnosis PERMATA Kurnia bagi zon utara."
+        nota_en: "A consultant developmental paediatrician is listed on the PERMATA Kurnia diagnostic panel for the northern zone."
+        sumber: https://sites.google.com/iautism.edu.my/permata-kurnia/kemasukan
+  - nama: Kedah
+    entri:
+      - jenis: hospital
+        nama: Hospital Sultanah Bahiyah, Alor Setar
+        nota_ms: "Pakar pediatrik tersenarai dalam panel diagnosis PERMATA Kurnia bagi zon utara."
+        nota_en: "A paediatrician is listed on the PERMATA Kurnia diagnostic panel for the northern zone."
+        sumber: https://sites.google.com/iautism.edu.my/permata-kurnia/kemasukan
+      - jenis: intervensi
+        nama: Pusat PERMATA Kurnia Kedah, Alor Setar
+        nota_ms: "Dirasmikan Jun 2026. Kemasukan memerlukan diagnosis daripada panel PERMATA Kurnia; sahkan umur, kekosongan dan yuran dengan pusat."
+        nota_en: "Opened June 2026. Admission requires a diagnosis from the PERMATA Kurnia panel; confirm ages, places and fees with the centre."
+        sumber: https://siakapkeli.my/articles/ppk-kedah-dirasmikan-perkukuh-intervensi-awal-autisme-zon-utara
+      - jenis: ngo
+        nama: NASOM Alor Setar
+        nota_ms: "Program Intervensi Awal (EIP) dan latihan vokasional."
+        nota_en: "Early Intervention Programme (EIP) and vocational training."
+        sumber: https://www.nasom.org.my/our-centre/
+  - nama: Pulau Pinang
+    entri:
+      - jenis: hospital
+        nama: Hospital Pulau Pinang
+        nota_ms: "Ada Jabatan Pediatrik serta Jabatan Psikiatri & Kesihatan Mental. Laman hospital tidak menyatakan perkhidmatan psikiatri kanak-kanak; tanya semasa rujukan."
+        nota_en: "Has a Paediatrics Department and a Psychiatry & Mental Health Department. The hospital site does not state a child psychiatry service; ask when referred."
+        sumber: https://jknpenang.moh.gov.my/hpp/
+        sahkan: true
+      - jenis: ngo
+        nama: NASOM Penang (Bayan Lepas)
+        nota_ms: "Program Intervensi Awal (EIP) dan latihan vokasional."
+        nota_en: "Early Intervention Programme (EIP) and vocational training."
+        sumber: https://www.nasom.org.my/our-centre/
+      - jenis: ngo
+        nama: NASOM Butterworth
+        nota_ms: "Program Intervensi Awal (EIP) dan latihan vokasional."
+        nota_en: "Early Intervention Programme (EIP) and vocational training."
+        sumber: https://www.nasom.org.my/our-centre/
+  - nama: Perak
+    entri:
+      - jenis: hospital
+        nama: Hospital Bahagia Ulu Kinta, Tanjung Rambutan
+        nota_ms: "Menyenaraikan Perkhidmatan Psikiatri Kanak-kanak dan Remaja."
+        nota_en: "Lists a Child and Adolescent Psychiatry Service."
+        sumber: https://jknperak.moh.gov.my/hbuk/v2/index.php/en/services/perkhidmatan-psikiatri-kanak-kanak-dan-remaja
+      - jenis: hospital
+        nama: Hospital Raja Permaisuri Bainun, Ipoh
+        nota_ms: "Hospital negeri dengan Kompleks Wanita, Kanak-kanak dan Kardiologi (dirasmikan 2024). Sahkan klinik pakar yang berkaitan semasa rujukan."
+        nota_en: "State hospital with a Women, Children and Cardiology Complex (opened 2024). Confirm the relevant specialist clinic when referred."
+        sumber: https://www.nst.com.my/amp/news/nation/2024/02/1010283/sultan-nazrin-graces%C2%A0raja-permaisuri-bainun-hospitals-women-children-and
+        sahkan: true
+      - jenis: ngo
+        nama: NASOM Ipoh
+        nota_ms: "Program Intervensi Awal (EIP)."
+        nota_en: "Early Intervention Programme (EIP)."
+        sumber: https://www.nasom.org.my/our-centre/
+  - nama: Selangor
+    entri:
+      - jenis: hospital
+        nama: Hospital Selayang
+        nota_ms: "Pakar perunding psikiatri kanak-kanak dan remaja serta pakar pediatrik dalam panel diagnosis PERMATA Kurnia."
+        nota_en: "A consultant child and adolescent psychiatrist and a paediatrician are on the PERMATA Kurnia diagnostic panel."
+        sumber: https://sites.google.com/iautism.edu.my/permata-kurnia/kemasukan
+      - jenis: hospital
+        nama: Hospital Tengku Ampuan Rahimah, Klang
+        nota_ms: "Pakar perunding perkembangan kanak-kanak dan pakar perunding psikiatri kanak-kanak dan remaja dalam panel PERMATA Kurnia."
+        nota_en: "A consultant developmental paediatrician and a consultant child and adolescent psychiatrist are on the PERMATA Kurnia panel."
+        sumber: https://sites.google.com/iautism.edu.my/permata-kurnia/kemasukan
+      - jenis: hospital
+        nama: Hospital Ampang & Hospital Banting
+        nota_ms: "Pakar pediatrik dalam panel PERMATA Kurnia."
+        nota_en: "Paediatricians on the PERMATA Kurnia panel."
+        sumber: https://sites.google.com/iautism.edu.my/permata-kurnia/kemasukan
+      - jenis: hospital
+        nama: Hospital Sultan Abdul Aziz Shah (UPM), Serdang
+        nota_ms: "Hospital universiti awam. Pakar perunding psikiatri kanak-kanak dan remaja dalam panel PERMATA Kurnia."
+        nota_en: "Public university hospital. A consultant child and adolescent psychiatrist is on the PERMATA Kurnia panel."
+        sumber: https://sites.google.com/iautism.edu.my/permata-kurnia/kemasukan
+      - jenis: ngo
+        nama: NASOM Setia Alam One-Stop-Centre
+        nota_ms: "Saringan, penilaian/diagnostik, terapi cara kerja dan psikologi."
+        nota_en: "Screening, assessment/diagnosis, occupational therapy and psychology."
+        sumber: https://www.nasom.org.my/our-centre/
+      - jenis: ngo
+        nama: "NASOM Teluk Pulai, NASOM First Light, NASOM Bandar Puteri & AYAC (Klang / Shah Alam)"
+        nota_ms: "Intervensi awal, program intervensi intensif, rumah kelompok dan latihan pravokasional."
+        nota_en: "Early intervention, an intensive intervention programme, group homes and pre-vocational training."
+        sumber: https://www.nasom.org.my/our-centre/
+  - nama: Kuala Lumpur
+    entri:
+      - jenis: hospital
+        nama: Hospital Tunku Azizah (Hospital Wanita dan Kanak-kanak Kuala Lumpur)
+        nota_ms: "Perkhidmatan Psikiatri Kanak-kanak dan Remaja HKL disediakan di sini, termasuk untuk masalah pembelajaran, ADHD dan autisme."
+        nota_en: "HKL's Child and Adolescent Psychiatry Service is run here, including for learning difficulties, ADHD and autism."
+        sumber: https://hkl.moh.gov.my/mengenai-kami/jabatan/perubatan-i/direktorat-perubatan/psikiatri-kesihatan-mental
+      - jenis: hospital
+        nama: Hospital Canselor Tuanku Muhriz (UKM) & Pusat Perubatan Universiti Malaya
+        nota_ms: "Hospital universiti awam. Pakar psikiatri kanak-kanak dan pakar perkembangan kanak-kanak dalam panel PERMATA Kurnia."
+        nota_en: "Public university hospitals. Child psychiatrists and a developmental paediatrician are on the PERMATA Kurnia panel."
+        sumber: https://sites.google.com/iautism.edu.my/permata-kurnia/kemasukan
+      - jenis: ngo
+        nama: NASOM Gombak, NASOM Titiwangsa, NASOM Taman Supreme & NASOM Jalan Ipoh
+        nota_ms: "Intervensi awal (Gombak, Titiwangsa) dan latihan vokasional."
+        nota_en: "Early intervention (Gombak, Titiwangsa) and vocational training."
+        sumber: https://www.nasom.org.my/our-centre/
+  - nama: Putrajaya
+    entri:
+      - jenis: hospital
+        nama: Hospital Putrajaya
+        nota_ms: "Ada Jabatan Pediatrik serta Jabatan Psikiatri dan Kesihatan Mental. Sahkan sama ada perkhidmatan psikiatri kanak-kanak disediakan."
+        nota_en: "Has a Paediatrics Department and a Psychiatry and Mental Health Department. Confirm whether child psychiatry is offered."
+        sumber: https://jknkl.moh.gov.my/hpj/en/department-hpj/womanchildservices/peadiatrics
+        sahkan: true
+  - nama: Negeri Sembilan
+    entri:
+      - jenis: hospital
+        nama: Hospital Tuanku Ja'afar, Seremban
+        nota_ms: "Pakar perunding psikiatri kanak-kanak dan remaja serta pakar perkembangan kanak-kanak dalam panel PERMATA Kurnia."
+        nota_en: "A consultant child and adolescent psychiatrist and a developmental paediatrician are on the PERMATA Kurnia panel."
+        sumber: https://sites.google.com/iautism.edu.my/permata-kurnia/kemasukan
+  - nama: Melaka
+    entri:
+      - jenis: hospital
+        nama: Hospital Melaka
+        nota_ms: "Hospital negeri. Laman hospital tidak dapat dibuka semasa semakan; sahkan klinik pakar pediatrik dan psikiatri kanak-kanak terus dengan hospital."
+        nota_en: "State hospital. The hospital site could not be opened during the check; confirm paediatric and child psychiatry clinics directly with the hospital."
+        sumber: https://jknmelaka.moh.gov.my/hmelaka/images/direktoriHM/Direktori_2.pdf
+        sahkan: true
+      - jenis: intervensi
+        nama: "Pusat PERMATA Kurnia baharu (dirancang)"
+        nota_ms: "Melaka disebut sebagai salah satu lokasi dalam Belanjawan 2027. Tarikh dibuka belum diumumkan."
+        nota_en: "Melaka was named as one of the locations in Budget 2027. No opening date has been announced."
+        sumber: https://www.bernama.com/bm/am/news.php?id=2625614
+      - jenis: ngo
+        nama: NASOM Melaka
+        nota_ms: "Program Intervensi Awal (EIP) dan latihan vokasional."
+        nota_en: "Early Intervention Programme (EIP) and vocational training."
+        sumber: https://www.nasom.org.my/our-centre/
+  - nama: Johor
+    entri:
+      - jenis: hospital
+        nama: Hospital Permai, Johor Bahru
+        nota_ms: "Perkhidmatan Psikiatri Kanak-kanak dan Remaja (CAMHS), pesakit luar dan wad, untuk umur kira-kira 4 hingga 18 tahun."
+        nota_en: "Child and Adolescent Psychiatry Service (CAMHS), outpatient and inpatient, for ages about 4 to 18."
+        sumber: https://jknjohor.moh.gov.my/hpermai/perkhidmatan/direktorat-perubatan/
+  - nama: Pahang
+    entri:
+      - jenis: hospital
+        nama: Hospital Tengku Ampuan Afzan, Kuantan
+        nota_ms: "Hospital negeri dengan Jabatan Pediatrik. Sahkan perkhidmatan psikiatri kanak-kanak semasa rujukan."
+        nota_en: "State hospital with a Paediatrics Department. Confirm child psychiatry services when referred."
+        sumber: https://portal.appshtaa.moh.gov.my/images/ProfilJabatan/Pediatrik/carta_organisasi.pdf
+        sahkan: true
+      - jenis: intervensi
+        nama: "Pusat PERMATA Kurnia baharu (dirancang)"
+        nota_ms: "Pahang disebut sebagai salah satu lokasi dalam Belanjawan 2027. Tarikh dibuka belum diumumkan."
+        nota_en: "Pahang was named as one of the locations in Budget 2027. No opening date has been announced."
+        sumber: https://www.bernama.com/bm/am/news.php?id=2625614
+      - jenis: ngo
+        nama: NASOM Kuantan (EIP dan vokasional)
+        nota_ms: "Dua pusat: intervensi awal dan latihan vokasional."
+        nota_en: "Two centres: early intervention and vocational training."
+        sumber: https://www.nasom.org.my/our-centre/
+  - nama: Terengganu
+    entri:
+      - jenis: hospital
+        nama: Hospital Sultanah Nur Zahirah, Kuala Terengganu
+        nota_ms: "Hospital negeri. Sahkan klinik pakar pediatrik dan psikiatri kanak-kanak terus dengan hospital."
+        nota_en: "State hospital. Confirm paediatric and child psychiatry clinics directly with the hospital."
+        sumber: https://hsnzkt.moh.gov.my/
+        sahkan: true
+      - jenis: ngo
+        nama: NASOM Kerteh
+        nota_ms: "Program Intervensi Awal (EIP)."
+        nota_en: "Early Intervention Programme (EIP)."
+        sumber: https://www.nasom.org.my/our-centre/
+  - nama: Kelantan
+    entri:
+      - jenis: hospital
+        nama: Hospital Raja Perempuan Zainab II, Kota Bharu
+        nota_ms: "Hospital negeri. Sahkan klinik pakar pediatrik dan psikiatri kanak-kanak terus dengan hospital."
+        nota_en: "State hospital. Confirm paediatric and child psychiatry clinics directly with the hospital."
+        sumber: https://vlibimr.moh.gov.my/crc-hrpz2
+        sahkan: true
+      - jenis: intervensi
+        nama: Pusat pengesanan dan intervensi awal autisme USM, Kubang Kerian (dirancang)
+        nota_ms: "Dijangka beroperasi pada 2028. Cara mendaftar dan bayaran belum diumumkan."
+        nota_en: "Expected to open in 2028. Registration and fees have not been announced."
+        sumber: https://newswav.com/article/usm-bangunkan-pusat-khas-kesan-autisme-awal-usia-kanak-kanak-A2612_TqoXOA
+  - nama: Sabah
+    entri:
+      - jenis: hospital
+        nama: Hospital Wanita dan Kanak-kanak Sabah (Likas), Kota Kinabalu
+        nota_ms: "Hospital khusus wanita dan kanak-kanak. Sahkan klinik pakar yang berkaitan semasa rujukan."
+        nota_en: "Dedicated women's and children's hospital. Confirm the relevant specialist clinic when referred."
+        sumber: https://vlibimr.moh.gov.my/crc-hwkks
+        sahkan: true
+      - jenis: intervensi
+        nama: Pusat Autisme Sabah (PAUS), Kota Kinabalu
+        nota_ms: "Menjalankan program intervensi awal; 35 kanak-kanak ditawarkan tempat dalam PPKI pada Disember 2026. Status pengendali dan syarat kemasukan perlu disahkan."
+        nota_en: "Runs an early intervention programme; 35 children were offered PPKI places in December 2026. Who runs it and admission rules need to be confirmed."
+        sumber: https://wartaoriental.com/2026/12/03/pusat-autisme-sabah-anjur-konvokesyen-pertama-35-kanak-kanak-graduan-ditawarkan-tempat-dalam-ppki/
+        sahkan: true
+      - jenis: ngo
+        nama: NASOM Kota Kinabalu
+        nota_ms: "Program Intervensi Awal (EIP)."
+        nota_en: "Early Intervention Programme (EIP)."
+        sumber: https://www.nasom.org.my/our-centre/
+  - nama: Sarawak
+    entri:
+      - jenis: hospital
+        nama: Hospital Umum Sarawak, Kuching
+        nota_ms: "Hospital rujukan negeri. Sahkan klinik pakar pediatrik dan psikiatri kanak-kanak terus dengan hospital."
+        nota_en: "State referral hospital. Confirm paediatric and child psychiatry clinics directly with the hospital."
+        sumber: https://jknsarawak.moh.gov.my/hus/
+        sahkan: true
+  - nama: Labuan
+    entri:
+      - jenis: hospital
+        nama: Hospital Labuan
+        nota_ms: "Hospital utama wilayah. Sahkan perkhidmatan pakar kanak-kanak terus dengan hospital."
+        nota_en: "The territory's main hospital. Confirm children's specialist services directly with the hospital."
+        sumber: https://jknlabuan.moh.gov.my/assets/penerbitan/HEALTHFACT2026(REF%20DATA%202025).pdf
+        sahkan: true

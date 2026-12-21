@@ -321,3 +321,8 @@ a.pc-status:hover { text-decoration: underline; }
 .pc-faq details[open] summary::after { content: "−"; }
 .pc-faq details > div { padding: 0 1.25rem 1.25rem; display: grid; gap: .625rem; color: var(--pc-ink); line-height: 1.7; }
 .pc-faq-h { font-size: 1.375rem; margin: 1.5rem 0 .25rem; }
+
+/* Asas rujukan */
+.pc-rujukan li { margin-bottom: .25rem; }
+.pc-refs { margin-top: 1.25rem; font-size: .875rem; }
+.pc-kredit { margin-top: 1rem; font-size: .9rem; color: var(--pc-muted); }

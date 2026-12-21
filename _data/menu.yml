@@ -23,6 +23,12 @@
   en: Parent Guide
   ket_ms: "Panduan untuk ibu bapa"
   ket_en: "Guides for parents"
+- id: akses
+  url: /akses/
+  ms: Akses
+  en: Access
+  ket_ms: "Akses & peluang, direktori"
+  ket_en: "Access & opportunity, directory"
 - id: artikel
   url: /artikel/
   ms: Artikel
