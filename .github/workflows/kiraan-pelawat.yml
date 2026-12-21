@@ -1,0 +1,46 @@
+# Simpan jumlah pelawat GoatCounter ke data/pelawat.json sekali sehari.
+# Kaki halaman guna fail ini jika pelayar pengunjung menyekat goatcounter.com
+# (contohnya penyekat iklan, Brave atau mod privasi Safari).
+name: Kemas kini kiraan pelawat
+
+on:
+  schedule:
+    - cron: "41 16 * * *"   # 00:41 waktu Malaysia
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kiraan-pelawat
+  cancel-in-progress: false
+
+jobs:
+  kemas-kini:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baca jumlah daripada GoatCounter
+        run: |
+          kod=$(sed -n 's/^goatcounter: *//p' _config.yml | tr -d '"'"'"' ')
+          [ -n "$kod" ] || { echo "Tiada kod GoatCounter."; exit 0; }
+          curl -fsS --max-time 30 "https://$kod.goatcounter.com/counter/TOTAL.json" -o /tmp/total.json || { echo "GoatCounter tidak dapat dicapai."; exit 0; }
+          python3 - <<'PY'
+          import json, re, datetime
+          d = json.load(open('/tmp/total.json'))
+          n = int(re.sub(r'\D', '', str(d.get('count', ''))) or 0)
+          if n <= 0:
+              raise SystemExit('Jumlah kosong, tidak dikemas kini.')
+          json.dump({'count': n, 'dikemaskini': datetime.date.today().isoformat()}, open('data/pelawat.json', 'w'))
+          PY
+      - name: Simpan jika ada perubahan
+        run: |
+          git add data/pelawat.json
+          if git diff --cached --quiet; then
+            echo "Tiada perubahan."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Kemas kini kiraan pelawat"
+          git push

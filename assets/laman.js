@@ -480,9 +480,14 @@
     out.textContent = total.toLocaleString(document.documentElement.dataset.lang === 'en' ? 'en-GB' : 'ms-MY');
     box.hidden = false;
   };
-  fetch('https://' + encodeURIComponent(box.dataset.kod) + '.goatcounter.com/counter/TOTAL.json')
+  const read = url => fetch(url, { cache: 'no-store' })
     .then(r => r.ok ? r.json() : Promise.reject(r.status))
-    .then(d => { total = base + (parseInt(String(d.count || '').replace(/\D/g, ''), 10) || 0); show(); })
+    .then(d => { const n = parseInt(String(d.count || '').replace(/\D/g, ''), 10); if (!n) throw 0; return n; });
+  /* Cuba GoatCounter dahulu (angka terkini). Jika disekat oleh penyekat iklan atau mod privasi,
+     guna salinan harian data/pelawat.json daripada laman sendiri. */
+  read('https://' + encodeURIComponent(box.dataset.kod) + '.goatcounter.com/counter/TOTAL.json')
+    .catch(() => read('/data/pelawat.json'))
+    .then(n => { total = base + n; show(); })
     .catch(() => {});
   document.addEventListener('langchange', show);
 })();
