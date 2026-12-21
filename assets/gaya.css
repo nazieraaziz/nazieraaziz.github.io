@@ -361,6 +361,7 @@ section.block .sect-h { font-size: clamp(2.5rem, 5vw, 3.5rem); line-height: 1.08
 .shop h3 { font-size: 1.625rem; line-height: 1.2; }
 .shop .where { font: 600 .75rem/1.3 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
 .shop p { grid-column: 1 / -1; color: var(--muted); }
+.shop .nota-bayar { color: var(--ink); margin: 0; padding: .75rem 1rem; background: var(--blush); border-left: 3px solid var(--accent); border-radius: var(--r-s); }
 .shop .btn { grid-column: 1 / -1; justify-self: start; background: var(--btn-bg); color: var(--btn-fg); }
 .shop .btn:hover { background: var(--btn-hover); color: var(--btn-fg); }
 .products { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 1.25rem; }
