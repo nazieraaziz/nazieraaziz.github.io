@@ -472,12 +472,18 @@
 (function () {
   const box = document.getElementById('pelawat');
   if (!box) return;
-  const out = document.getElementById('pelawat-n');
   const base = parseInt(box.dataset.mula, 10) || 0;
   let total = null;
+  /* Label dan nombor dimasukkan serentak, hanya apabila nombor tersedia,
+     supaya pembaca teks tidak nampak label tanpa nombor. */
   const show = () => {
     if (total === null) return;
-    out.textContent = total.toLocaleString(document.documentElement.dataset.lang === 'en' ? 'en-GB' : 'ms-MY');
+    const en = document.documentElement.dataset.lang === 'en';
+    const ms = document.createElement('span'); ms.className = 'ms'; ms.textContent = box.dataset.labelMs;
+    const enl = document.createElement('span'); enl.className = 'en'; enl.textContent = box.dataset.labelEn;
+    const b = document.createElement('b'); b.id = 'pelawat-n';
+    b.textContent = total.toLocaleString(en ? 'en-GB' : 'ms-MY');
+    box.replaceChildren(ms, enl, document.createTextNode(' '), b);
     box.hidden = false;
   };
   const read = url => fetch(url, { cache: 'no-store' })
@@ -517,4 +523,28 @@
   buttons.forEach(b => b.addEventListener('click', () => { current = b.dataset.kategori; apply(); }));
   document.addEventListener('langchange', apply);
   apply();
+})();
+
+/* Direktori: kira entri setiap negeri dan jumlah keseluruhan terus daripada senarai,
+   supaya angka sentiasa sepadan apabila entri ditambah atau dibuang. */
+(function () {
+  const states = document.querySelectorAll('.direktori-negeri details.negeri');
+  if (!states.length) return;
+  let total = 0;
+  states.forEach(d => {
+    const n = d.querySelectorAll('ul.entri > li').length;
+    total += n;
+    const out = d.querySelector('.negeri-bil .kira');
+    if (out) out.textContent = n;
+  });
+  document.querySelectorAll('.kira-jumlah').forEach(b => { b.textContent = total; });
+})();
+
+// Print only the RPI question card
+(function () {
+  const btn = document.getElementById('cetak-kad-rpi');
+  if (!btn) return;
+  const root = document.documentElement;
+  btn.addEventListener('click', () => { root.classList.add('cetak-kad'); window.print(); });
+  window.addEventListener('afterprint', () => root.classList.remove('cetak-kad'));
 })();

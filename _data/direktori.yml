@@ -1,5 +1,6 @@
 # Direktori perkhidmatan ikut negeri (/direktori/).
-# Setiap entri: jenis (hospital | intervensi | ngo), nama, nota_ms, nota_en, sumber (URL rasmi), sahkan (true = perlu disemak).
+# Setiap entri: jenis (hospital | intervensi | ngo), nama, nota_ms, nota_en, sumber (URL rasmi),
+# dirancang (true atau tahun, jika belum dibuka), sahkan (true = perlu disemak; isi semak_ms/_en dan cara_ms/_en).
 # Kemas kini tarikh "disemak" di bawah setiap kali senarai disemak semula.
 disemak_ms: 21 Disember 2026
 disemak_en: 21 December 2026
@@ -44,6 +45,10 @@ negeri:
         nota_en: "Has a Paediatrics Department and a Psychiatry & Mental Health Department. The hospital site does not state a child psychiatry service; ask when referred."
         sumber: https://jknpenang.moh.gov.my/hpp/
         sahkan: true
+        semak_ms: "Sama ada ada klinik psikiatri kanak-kanak"
+        semak_en: "Whether there is a child psychiatry clinic"
+        cara_ms: "Hubungi hospital; laman Hospital Pulau Pinang (jknpenang.moh.gov.my/hpp)"
+        cara_en: "Call the hospital; Hospital Pulau Pinang website (jknpenang.moh.gov.my/hpp)"
       - jenis: ngo
         nama: NASOM Penang (Bayan Lepas)
         nota_ms: "Program Intervensi Awal (EIP) dan latihan vokasional."
@@ -67,6 +72,10 @@ negeri:
         nota_en: "State hospital with a Women, Children and Cardiology Complex (opened 2024). Confirm the relevant specialist clinic when referred."
         sumber: https://www.nst.com.my/amp/news/nation/2024/02/1010283/sultan-nazrin-graces%C2%A0raja-permaisuri-bainun-hospitals-women-children-and
         sahkan: true
+        semak_ms: "Klinik pakar pediatrik/perkembangan yang menerima rujukan autisme"
+        semak_en: "Which paediatric/developmental clinic takes autism referrals"
+        cara_ms: "Hubungi hospital; laman JKN Perak (jknperak.moh.gov.my)"
+        cara_en: "Call the hospital; Perak State Health Department website (jknperak.moh.gov.my)"
       - jenis: ngo
         nama: NASOM Ipoh
         nota_ms: "Program Intervensi Awal (EIP)."
@@ -129,6 +138,10 @@ negeri:
         nota_en: "Has a Paediatrics Department and a Psychiatry and Mental Health Department. Confirm whether child psychiatry is offered."
         sumber: https://jknkl.moh.gov.my/hpj/en/department-hpj/womanchildservices/peadiatrics
         sahkan: true
+        semak_ms: "Sama ada ada perkhidmatan psikiatri kanak-kanak"
+        semak_en: "Whether child psychiatry is offered"
+        cara_ms: "Halaman Jabatan Psikiatri Hospital Putrajaya (jknkl.moh.gov.my/hpj) atau hubungi hospital"
+        cara_en: "Hospital Putrajaya Psychiatry Department page (jknkl.moh.gov.my/hpj) or call the hospital"
   - nama: Negeri Sembilan
     entri:
       - jenis: hospital
@@ -144,8 +157,13 @@ negeri:
         nota_en: "State hospital. The hospital site could not be opened during the check; confirm paediatric and child psychiatry clinics directly with the hospital."
         sumber: https://jknmelaka.moh.gov.my/hmelaka/images/direktoriHM/Direktori_2.pdf
         sahkan: true
+        semak_ms: "Klinik pakar pediatrik dan psikiatri kanak-kanak"
+        semak_en: "Paediatric and child psychiatry clinics"
+        cara_ms: "Laman Hospital Melaka (jknmelaka.moh.gov.my/hmelaka) atau hubungi hospital"
+        cara_en: "Hospital Melaka website (jknmelaka.moh.gov.my/hmelaka) or call the hospital"
       - jenis: intervensi
-        nama: "Pusat PERMATA Kurnia baharu (dirancang)"
+        nama: "Pusat PERMATA Kurnia Melaka"
+        dirancang: true
         nota_ms: "Melaka disebut sebagai salah satu lokasi dalam Belanjawan 2027. Tarikh dibuka belum diumumkan."
         nota_en: "Melaka was named as one of the locations in Budget 2027. No opening date has been announced."
         sumber: https://www.bernama.com/bm/am/news.php?id=2625614
@@ -169,8 +187,13 @@ negeri:
         nota_en: "State hospital with a Paediatrics Department. Confirm child psychiatry services when referred."
         sumber: https://portal.appshtaa.moh.gov.my/images/ProfilJabatan/Pediatrik/carta_organisasi.pdf
         sahkan: true
+        semak_ms: "Sama ada ada perkhidmatan psikiatri kanak-kanak"
+        semak_en: "Whether child psychiatry is offered"
+        cara_ms: "Portal HTAA (portal.appshtaa.moh.gov.my) atau hubungi hospital"
+        cara_en: "HTAA portal (portal.appshtaa.moh.gov.my) or call the hospital"
       - jenis: intervensi
-        nama: "Pusat PERMATA Kurnia baharu (dirancang)"
+        nama: "Pusat PERMATA Kurnia Pahang"
+        dirancang: true
         nota_ms: "Pahang disebut sebagai salah satu lokasi dalam Belanjawan 2027. Tarikh dibuka belum diumumkan."
         nota_en: "Pahang was named as one of the locations in Budget 2027. No opening date has been announced."
         sumber: https://www.bernama.com/bm/am/news.php?id=2625614
@@ -187,6 +210,10 @@ negeri:
         nota_en: "State hospital. Confirm paediatric and child psychiatry clinics directly with the hospital."
         sumber: https://hsnzkt.moh.gov.my/
         sahkan: true
+        semak_ms: "Klinik pakar pediatrik dan psikiatri kanak-kanak"
+        semak_en: "Paediatric and child psychiatry clinics"
+        cara_ms: "Laman HSNZ (hsnzkt.moh.gov.my) atau hubungi hospital"
+        cara_en: "HSNZ website (hsnzkt.moh.gov.my) or call the hospital"
       - jenis: ngo
         nama: NASOM Kerteh
         nota_ms: "Program Intervensi Awal (EIP)."
@@ -200,8 +227,13 @@ negeri:
         nota_en: "State hospital. Confirm paediatric and child psychiatry clinics directly with the hospital."
         sumber: https://vlibimr.moh.gov.my/crc-hrpz2
         sahkan: true
+        semak_ms: "Klinik pakar pediatrik dan psikiatri kanak-kanak"
+        semak_en: "Paediatric and child psychiatry clinics"
+        cara_ms: "Laman JKN Kelantan (jknkelantan.moh.gov.my) atau hubungi hospital"
+        cara_en: "Kelantan State Health Department website (jknkelantan.moh.gov.my) or call the hospital"
       - jenis: intervensi
-        nama: Pusat pengesanan dan intervensi awal autisme USM, Kubang Kerian (dirancang)
+        nama: Pusat pengesanan dan intervensi awal autisme USM, Kubang Kerian
+        dirancang: 2028
         nota_ms: "Dijangka beroperasi pada 2028. Cara mendaftar dan bayaran belum diumumkan."
         nota_en: "Expected to open in 2028. Registration and fees have not been announced."
         sumber: https://newswav.com/article/usm-bangunkan-pusat-khas-kesan-autisme-awal-usia-kanak-kanak-A2612_TqoXOA
@@ -213,12 +245,20 @@ negeri:
         nota_en: "Dedicated women's and children's hospital. Confirm the relevant specialist clinic when referred."
         sumber: https://vlibimr.moh.gov.my/crc-hwkks
         sahkan: true
+        semak_ms: "Klinik pakar perkembangan atau psikiatri kanak-kanak"
+        semak_en: "Developmental or child psychiatry clinics"
+        cara_ms: "Laman hospital (jknsabah.moh.gov.my/hwkks) atau hubungi hospital"
+        cara_en: "Hospital website (jknsabah.moh.gov.my/hwkks) or call the hospital"
       - jenis: intervensi
         nama: Pusat Autisme Sabah (PAUS), Kota Kinabalu
         nota_ms: "Menjalankan program intervensi awal; 35 kanak-kanak ditawarkan tempat dalam PPKI pada Disember 2026. Status pengendali dan syarat kemasukan perlu disahkan."
         nota_en: "Runs an early intervention programme; 35 children were offered PPKI places in December 2026. Who runs it and admission rules need to be confirmed."
         sumber: https://wartaoriental.com/2026/12/03/pusat-autisme-sabah-anjur-konvokesyen-pertama-35-kanak-kanak-graduan-ditawarkan-tempat-dalam-ppki/
         sahkan: true
+        semak_ms: "Siapa pengendali, syarat kemasukan dan yuran"
+        semak_en: "Who runs it, admission rules and fees"
+        cara_ms: "Kementerian Pembangunan Kesejahteraan Masyarakat Sabah atau pusat itu sendiri"
+        cara_en: "Sabah Ministry of Community Wellbeing Development or the centre itself"
       - jenis: ngo
         nama: NASOM Kota Kinabalu
         nota_ms: "Program Intervensi Awal (EIP)."
@@ -232,6 +272,10 @@ negeri:
         nota_en: "State referral hospital. Confirm paediatric and child psychiatry clinics directly with the hospital."
         sumber: https://jknsarawak.moh.gov.my/hus/
         sahkan: true
+        semak_ms: "Klinik pakar pediatrik dan psikiatri kanak-kanak"
+        semak_en: "Paediatric and child psychiatry clinics"
+        cara_ms: "Laman HUS (jknsarawak.moh.gov.my/hus) atau hubungi hospital"
+        cara_en: "HUS website (jknsarawak.moh.gov.my/hus) or call the hospital"
   - nama: Labuan
     entri:
       - jenis: hospital
@@ -240,3 +284,7 @@ negeri:
         nota_en: "The territory's main hospital. Confirm children's specialist services directly with the hospital."
         sumber: https://jknlabuan.moh.gov.my/assets/penerbitan/HEALTHFACT2026(REF%20DATA%202025).pdf
         sahkan: true
+        semak_ms: "Perkhidmatan pakar kanak-kanak"
+        semak_en: "Children's specialist services"
+        cara_ms: "Laman JKN Labuan (jknlabuan.moh.gov.my) atau hubungi hospital"
+        cara_en: "Labuan Health Department website (jknlabuan.moh.gov.my) or call the hospital"
