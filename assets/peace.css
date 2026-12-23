@@ -223,6 +223,22 @@
 .pc-topic-intro { color: var(--pc-muted); font-size: 1.0625rem; max-width: 62ch; }
 .pc-topic h4 { font: 700 .8125rem/1.3 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--w-fg); margin: 0 0 .75rem; }
 .pc-topic-body { display: grid; gap: 1.25rem; }
+/* Lakaran (scripts/lakaran-peace.py): atas pada telefon, kanan pada skrin lebar */
+.pc-topic-seni, .pc-week-seni { display: block; width: 100%; height: auto; border-radius: var(--pc-r-s); }
+.pc-topic-seni { max-width: 22rem; }
+.pc-week-seni { max-width: 20rem; order: 1; }
+@media (min-width: 760px) {
+  .pc-topic { grid-template-columns: 1fr 15rem; column-gap: 2rem; }
+  .pc-topic > * { grid-column: 1 / -1; }
+  .pc-topic > header, .pc-topic > .pc-topic-intro { grid-column: 1; }
+  .pc-topic > header { align-self: end; }
+  .pc-topic > .pc-topic-seni { grid-column: 2; grid-row: 1 / span 2; }
+}
+@media (min-width: 900px) {
+  .pc-week-hero .wrap { grid-template-columns: minmax(0, 1fr) 24rem; column-gap: 3rem; }
+  .pc-week-hero .wrap > * { grid-column: 1; }
+  .pc-week-hero .wrap > .pc-week-seni { grid-column: 2; grid-row: 1 / span 5; align-self: center; max-width: none; order: 0; }
+}
 @media (min-width: 900px) { .pc-topic-body { grid-template-columns: 1.5fr 1fr; align-items: start; } }
 .pc-langkah { counter-reset: l; list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
 .pc-langkah li { counter-increment: l; position: relative; padding-left: 2.5rem; line-height: 1.6; }
