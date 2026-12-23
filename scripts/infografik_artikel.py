@@ -27,8 +27,8 @@ def tajuk(x): return lambda b: f'<h2>{T(x,b)}</h2>'
 def angka(*x): return lambda b: '<div class="angka">'+''.join(f'<div><em>{T(n,b)}</em>{T(d,b)}</div>' for n,d in x)+'</div>'
 def naik(h,x): return lambda b: f'<div class="carta"><h3>{T(h,b)}</h3>'+''.join(f'<div class="naik"><span><b>{T(n,b)}</b>{T(d,b)}</span><em><small>{a}</small> → {z}</em></div>' for n,d,a,z in x)+'</div>'
 def umur(h,s,x): return lambda b: f'<div class="jalur"><h2>{T(h,b)}</h2><p>{T(s,b)}</p><div class="umur">'+''.join(f'<div><i>{n}</i>{T(d,b)}</div>' for n,d in x)+'</div></div>'
-def artikel(t,s,sumber,*blok_):
-    return lambda b: I.halaman(T(('Artikel','Article'),b),T(t,b),T(s,b),''.join(f(b) for f in blok_),f'<b>{T(("Sumber:","Sources:"),b)}</b> '+T(sumber,b),'ringkas')
+def artikel(t,s,sumber,*blok_,jenis=('Artikel','Article')):
+    return lambda b: I.halaman(T(jenis,b),T(t,b),T(s,b),''.join(f(b) for f in blok_),f'<b>{T(("Sumber:","Sources:"),b)}</b> '+T(sumber,b),'ringkas')
 
 # ---- lakaran tambahan ----
 def awan(x,y,s=1): return p(f'M{x} {y}a{11*s} {11*s} 0 0 1 {3*s} {-21*s}a{16*s} {16*s} 0 0 1 {30*s} {-4*s}a{13*s} {13*s} 0 0 1 {24*s} {6*s}a{10*s} {10*s} 0 0 1 0 {19*s}z','F')
@@ -74,6 +74,13 @@ G.update({
 'terapi': tudung(68,72,1.15)+budak(170,84,1.05)+c(120,112,20,'a')+p('M102 104q18 12 36 0M120 92v40'),
 'kerja': orang(120,62,1.15)+p('M98 58c0-30 44-30 44 0q-22-10-44 0z','p')+p('M58 104h124v32H58z','F')+r(96,84,48,28,'p',3)+p('M46 104h148M186 60h22v18h-22zM192 60v-6h10v6','b')+hati(120,102,.7),
 'temu': orang(62,84,1.05)+rambut(62,84,1.05)+orang(178,84,1.05)+p('M160 80c0-24 36-24 36 0q-18-9-36 0z','p')+p('M96 112h48','m')+hati(120,60,1.2),
+'baju-langkah': p('M34 48l-12 10l7 12l7-4v40h32v-40l7 4l7-12l-12-10q-18 10-36 0z','F')+p('M102 56l22 18l-22 18','m')+p('M150 48l-12 10l7 12l7-4v40h32v-40l7 4l7-12l-12-10q-18 10-36 0z','p')+tanda(210,112,1.2)+p('M30 132h180','t'),
+'langkah-akhir': p('M30 134h40v-22h40v-22h40V68h48v66z','F')+r(150,68,48,66,'p',2)+budak(174,34,.55)+p('M42 96q14-34 66-46','m')+p('M108 50l-14-2M108 50l-8 11','m')+hati(214,40,.7),
+'papan-pilihan': r(30,30,180,92,'F',8)+r(44,44,44,50,'p',5)+r(98,44,44,50,'b',5)+r(152,44,44,50,'p',5)+c(66,69,12,'a')+p('M106 62q7-5 14 0q7-5 14 0v18q-7-5-14 0q-7-5-14 0zM120 62v18')+blok(162,66,12,'F')+blok(174,66,12,'a')+blok(168,54,12,'F')+p('M120 140v-34M112 114l8-9l8 9','m'),
+'dahulu-kemudian': r(26,40,80,80,'F',8)+r(134,40,80,80,'p',8)+p('M48 100l30-36','m')+r(74,52,18,12,'a',3)+p('M112 80h14M120 73l8 7l-8 7','m')+p('M150 64q12-7 24 0q12-7 24 0v32q-12-7-24 0q-12-7-24 0zM174 64v32','F'),
+'pinggan-esok': c(82,88,38,'F')+c(82,88,24,'p')+p('M134 128a40 12 0 0 1 80 0z','p')+c(174,58,20,'a')+p('M174 28v-7M204 58h7M195 37l5-5M153 37l-5-5','m')+p('M26 134h190'),
+'teh': p('M70 66h76v44a22 22 0 0 1-22 22h-32a22 22 0 0 1-22-22zM146 76h12a15 15 0 0 1 0 30h-12','a')+p('M92 52q-9-12 0-24M112 52q-9-12 0-24M132 52q-9-12 0-24','m')+p('M50 138h124')+hati(196,56,1),
+'nafas': tudung(92,72,1.35)+p('M140 78q14-10 28 0t28 0M140 94q14-10 28 0t28 0M140 62q14-10 28 0t28 0','m'),
 })
 
 DUA = ('t.t.','n.d.')
@@ -199,4 +206,23 @@ SEMUA = {
   tajuk(('Sokongan lain','Other support')),
   petak('tiga',('tabika','A',('130+ kelas','130+ classes'),('Tabika Tunas Istimewa baharu di luar bandar','New Tabika Tunas Istimewa in rural areas')),('kedah','C',('2 pusat','2 centres'),('Permata Kurnia baharu di Melaka dan Pahang','New Permata Kurnia in Melaka and Pahang')),('kelebihan-kad-oku','B',('RM1,000','RM1,000'),('Subsidi sekali bagi anak autisme yang layak, mulai 2026','One-off subsidy for eligible autistic children, from 2026'))),
   nota(('<b>Kad OKU</b> kadangkala menjadi syarat bantuan. Banyak butiran belum diumumkan, jadi tanya sekolah, KEMAS atau JKM.','<b>The OKU card</b> is sometimes a condition for support. Many details are not out yet, so ask the school, KEMAS or JKM.'))),
+# ================= panduan ibu bapa =================
+'pembelajaran-di-rumah': artikel(('Belajar di rumah, satu kemahiran dahulu','Learning at home, one skill at a time'),('Dalam rutin yang memang berlaku setiap hari.','In routines that happen every day anyway.'),
+  ('Raising Children Network (2026a, 2026b); Sam & AFIRM Team (2024a, 2024b).',)*2,
+  langkah(('sasaran','A',('Pilih satu kemahiran','Choose one skill'),('Yang diperlukan setiap hari, contohnya memakai baju‑T.','One that is needed every day, such as putting on a T‑shirt.')),
+          ('baju-langkah','B',('Pecahkan kepada langkah kecil','Break it into small steps'),('Bentang, masukkan kepala, masukkan tangan, tarik ke bawah.','Lay it out, head through, arms through, pull it down.')),
+          ('rutin-harian','C',('Tunjukkan dengan gambar','Show it with pictures'),('Satu gambar bagi setiap langkah, disusun ikut urutan.','One picture for each step, placed in order.')),
+          ('langkah-akhir','A',('Mula dari langkah terakhir','Start from the last step'),('Kita bantu di awal. <b>Anak yang menyiapkannya.</b>','We help at the start. <b>The child finishes it.</b>')),
+          ('intervensi-melalui-ibu-bapa-autisme','B',('Kurangkan bantuan','Help less over time'),('Sedikit demi sedikit, dan puji dengan cara yang anak suka.','Little by little, with praise your child enjoys.'))),
+  tajuk(('Tiga sokongan visual yang mudah','Three easy visual supports')),
+  petak('tiga',('pembelajaran-di-rumah','A',('Jadual visual','Visual schedule'),('Urutan sehari atau satu rutin.','The order of a day or one routine.')),('dahulu-kemudian','C',('Dahulu, kemudian','First, then'),('Dahulu gosok gigi, kemudian baca buku.','First brush teeth, then read a book.')),('papan-pilihan','B',('Papan pilihan','Choice board'),('Anak menunjuk apa yang dia mahu.','Your child points to what they want.'))),
+  nota(('<b>Berhenti dahulu</b> jika anak menangis, menolak atau menutup telinga. Semak sama ada langkah itu terlalu sukar, atau anak letih dan lapar.','<b>Stop first</b> if your child cries, pushes away or covers their ears. Check whether the step is too hard, or your child is tired or hungry.')),jenis=('Panduan Ibu Bapa','Parent Guide')),
+'kesejahteraan-ibu-bapa': artikel(('Jaga diri anda juga','Look after yourself too'),('Untuk ibu bapa anak autisme, pada hari yang sukar.','For parents of autistic children, on a hard day.'),
+  ('Raising Children Network (2026); The Star (2026); Befrienders; UNICEF Malaysia. Nombor disemak 24 Disember 2026.','Raising Children Network (2026); The Star (2026); Befrienders; UNICEF Malaysia. Numbers checked 24 December 2026.'),
+  petak('empat',('pinggan-esok','A',('Turunkan jangkaan','Lower expectations'),('Masak yang ringkas. Pinggan boleh dibasuh esok.','Cook something simple. The dishes can wait.')),('teh','C',('Rehat pendek','Take a short break'),('Secawan teh, atau beberapa minit di luar rumah.','A cup of tea, or a few minutes outside.')),
+        ('nafas','B',('Tarik nafas','Breathe'),('Perlahan-lahan, apabila tekanan mula naik.','Slowly, when stress starts to build.')),('kesejahteraan-ibu-bapa','A',('Bercakap baik','Speak kindly'),('“Saya sedang buat yang terbaik yang saya mampu.”','“I’m doing the best that I can.”'))),
+  tajuk(('Minta bantuan yang khusus','Ask for specific help')),
+  petak('dua',('berdua','C',('Pasangan','Your partner'),('“Boleh uruskan mandi dan tidur malam ini?”','“Can you handle bath and bedtime tonight?”')),('minggu-4','A',('Keluarga dan rakan','Family and friends'),('“Boleh jaga dia Sabtu ini, pukul 3 hingga 5?”','“Could you look after them this Saturday, 3 to 5?”'))),
+  nota(('<b>Jumpa doktor</b> jika tekanan terasa sangat berat atau datang setiap hari.','<b>See a doctor</b> if stress feels severe or comes every day.')),
+  masa(('Perlu bercakap dengan seseorang?','Need someone to talk to?'),[('15555',('<b>Talian HEAL (KKM)</b><br>8 pagi hingga 12 tengah malam','<b>Talian HEAL (Ministry of Health)</b><br>8 am to midnight')),('03-7627 2929',('<b>Befrienders KL</b><br>24 jam','<b>Befrienders KL</b><br>24 hours')),('15999',('<b>Talian Kasih</b><br>24 jam','<b>Talian Kasih</b><br>24 hours')),('999',('<b>Kecemasan</b><br>24 jam','<b>Emergency</b><br>24 hours'))]),jenis=('Panduan Ibu Bapa','Parent Guide')),
 }
