@@ -14,6 +14,7 @@ layout: default
 
   <section class="pc-week-hero" aria-labelledby="pc-title">
     <div class="wrap">
+      <img class="pc-week-seni" src="/images/peace/minggu-{{ n }}.webp" width="720" height="480" alt="">
       <p class="pc-crumb"><a href="/peace/#program"><span class="ms">Program 4 minggu</span><span class="en">The 4-week programme</span></a></p>
       <p class="pc-eyebrow"><span class="ms">Minggu {{ n }} daripada 4</span><span class="en">Week {{ n }} of 4</span></p>
       <h1 id="pc-title"><span class="ms">{{ m.ms }}</span><span class="en">{{ m.en }}</span></h1>
@@ -56,6 +57,7 @@ layout: default
       <div class="pc-topics">
 {%- for t in m.topik %}
         <article class="pc-topic" id="{{ t.id }}" aria-labelledby="{{ t.id }}-h">
+          <img class="pc-topic-seni" src="/images/peace/{{ t.id }}.webp" width="720" height="480" alt="" loading="lazy">
           <header>
             <span class="pc-topic-no">{{ n }}.{{ forloop.index }}</span>
             <h3 id="{{ t.id }}-h"><span class="ms">{{ t.ms }}</span><span class="en">{{ t.en }}</span></h3>

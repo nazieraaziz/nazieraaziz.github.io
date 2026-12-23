@@ -303,6 +303,11 @@ section.block .sect-h { font-size: clamp(2.5rem, 5vw, 3.5rem); line-height: 1.08
   .gambar-kecil { grid-row: 1; margin-top: .2rem; }
   .edu li.ada-gambar > .more-info, .edu li.ada-gambar > .more-link { grid-column: 1 / -1; }
 }
+/* Advokasi: peranan dengan tarikh dan tempat */
+.edu li.peranan { grid-template-rows: none; grid-auto-rows: auto; }
+.edu li.peranan > .gambar-kecil { grid-row: 1 / span 4; }
+.edu li.peranan > .where, .edu li.peranan > .when { grid-column: 2; grid-row: auto; text-align: left; white-space: normal; padding-top: 0; }
+@media (max-width: 520px) { .edu li.peranan > .gambar-kecil { grid-row: 1 / span 3; } }
 
 .quote { font: italic 400 clamp(1.375rem, 3vw, 1.875rem)/1.35 var(--display); color: var(--head); padding: 1.75rem 0 1.75rem 1.5rem; border-left: 2px solid var(--accent); margin-block: .5rem; }
 

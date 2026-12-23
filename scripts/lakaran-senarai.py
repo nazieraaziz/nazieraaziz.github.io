@@ -134,11 +134,13 @@ path,circle,rect{{fill:none;stroke:{b};stroke-width:3.2;stroke-linecap:round;str
 .bg{{stroke:none;fill:{g}}} .o{{stroke:none;fill:{o}}}</style>
 <filter id="w" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
 <rect class="bg" width="240" height="160"/><ellipse class="o" cx="120" cy="86" rx="104" ry="66"/><g filter="url(#w)">{isi}</g></svg>'''
-if __name__=='__main__':
-    out=sys.argv[1]; slugs=sys.argv[2:] or list(S); os.makedirs(out,exist_ok=True)
+def jana(out, slugs, skala=2):
+    os.makedirs(out,exist_ok=True)
     d=tempfile.mkdtemp(); json.dump({s:svg(s) for s in slugs},open(d+'/s.json','w'))
     open(d+'/r.js','w').write('''const {chromium}=require('playwright');const s=require('./s.json');(async()=>{const b=await chromium.launch();
-const p=await b.newPage({viewport:{width:240,height:160},deviceScaleFactor:2});
-for(const k in s){await p.setContent('<body style="margin:0">'+s[k].replace('<svg','<svg style="display:block"'));await p.screenshot({path:__dirname+'/'+k+'.png'})}await b.close()})()''')
+const p=await b.newPage({viewport:{width:240,height:160},deviceScaleFactor:SKALA});
+for(const k in s){await p.setContent('<body style="margin:0">'+s[k].replace('<svg','<svg style="display:block"'));await p.screenshot({path:__dirname+'/'+k+'.png'})}await b.close()})()'''.replace('SKALA',str(skala)))
     subprocess.run(['node',d+'/r.js'],check=True)
     for s in slugs: Image.open(f'{d}/{s}.png').convert('RGB').save(f'{out}/{s}.webp',quality=86,method=6)
+if __name__=='__main__':
+    jana(sys.argv[1], sys.argv[2:] or list(S))
