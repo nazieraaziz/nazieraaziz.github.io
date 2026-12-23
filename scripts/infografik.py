@@ -14,7 +14,7 @@ def gambar(isi, tema='A', k='seni'): return f'<img class="{k}" src="{seni(isi, t
 def ikon(isi, tema='A'): return gambar(f'<g transform="translate(40 0)">{isi}</g>', tema, 'ikon')
 
 CSS = '''*{box-sizing:border-box;margin:0}body{width:680px;background:#F8F5F0;color:#34313A;font:400 20px/1.4 "Source Sans 3";padding:40px 36px 34px}
-h1,h2,h3{font-family:"DM Serif Display",serif;font-weight:400;color:#7A244F}h1{font-size:50px;line-height:1.08;margin:12px 0 12px}h2{font-size:34px;line-height:1.15;margin:34px 0 16px}h3{font-size:26px;line-height:1.18;margin-bottom:6px}
+h1,h2,h3{font-family:"DM Serif Display",serif;font-weight:400;color:#7A244F}h1{text-wrap:balance;font-size:50px;line-height:1.08;margin:12px 0 12px}h2{font-size:34px;line-height:1.15;margin:34px 0 16px}h3{font-size:26px;line-height:1.18;margin-bottom:6px}
 .kick{font-weight:700;font-size:16px;letter-spacing:.16em;text-transform:uppercase;color:#7A244F;display:flex;gap:12px;align-items:center}.sub{font-size:22px}b{color:#7A244F}
 .garis{height:2px;background:#7A244F;margin:22px 0 24px}img{display:block}
 .langkah{position:relative;display:grid;gap:16px}.langkah:before{content:"";position:absolute;left:23px;top:30px;bottom:90px;border-left:4px dotted #B02E6E}
@@ -35,6 +35,10 @@ ul{list-style:none;padding:0}.t li{padding-left:28px;position:relative;margin-to
 .bar{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:center;margin-top:14px;font-weight:600}.bar div{display:flex;align-items:center;gap:12px;border-left:2px solid #CDBFC4}.bar i{height:26px;border-radius:0 4px 4px 0}.bar em{font:400 28px/1 "DM Serif Display";color:#34313A;white-space:nowrap}
 .nisbah{display:grid;grid-template-columns:1fr 60px 1fr;align-items:center;text-align:center;margin-top:10px}.nisbah em{font:400 54px/1.1 "DM Serif Display";color:#7A244F;display:block}
 .masa{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}.masa em{font:400 36px/1.1 "DM Serif Display";display:block;color:#fff}
+.empat{display:grid;grid-template-columns:1fr 1fr;gap:14px}.empat .petak{font-size:19px}
+.angka{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:14px;margin-bottom:16px}.angka div{background:#fff;border:1px solid #E6D9D6;border-radius:14px;padding:18px 14px;text-align:center;font-size:18px;line-height:1.3}.angka em{font:400 44px/1.1 "DM Serif Display";color:#7A244F;display:block;margin-bottom:4px}
+.naik{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid #E6D9D6}.naik:first-of-type{border-top:0}.naik span b{display:block;font-size:20px}.naik em{font:400 30px/1 "DM Serif Display";color:#7A244F;white-space:nowrap}.naik em small{display:inline;font:400 22px/1 "DM Serif Display";color:#5a5560;margin:0}
+.mt{margin-top:16px}
 '''
 INF = '<svg width="38" height="20" viewBox="0 0 34 18"><path d="M17 9c-4-6-13-6-13 0s9 6 13 0c4-6 13-6 13 0s-9 6-13 0z" fill="none" stroke="#7A244F" stroke-width="3"/></svg>'
 def halaman(kick, tajuk, sub, badan, kaki, kelas=''):
@@ -183,10 +187,13 @@ def perempuan(b):
     x+=f'<h2>{t["h3"]}</h2><div class="tiga">'+''.join(petak(AP_SENI[i],h,d) for i,(h,d) in enumerate(t['a']))+f'</div><div class="nota">{t["n"]}</div>'
     return halaman(t['k'],t['t'],t['s'],x,t['f'],'ringkas')
 
-SEMUA = {'diagnosis': diagnosis, 'stimming': stimming, 'tidur': tidur, 'merayau': merayau, 'perempuan': perempuan}
+def semua():
+    import infografik_artikel
+    return {'diagnosis': diagnosis, 'stimming': stimming, 'tidur': tidur, 'merayau': merayau, 'perempuan': perempuan, **infografik_artikel.SEMUA}
 if __name__=='__main__':
+    sys.modules['infografik'] = sys.modules['__main__']
     kunci,keluar=sys.argv[1:3]; d=tempfile.mkdtemp(); os.makedirs(keluar,exist_ok=True)
-    for b in ('ms','en'): open(f'{d}/{b}.html','w').write(SEMUA[kunci](b))
+    for b in ('ms','en'): open(f'{d}/{b}.html','w').write(semua()[kunci](b))
     open(d+'/r.js','w').write('''const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();await Promise.all(['ms','en'].map(async l=>{
 const p=await b.newPage({viewport:{width:680,height:800},deviceScaleFactor:2});await p.goto('file://'+__dirname+'/'+l+'.html',{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);
 await p.screenshot({path:__dirname+'/'+l+'.png',fullPage:true})}));await b.close()})()''')
