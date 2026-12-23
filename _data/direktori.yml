@@ -125,6 +125,11 @@ negeri:
         nota_ms: "Hospital universiti awam. Pakar psikiatri kanak-kanak dan pakar perkembangan kanak-kanak dalam panel PERMATA Kurnia."
         nota_en: "Public university hospitals. Child psychiatrists and a developmental paediatrician are on the PERMATA Kurnia panel."
         sumber: https://sites.google.com/iautism.edu.my/permata-kurnia/kemasukan
+      - jenis: intervensi
+        nama: Pusat PERMATA Kurnia Kuala Lumpur
+        nota_ms: "Salah satu daripada dua pusat pertama (RTM, 2024). Kemasukan memerlukan diagnosis daripada panel PERMATA Kurnia; tanya umur, kekosongan dan yuran di talian 03-4026 8200."
+        nota_en: "One of the first two centres (RTM, 2024). Admission requires a diagnosis from the PERMATA Kurnia panel; ask about ages, places and fees on 03-4026 8200."
+        sumber: https://berita.rtm.gov.my/nasional/senarai-berita-nasional/senarai-artikel/kpm-rancang-luas-pusat-permata-kurnia-di-seluruh-negara/
       - jenis: ngo
         nama: NASOM Gombak, NASOM Titiwangsa, NASOM Taman Supreme & NASOM Jalan Ipoh
         nota_ms: "Intervensi awal (Gombak, Titiwangsa) dan latihan vokasional."
@@ -142,6 +147,11 @@ negeri:
         semak_en: "Whether child psychiatry is offered"
         cara_ms: "Halaman Jabatan Psikiatri Hospital Putrajaya (jknkl.moh.gov.my/hpj) atau hubungi hospital"
         cara_en: "Hospital Putrajaya Psychiatry Department page (jknkl.moh.gov.my/hpj) or call the hospital"
+      - jenis: intervensi
+        nama: Pusat PERMATA Kurnia Putrajaya
+        nota_ms: "Salah satu daripada dua pusat pertama (RTM, 2024). Kemasukan memerlukan diagnosis daripada panel PERMATA Kurnia; tanya umur, kekosongan dan yuran di talian 03-4026 8200."
+        nota_en: "One of the first two centres (RTM, 2024). Admission requires a diagnosis from the PERMATA Kurnia panel; ask about ages, places and fees on 03-4026 8200."
+        sumber: https://berita.rtm.gov.my/nasional/senarai-berita-nasional/senarai-artikel/kpm-rancang-luas-pusat-permata-kurnia-di-seluruh-negara/
   - nama: Negeri Sembilan
     entri:
       - jenis: hospital
