@@ -30,6 +30,10 @@ def blok(x,y,s=20,k='F'): return r(x,y,s,s,k,3)
 
 S = {
 # --- artikel ---
+'autisme-mendalam-profound-autism-kajian': ('B',
+  budak(66,66,1.1)+p('M18 134h204')
+  +p('M112 40h40a8 8 0 0 1 8 8v18a8 8 0 0 1-8 8h-28l-12 10v-10a8 8 0 0 1-8-8v-18a8 8 0 0 1 8-8z','F')+p('M118 57q5-10 10 0t10 0t10 0','m')
+  +r(164,54,50,68,'F',6)+r(178,48,22,12,'a',4)+tanda(177,78,.7)+p('M188 78h16')+tanda(177,96,.7)+p('M188 96h16')+hati(136,108,1)+bintang(196,32)+bintang(30,38,4)),
 'sokongan-visual-jadual-visual-anak-autisme': ('C',
   budak(58,66,1.1)+p('M18 134h204')
   +r(100,46,48,62,'F',6)+p('M110 86v-14h12l4 8q12 1 12 8v2h-28z','a')
