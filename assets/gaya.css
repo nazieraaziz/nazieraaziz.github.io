@@ -724,3 +724,20 @@ html[data-saiz] main .wrap > div { min-width: 0; }
   .site-head .mark { font-size: 1.15rem; }
   .site-head .mark-tag { font-size: .58rem; letter-spacing: .04em; }
 }
+
+/* Utama: laluan untuk ibu bapa */
+.mula { background: var(--blush); padding-block: clamp(2.5rem, 5vw, 4rem); }
+.mula h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); margin-bottom: 1.25rem; }
+.mula ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+.mula a { display: grid; gap: .2rem; height: 100%; align-content: start; padding: 1rem 1.25rem; background: var(--surface); border-radius: var(--r-m); text-decoration: none; }
+.mula b { font-weight: 600; color: var(--head); line-height: 1.4; }
+.mula small { font-size: .9375rem; line-height: 1.45; color: var(--muted); }
+.mula a:hover b { color: var(--accent); text-decoration: underline; }
+
+/* Panduan dan artikel: "Dalam halaman ini" (dibina oleh laman.js daripada h2) dan pautan infografik penuh */
+.isi { padding: 1rem 1.25rem 1.125rem; border: 1px solid var(--line); border-radius: var(--r-m); }
+.isi b { font-weight: 600; color: var(--head); }
+.isi ul { margin: .5rem 0 0; padding-left: 1.1rem; display: grid; gap: .375rem 2rem; line-height: 1.45; }
+.isi li::marker { color: var(--accent); }
+@media (min-width: 760px) { .isi ul { grid-template-columns: 1fr 1fr; } }
+.buka-penuh { display: inline-block; margin-top: .625rem; font-weight: 600; }
