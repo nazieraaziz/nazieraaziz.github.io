@@ -30,6 +30,11 @@ def blok(x,y,s=20,k='F'): return r(x,y,s,s,k,3)
 
 S = {
 # --- artikel ---
+'sokongan-visual-jadual-visual-anak-autisme': ('C',
+  budak(58,66,1.1)+p('M18 134h204')
+  +r(100,46,48,62,'F',6)+p('M110 86v-14h12l4 8q12 1 12 8v2h-28z','a')
+  +r(172,46,48,62,'F',6)+p('M178 88v-10l6-2l4-9h16l4 9l6 2v10z','p')+c(186,89,4,'F')+c(206,89,4,'F')
+  +p('M152 77h15M162 71l6 6l-6 6','m')+tanda(122,122,.8)+bintang(196,30)+bintang(98,28,4)),
 'anak-autisme-memilih-makanan-kajian': ('A',
   budak(74,58,1.15)+p('M18 134h204')
   +p('M124 116h74q-4 18-22 18h-30q-18 0-22-18z','F')+p('M136 116q0-18 14-18t14 18z','p')+p('M164 116q2-14 12-14t12 14z','a')
