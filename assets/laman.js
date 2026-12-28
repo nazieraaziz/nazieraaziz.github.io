@@ -669,3 +669,36 @@
     render();
   }).catch(() => { failed = true; render(); });
 })();
+
+/* Panduan dan artikel: senarai "Dalam halaman ini" daripada h2, dan pautan saiz penuh untuk infografik menegak.
+   Halaman baharu mendapatnya sendiri; tiada apa-apa perlu ditambah dalam HTML. */
+(function () {
+  const content = document.querySelector('.guide .content');
+  if (!content || !content.querySelector(':scope > .status') || document.querySelector('[data-bacaan]')) return;
+  const two = (ms, en) => '<span class="ms">' + ms + '</span><span class="en">' + en + '</span>';
+  const tall = [...content.querySelectorAll('figure.artikel-gambar')].filter(f => {
+    const i = f.querySelector('img'); return i && +i.getAttribute('height') > 1.3 * +i.getAttribute('width');
+  });
+  tall.forEach(f => {
+    const a = document.createElement('a');
+    a.className = 'buka-penuh'; a.href = f.querySelector('img').getAttribute('src'); a.target = '_blank'; a.rel = 'noopener';
+    a.innerHTML = two('Buka infografik saiz penuh (tab baharu)', 'Open the full-size infographic (new tab)');
+    f.append(a);
+  });
+  const heads = [...content.querySelectorAll('h2')];
+  if (heads.length < 3) return;
+  const nav = document.createElement('nav'), ul = document.createElement('ul');
+  nav.className = 'isi'; nav.setAttribute('aria-labelledby', 'isi-tajuk');
+  nav.innerHTML = '<b id="isi-tajuk">' + two('Dalam halaman ini', 'On this page') + '</b>';
+  heads.forEach((h, n) => {
+    if (!h.id) h.id = 'bahagian-' + (n + 1);
+    const li = document.createElement('li'), a = document.createElement('a');
+    a.href = '#' + h.id; a.innerHTML = h.innerHTML; li.append(a); ul.append(li);
+  });
+  nav.append(ul);
+  // Sebelum infografik menegak atau tajuk pertama, yang mana dahulu.
+  const first = [...content.children].find(e => tall.includes(e) || e.contains(heads[0]));
+  content.insertBefore(nav, first);
+  // Pautan dari luar ke #bahagian-n: sasaran baru wujud sekarang.
+  if (/^#bahagian-\d+$/.test(location.hash)) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+})();
