@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>try{if(localStorage.getItem('lang')==='en'){var r=document.documentElement;r.dataset.lang='en';r.lang='en';}}catch(e){}</script>
+<script>try{if(localStorage.getItem('lang')==='en'){var r=document.documentElement;r.dataset.lang='en';r.lang='en';}var b=JSON.parse(localStorage.getItem('bacaan')||'{}'),h=document.documentElement;if(b.saiz)h.dataset.saiz=b.saiz;if(b.kiri)h.dataset.kiri='1';}catch(e){}</script>
 <title>{{ judul }}</title>
 <meta name="description" content="{{ page.description | escape }}">
 <meta property="og:title" content="{{ judul }}">

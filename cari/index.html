@@ -1,0 +1,21 @@
+---
+layout: default
+halaman: cari
+title_ms: "Cari"
+title_en: "Search"
+description: "Cari panduan, artikel, kajian dan perkhidmatan di laman Naziera Aziz, dalam BM atau Inggeris."
+---
+<main>
+  <section class="block" id="cari">
+    <div class="wrap">
+      <h1 class="sect-h"><span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></span><span><span class="ms">Cari</span><span class="en">Search</span></span></h1>
+      <div class="content">
+        {% include cari-borang.html %}
+        <p class="cari-cadang"><span class="ms">Contoh:</span><span class="en">Try:</span> <a href="/cari/?q=diagnosis">diagnosis</a> <a href="/cari/?q=OKU">OKU</a> <a class="ms" href="/cari/?q=tidur">tidur</a><a class="en" href="/cari/?q=sleep">sleep</a> <a href="/cari/?q=meltdown">meltdown</a> <a href="/cari/?q=Pulau+Pinang">Pulau Pinang</a></p>
+        <p class="note" id="cari-status" role="status"></p>
+        <ol class="cari-hasil" id="cari-hasil"></ol>
+        <noscript><p>Carian memerlukan JavaScript. Lihat <a href="/panduan/">Panduan</a> atau <a href="/artikel/">Artikel</a>. Search needs JavaScript. See the <a href="/panduan/">guides</a> or <a href="/artikel/">articles</a>.</p></noscript>
+      </div>
+    </div>
+  </section>
+</main>
