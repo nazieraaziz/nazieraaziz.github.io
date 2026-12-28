@@ -424,7 +424,7 @@
   };
   btn.addEventListener('click', () => setOpen(drawer.hidden));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) { setOpen(false); btn.focus(); } });
-  window.addEventListener('resize', () => { if (!drawer.hidden && window.innerWidth > 1180) setOpen(false); });
+  window.addEventListener('resize', () => { if (!drawer.hidden && window.innerWidth > 1240) setOpen(false); });
 })();
 
 /* Utama: "Penulisan & aktiviti terpilih" adds the newest posts that have a picture (data/aktiviti.json) after the fixed article card. */
@@ -547,4 +547,125 @@
   const root = document.documentElement;
   btn.addEventListener('click', () => { root.classList.add('cetak-kad'); window.print(); });
   window.addEventListener('afterprint', () => root.classList.remove('cetak-kad'));
+})();
+
+/* Tetapan bacaan: saiz teks dan rata kiri. Kotak dibina di atas setiap panduan/artikel dan di /kebolehcapaian/.
+   head.html memasang pilihan yang disimpan sebelum halaman dilukis. */
+(function () {
+  const root = document.documentElement;
+  const fixed = document.querySelector('[data-bacaan]');
+  const status = !fixed && document.querySelector('.guide .content > .status');
+  if (!fixed && !status) return;
+  const two = (ms, en) => '<span class="ms">' + ms + '</span><span class="en">' + en + '</span>';
+  const inner = '<div class="bacaan-isi"><div role="group" aria-labelledby="bacaan-saiz"><span id="bacaan-saiz">' + two('Saiz teks', 'Text size') + '</span>' +
+    '<button type="button" data-saiz="">' + two('Biasa', 'Normal') + '</button><button type="button" data-saiz="2">' + two('Besar', 'Large') + '</button><button type="button" data-saiz="3">' + two('Lebih besar', 'Larger') + '</button></div>' +
+    '<button type="button" data-kiri>' + two('Rata kiri', 'Left-aligned text') + '</button></div>';
+  let box;
+  if (fixed) { box = fixed; box.innerHTML = inner; }
+  else {
+    box = document.createElement('details'); box.className = 'bacaan';
+    box.innerHTML = '<summary>' + two('Tetapan bacaan', 'Reading settings') + '</summary>' + inner;
+    status.after(box);
+  }
+  const sync = () => {
+    box.querySelectorAll('button[data-saiz]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.saiz === (root.dataset.saiz || ''))));
+    box.querySelector('button[data-kiri]').setAttribute('aria-pressed', String('kiri' in root.dataset));
+  };
+  box.addEventListener('click', ev => {
+    const b = ev.target.closest('button'); if (!b) return;
+    if ('kiri' in b.dataset) { if ('kiri' in root.dataset) delete root.dataset.kiri; else root.dataset.kiri = '1'; }
+    else if (b.dataset.saiz) root.dataset.saiz = b.dataset.saiz;
+    else delete root.dataset.saiz;
+    try { localStorage.setItem('bacaan', JSON.stringify({ saiz: root.dataset.saiz || '', kiri: 'kiri' in root.dataset })); } catch (e) {}
+    sync();
+  });
+  sync();
+})();
+
+/* Pautan ke #bacaan-mudah atau #<negeri> membuka kotak <details> itu. */
+(function () {
+  const open = () => {
+    let el = null;
+    try { el = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); }
+  };
+  window.addEventListener('hashchange', open);
+  open();
+})();
+
+/* Carian (/cari/?q=...): indeks data/cari.json dijana oleh Jekyll. Mencari dalam BM dan EN serentak. */
+(function () {
+  const out = document.getElementById('cari-hasil');
+  if (!out) return;
+  const input = document.getElementById('cari-q'), status = document.getElementById('cari-status');
+  const MAX = 30;
+  const en = () => document.documentElement.dataset.lang === 'en';
+  // Satu aksara kekal satu aksara, supaya kedudukan padanan sama dengan teks asal.
+  const fold = s => Array.from(String(s || ''), c => { const f = c.normalize('NFD')[0].toLowerCase(); return f.length === c.length ? f : c; }).join('').replace(/[‘’]/g, "'");
+  const q = (new URLSearchParams(location.search).get('q') || '').trim().slice(0, 80);
+  input.value = q;
+  const words = [...new Set(fold(q).split(/[^\p{L}\p{N}]+/u).filter(w => w.length > 1))];
+  if (!q) return;
+  const kinds = [['/panduan/', 'Panduan', 'Guide'], ['/artikel/', 'Artikel', 'Article'], ['/direktori/', 'Direktori', 'Directory'], ['/kajian/', 'Kajian', 'Research'], ['/peace/', 'P.E.A.C.E.', 'P.E.A.C.E.'], ['/soal-jawab/', 'Soal Jawab', 'Q&A']];
+  let hits = null, failed = false;
+
+  const starts = (text, w) => { // padanan di awal perkataan
+    for (let i = text.indexOf(w); i >= 0; i = text.indexOf(w, i + 1)) if (i === 0 || !/[\p{L}\p{N}]/u.test(text[i - 1])) return i;
+    return -1;
+  };
+  function score(p) {
+    const title = fold(p.tm + ' | ' + p.te), desc = fold(p.d), body = fold(p.m + ' | ' + p.e);
+    let s = 0;
+    for (const w of words) {
+      const v = (starts(title, w) >= 0 ? 10 : 0) + (starts(desc, w) >= 0 ? 4 : 0) + (starts(body, w) >= 0 ? 1 + Math.min(body.split(w).length - 1, 10) / 5 : 0);
+      if (!v) return 0;
+      s += v;
+    }
+    return s;
+  }
+  function mark(node, text) {
+    const f = fold(text); let i = 0;
+    while (i < text.length) {
+      let at = -1, len = 0;
+      for (const w of words) { const k = starts(f.slice(i), w); if (k >= 0 && (at < 0 || i + k < at)) { at = i + k; len = w.length; } }
+      if (at < 0) break;
+      node.append(text.slice(i, at)); const m = document.createElement('mark'); m.textContent = text.slice(at, at + len); node.append(m); i = at + len;
+    }
+    node.append(text.slice(i));
+  }
+  function snippet(p) {
+    // Buang tajuk dan baris penulis di awal supaya petikan datang daripada isi halaman.
+    const body = ((en() ? p.e : p.m) || '').replace(/^.{0,500}?(Ditulis oleh|Written by) Naziera Aziz\s*/, '');
+    const text = body || p.d || '', f = fold(text);
+    const at = words.map(w => starts(f, w)).filter(i => i >= 0).sort((a, b) => a - b)[0];
+    if (at === undefined) return text.length > 170 ? text.slice(0, text.lastIndexOf(' ', 170)) + '…' : text;
+    let a = Math.max(0, at - 60), b = Math.min(text.length, at + 120);
+    if (a) a = text.indexOf(' ', a) + 1;
+    if (a > at) a = at;
+    if (b < text.length) b = Math.max(text.lastIndexOf(' ', b), at + 1);
+    return (a ? '…' : '') + text.slice(a, b) + (b < text.length ? '…' : '');
+  }
+  function render() {
+    if (failed) { status.textContent = en() ? 'Search could not load. Please try again.' : 'Carian tidak dapat dimuatkan. Sila cuba lagi.'; return; }
+    if (!hits) { status.textContent = en() ? 'Searching…' : 'Sedang mencari…'; return; }
+    const n = hits.length, more = n > MAX;
+    status.textContent = !n
+      ? (en() ? 'No results for “' + q + '”. Try one shorter word.' : 'Tiada hasil untuk “' + q + '”. Cuba satu perkataan yang lebih pendek.')
+      : (en() ? n + (n === 1 ? ' result' : ' results') + ' for “' + q + '”' + (more ? ', showing the first ' + MAX : '') : n + ' hasil untuk “' + q + '”' + (more ? ', ' + MAX + ' yang pertama dipaparkan' : ''));
+    out.replaceChildren(...hits.slice(0, MAX).map(p => {
+      const li = document.createElement('li'), k = kinds.find(k => p.u.startsWith(k[0]));
+      const jenis = document.createElement('span'); jenis.className = 'jenis'; jenis.textContent = k ? k[en() ? 2 : 1] : (en() ? 'Page' : 'Halaman');
+      const a = document.createElement('a'); a.href = p.u; mark(a, (en() ? p.te : p.tm) || p.tm);
+      const t = document.createElement('p'); mark(t, snippet(p));
+      li.append(jenis, a, t); return li;
+    }));
+  }
+  render();
+  document.addEventListener('langchange', render);
+  const get = u => fetch(u).then(r => r.ok ? r.json() : Promise.reject(r.status));
+  Promise.all([get('/data/cari.json'), get('/data/soaljawab.json').catch(() => [])]).then(([pages, qa]) => {
+    const asked = (Array.isArray(qa) ? qa : []).filter(x => x.soalan && x.jawapan && x.paparkan !== false).map(x => ({ u: '/soal-jawab/', tm: x.soalan, te: x.soalan_en || x.soalan, m: x.jawapan, e: x.jawapan_en || x.jawapan }));
+    hits = words.length ? pages.concat(asked).map(p => [score(p), p]).filter(x => x[0]).sort((a, b) => b[0] - a[0]).map(x => x[1]) : [];
+    render();
+  }).catch(() => { failed = true; render(); });
 })();

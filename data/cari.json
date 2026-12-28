@@ -1,0 +1,39 @@
+---
+# Indeks carian untuk /cari/. Dijana semula secara automatik setiap kali laman diterbitkan:
+# setiap halaman baharu dengan title_ms masuk sendiri. Teks BM dan EN diambil daripada pasangan span ms/en.
+layout: null
+---
+{%- assign mula = true -%}
+{%- capture buka1 -%}{{ '{' }}{{ '{' }}{%- endcapture -%}
+{%- capture buka2 -%}{{ '{' }}{{ '%' }}{%- endcapture -%}
+[
+{%- for p in site.pages -%}
+{%- if p.title_ms and p.layout != 'alih' and p.halaman != 'cari' -%}
+{%- capture ms %}{% endcapture -%}{%- capture en %}{% endcapture -%}
+{%- if p.minggu -%}
+{%- assign m = site.data.peace_minggu[p.minggu] -%}
+{%- assign ms = m.ms -%}{%- assign en = m.en -%}
+{%- else -%}
+{%- assign keping = p.content | split: '<span class="ms">' -%}
+{%- for k in keping offset: 1 -%}
+{%- assign dua = k | split: '</span><span class="en">' -%}
+{%- assign ada_liquid = false -%}
+{%- if k contains buka1 or k contains buka2 -%}{%- assign ada_liquid = true -%}{%- endif -%}
+{%- if dua.size > 1 and ada_liquid == false -%}
+{%- assign ek = dua[1] | split: '</span>' | first -%}
+{%- capture ms %}{{ ms }} {{ dua[0] }}{% endcapture -%}
+{%- capture en %}{{ en }} {{ ek }}{% endcapture -%}
+{%- endif -%}
+{%- endfor -%}
+{%- endif -%}
+{%- unless mula -%},{%- endunless -%}{%- assign mula = false %}
+{"u":{{ p.url | jsonify }},"tm":{{ p.title_ms | jsonify }},"te":{{ p.title_en | jsonify }},"d":{{ p.description | jsonify }},"m":{{ ms | strip_html | replace: '&amp;', '&' | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&nbsp;', ' ' | normalize_whitespace | jsonify }},"e":{{ en | strip_html | replace: '&amp;', '&' | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&nbsp;', ' ' | normalize_whitespace | jsonify }}}
+{%- endif -%}
+{%- endfor -%}
+{%- for n in site.data.direktori.negeri -%}
+{%- for e in n.entri -%}
+,
+{"u":{{ n.nama | slugify | prepend: '/direktori/#' | jsonify }},"tm":{{ e.nama | jsonify }},"te":{{ e.nama | jsonify }},"m":{{ e.nota_ms | prepend: ': ' | prepend: n.nama | jsonify }},"e":{{ e.nota_en | prepend: ': ' | prepend: n.nama | jsonify }}}
+{%- endfor -%}
+{%- endfor %}
+]
