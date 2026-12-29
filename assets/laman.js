@@ -423,8 +423,9 @@
     drawer.hidden = !open; btn.setAttribute('aria-expanded', String(open)); document.body.classList.toggle('menu-open', open);
   };
   btn.addEventListener('click', () => setOpen(drawer.hidden));
+  drawer.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) { setOpen(false); btn.focus(); } });
-  window.addEventListener('resize', () => { if (!drawer.hidden && window.innerWidth > 1100) setOpen(false); });
+  window.addEventListener('resize', () => { if (!drawer.hidden && window.innerWidth > 1290) setOpen(false); });
 })();
 
 /* Utama: "Penulisan & aktiviti terpilih" adds the newest posts that have a picture (data/aktiviti.json) after the fixed article card. */
@@ -522,7 +523,14 @@
   };
   buttons.forEach(b => b.addEventListener('click', () => { current = b.dataset.kategori; apply(); }));
   document.addEventListener('langchange', apply);
-  apply();
+  // Pautan menu /artikel/#topik-<kategori>
+  const fromHash = () => {
+    const m = /^#topik-(\w+)$/.exec(location.hash);
+    if (m && buttons.some(b => b.dataset.kategori === m[1])) { current = m[1]; apply(); }
+    else if (!location.hash) { current = 'semua'; apply(); }
+  };
+  window.addEventListener('hashchange', fromHash);
+  apply(); fromHash();
 })();
 
 /* Direktori: kira entri setiap negeri dan jumlah keseluruhan terus daripada senarai,
@@ -727,5 +735,80 @@
         if (e.name !== 'AbortError') location.href = url;
       } finally { b.disabled = false; }
     });
+  });
+})();
+
+/* Menu jatuh: keluar apabila tetikus di atas pilihan, atau apabila anak panah ditekan (papan kekunci, sentuh).
+   Esc menutup. Butang yang sama membuka sub topik dalam laci telefon. */
+(function () {
+  const items = [...document.querySelectorAll('.site-head li.ada-anak')];
+  const set = (li, open) => {
+    li.querySelector('.buka').setAttribute('aria-expanded', String(open));
+    li.querySelector('.anak').hidden = !open; li.classList.toggle('buka-kini', open);
+  };
+  const isOpen = li => !li.querySelector('.anak').hidden;
+  const closeOthers = li => items.forEach(o => { if (o !== li && isOpen(o)) set(o, false); });
+  items.forEach(li => {
+    const top = !li.closest('.drawer'), btn = li.querySelector('.buka');
+    let timer, byHover = false;
+    btn.addEventListener('click', () => {
+      // Tetikus sudah membukanya: klik anak panah mengekalkannya terbuka, bukan menutupnya.
+      if (byHover && isOpen(li)) { byHover = false; return; }
+      closeOthers(li); set(li, !isOpen(li));
+    });
+    li.querySelector('.anak').addEventListener('click', e => { if (top && e.target.closest('a')) set(li, false); });
+    if (!top) return;
+    li.addEventListener('pointerenter', e => {
+      if (e.pointerType !== 'mouse') return;
+      clearTimeout(timer);
+      if (!isOpen(li)) { closeOthers(li); set(li, true); byHover = true; }
+    });
+    li.addEventListener('pointerleave', e => {
+      if (e.pointerType !== 'mouse') return;
+      timer = setTimeout(() => { byHover = false; set(li, false); }, 180);
+    });
+    li.addEventListener('focusout', e => { if (e.relatedTarget && !li.contains(e.relatedTarget)) set(li, false); });
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    items.filter(li => !li.closest('.drawer') && isOpen(li)).forEach(li => {
+      if (li.querySelector('.anak').contains(document.activeElement)) li.querySelector('.buka').focus();
+      set(li, false);
+    });
+  });
+  document.addEventListener('pointerdown', e => { items.forEach(li => { if (!li.closest('.drawer') && isOpen(li) && !li.contains(e.target)) set(li, false); }); });
+})();
+
+/* Hubungi: borang dihantar ke e-mel Naziera melalui FormSubmit (sama seperti Soal Jawab). ?jenis=ceramah memilih jenis. */
+(function () {
+  const form = document.getElementById('hubungi-borang');
+  if (!form) return;
+  const f = form.elements, status = document.getElementById('hubungi-status'), send = form.querySelector('button[type="submit"]');
+  const en = () => document.documentElement.dataset.lang === 'en';
+  const want = new URLSearchParams(location.search).get('jenis');
+  if (want) form.querySelectorAll('input[name="jenis"]').forEach(r => { if (r.dataset.id === want) r.checked = true; });
+  function say(kind, ms, e, mail) {
+    status.className = 'status ' + kind; status.replaceChildren(en() ? e : ms);
+    if (mail) {
+      const a = document.createElement('a'); a.textContent = 'nazieraaziz92@gmail.com';
+      a.href = 'mailto:nazieraaziz92@gmail.com?subject=' + encodeURIComponent(f.jenis.value) + '&body=' + encodeURIComponent(f.mesej.value);
+      status.append(' ', a, '.');
+    }
+    status.hidden = false;
+  }
+  form.addEventListener('submit', ev => {
+    ev.preventDefault();
+    if (f._honey.value) return;
+    if (!f.nama.value.trim()) { say('err', 'Sila tulis nama anda.', 'Please write your name.'); f.nama.focus(); return; }
+    if (!f.email.value.trim() || !f.email.checkValidity()) { say('err', 'Sila tulis alamat e-mel yang lengkap supaya Naziera boleh membalas.', 'Please write a complete email address so Naziera can reply.'); f.email.focus(); return; }
+    if (!f.mesej.value.trim()) { say('err', 'Sila tulis mesej anda.', 'Please write your message.'); f.mesej.focus(); return; }
+    send.disabled = true; status.hidden = true;
+    fetch('https://formsubmit.co/ajax/nazieraaziz92@gmail.com', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ _subject: 'Mesej dari nazieraaziz.com: ' + f.jenis.value, _template: 'box', Jenis: f.jenis.value, Nama: f.nama.value.trim(), email: f.email.value.trim(), Mesej: f.mesej.value.trim(), Bahasa: en() ? 'English' : 'Bahasa Melayu' })
+    }).then(r => r.json().catch(() => ({})).then(j => { if (!r.ok || String(j.success) !== 'true') throw new Error('send failed'); }))
+      .then(() => { form.reset(); say('ok', 'Terima kasih! Mesej anda telah dihantar kepada Naziera.', 'Thank you! Your message has been sent to Naziera.'); })
+      .catch(() => say('err', 'Maaf, mesej tidak dapat dihantar sekarang. Cuba lagi atau e-mel terus ke', 'Sorry, the message could not be sent right now. Try again or email', true))
+      .finally(() => { send.disabled = false; });
   });
 })();

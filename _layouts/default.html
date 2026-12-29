@@ -9,7 +9,6 @@
 <a class="langkau" href="#kandungan"><span class="ms">Langkau ke kandungan</span><span class="en">Skip to content</span></a>
 
 {% include header.html %}
-{% include jalur.html %}
 {%- assign isi = content | replace_first: '<main', '<main id="kandungan" tabindex="-1"' -%}
 {%- if page.tiang == 'artikel' and page.url contains '/artikel/' -%}
 {%- capture pdf_blok %}{% include artikel-pdf.html %}<p class="lead">{% endcapture -%}
