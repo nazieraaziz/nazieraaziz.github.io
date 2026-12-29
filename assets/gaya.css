@@ -99,7 +99,7 @@ code { font-size: .9em; }
 .head-right nav ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
 .head-right nav a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: .98rem; white-space: nowrap; padding-block: .5rem; border-bottom: 2px solid transparent; }
 .head-right nav a:hover { color: var(--head); border-bottom-color: var(--line); }
-.head-right nav a[aria-current="page"] { color: var(--head); border-bottom-color: var(--accent); }
+.head-right nav a[aria-current] { color: var(--head); border-bottom-color: var(--accent); }
 .lang { display: inline-flex; gap: 2px; padding: 3px; border-radius: var(--r-s); box-shadow: inset 0 0 0 1px var(--line); }
 .lang button { font: 600 .8125rem/1 var(--body); color: var(--muted); background: none; border: 0; border-radius: 4px; padding: .5rem .625rem; cursor: pointer; }
 .lang button:hover { color: var(--head); }
@@ -110,7 +110,7 @@ code { font-size: .9em; }
 .menu-btn .x { display: none; }
 .menu-btn[aria-expanded="true"] .x { display: block; }
 .menu-btn[aria-expanded="true"] .bars { display: none; }
-@media (max-width: 1240px) {
+@media (max-width: 1100px) {
   .head-right { display: none; }
   .menu-btn { display: inline-flex; }
   .site-head > .wrap { min-height: 64px; }
@@ -122,11 +122,13 @@ code { font-size: .9em; }
 .drawer li a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line);
   text-decoration: none; color: var(--head); font: 400 1.75rem/1.2 var(--display); }
 .drawer li a small { font: 400 .9rem/1.3 var(--body); color: var(--muted); text-align: right; }
-.drawer li a[aria-current="page"] { color: var(--accent); }
-.drawer .drawer-more { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-top: 1.5rem; font-weight: 600; }
+.drawer li a[aria-current] { color: var(--accent); }
+.drawer li .drawer-anak { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding-block: .25rem; border-bottom: 1px solid var(--line); }
+.drawer li .drawer-anak a { padding: .625rem 0; border: 0; font: 600 1.0625rem/1.3 var(--body); }
+.drawer li:has(.drawer-anak) > a { border-bottom: 0; padding-bottom: .25rem; }
 .drawer .drawer-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 2rem; }
 body.menu-open { overflow: hidden; }
-@media (min-width: 1241px) { .drawer { display: none !important; } }
+@media (min-width: 1101px) { .drawer { display: none !important; } }
 
 /* Home: hero */
 .hero { padding-block: clamp(3rem, 6vw, 5.5rem) clamp(3.5rem, 6vw, 5rem); }
@@ -679,10 +681,11 @@ main:focus { outline: none; }
 .cari-btn { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: var(--r-s); color: var(--head); }
 .cari-btn:hover, .cari-btn[aria-current="page"] { background: var(--blush); }
 .cari-btn svg { width: 22px; height: 22px; }
-.site-head > .wrap > .cari-btn { margin-left: -1.25rem; }
-@media (max-width: 1240px) {
+.site-head > .wrap > .mark { margin-right: auto; }
+.site-head > .wrap > .cari-btn { margin-left: -1rem; }
+@media (max-width: 1100px) {
   .site-head > .wrap { gap: .75rem; }
-  .site-head > .wrap > .cari-btn { margin-left: auto; }
+  .site-head > .wrap > .cari-btn { margin-left: 0; }
 }
 .cari-borang { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; }
 .cari-borang label { font-weight: 600; color: var(--head); }
@@ -741,3 +744,10 @@ html[data-saiz] main .wrap > div { min-width: 0; }
 .isi li::marker { color: var(--accent); }
 @media (min-width: 760px) { .isi ul { grid-template-columns: 1fr 1fr; } }
 .buka-penuh { display: inline-block; margin-top: .625rem; font-weight: 600; }
+
+/* Jalur halaman dalam bahagian yang sama (_includes/jalur.html) */
+.jalur { border-bottom: 1px solid var(--line); }
+.jalur ul { list-style: none; margin: 0; padding: .375rem 0; display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.jalur a { display: inline-block; padding: .5rem 0; font-size: .95rem; font-weight: 600; text-decoration: none; }
+.jalur a:hover { text-decoration: underline; }
+.jalur a[aria-current] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
