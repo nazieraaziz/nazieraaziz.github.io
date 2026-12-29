@@ -10,9 +10,9 @@
         <ul>
 {%- for t in site.data.menu %}
           <li><a href="{{ t.url }}"><span class="ms">{{ t.ms }}</span><span class="en">{{ t.en }}</span></a></li>
-{%- for a in t.anak %}{% unless a.kaki == false %}
+{%- for a in t.anak %}{% if a.kaki %}
           <li><a href="{{ a.url }}"><span class="ms">{{ a.ms | escape }}</span><span class="en">{{ a.en | escape }}</span></a></li>
-{%- endunless %}{% endfor %}
+{%- endif %}{% endfor %}
 {%- endfor %}
         </ul>
       </div>
@@ -22,6 +22,7 @@
           <li><a href="/aktiviti/"><span class="ms">Aktiviti terkini</span><span class="en">Latest activities</span></a></li>
           <li><a href="/soal-jawab/"><span class="ms">Soal Jawab</span><span class="en">Q&amp;A</span></a></li>
           <li><a href="/direktori/"><span class="ms">Direktori perkhidmatan</span><span class="en">Services directory</span></a></li>
+          <li><a href="/hubungi/"><span class="ms">Hubungi</span><span class="en">Contact</span></a></li>
           <li><a href="/cari/"><span class="ms">Cari</span><span class="en">Search</span></a></li>
           <li><a href="/kebolehcapaian/"><span class="ms">Kebolehcapaian</span><span class="en">Accessibility</span></a></li>
           <li><a href="/rujukan/"><span class="ms">Rujukan &amp; Kredit</span><span class="en">References &amp; Credits</span></a></li>

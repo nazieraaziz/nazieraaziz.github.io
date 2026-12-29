@@ -1,68 +1,116 @@
-# Menu utama laman (7 pilihan). Ubah di sini sahaja: semua halaman guna senarai ini.
-# anak: halaman di bawah pilihan itu. Dipaparkan dalam jalur kecil di bawah menu, dalam menu telefon dan di kaki halaman.
-# id anak = nilai "tiang" halaman itu, supaya pilihan induk ditanda. kaki: false = sudah ada dalam lajur "Lagi" di kaki halaman.
+# Menu utama laman (7 pilihan). Ubah di sini sahaja: semua halaman guna senarai ini. Butang Hubungi ada dalam _includes/header.html.
+# anak: sub topik yang keluar apabila kursor diletakkan di atas pilihan itu (atau apabila anak panah ditekan).
+# id anak = nilai "tiang" halaman itu, supaya pilihan induk ditanda. kaki: true = turut disenaraikan di kaki halaman.
+# Pautan /artikel/#topik-<kategori> membuka senarai artikel dengan penapis kategori itu.
 - id: tentang
   url: /tentang/
   ms: Tentang
   en: About
   ket_ms: "Profil & aktiviti"
   ket_en: "Profile & activities"
-  utama_ms: Profil
-  utama_en: Profile
   anak:
-    - url: /aktiviti/
-      ms: Aktiviti
-      en: Activities
-      kaki: false
+    - url: "/tentang/"
+      ms: "Profil"
+      en: "Profile"
+    - url: "/tentang/#pendidikan"
+      ms: "Pendidikan & latihan"
+      en: "Education & training"
+    - url: "/aktiviti/"
+      ms: "Aktiviti terkini"
+      en: "Latest activities"
 - id: advokasi
   url: /advokasi/
   ms: Advokasi
   en: Advocacy
   ket_ms: "Komuniti, penulisan & media"
   ket_en: "Community, writing & media"
+  anak:
+    - url: "/advokasi/"
+      ms: "Peranan dalam komuniti"
+      en: "Community roles"
+    - url: "/advokasi/#media"
+      ms: "Penulisan & media"
+      en: "Writing & media"
 - id: hab
   url: /panduan/
   ms: Panduan Ibu Bapa
   en: Parent Guide
   ket_ms: "Panduan & sokongan"
   ket_en: "Guides & support"
-  utama_ms: Semua panduan
-  utama_en: All guides
   anak:
+    - url: "/panduan/"
+      ms: "Semua panduan"
+      en: "All guides"
     - id: akses
-      url: /akses/
-      ms: Akses & Peluang
-      en: Access & Opportunity
-    - url: /direktori/
-      ms: Direktori
-      en: Directory
-      kaki: false
+      url: "/akses/"
+      ms: "Akses & Peluang"
+      en: "Access & Opportunity"
+      kaki: true
+    - url: "/direktori/"
+      ms: "Direktori perkhidmatan"
+      en: "Services directory"
     - id: peace
-      url: /peace/
-      ms: P.E.A.C.E.
-      en: P.E.A.C.E.
-    - url: /soal-jawab/
-      ms: Soal Jawab
-      en: Q&A
-      kaki: false
+      url: "/peace/"
+      ms: "P.E.A.C.E."
+      en: "P.E.A.C.E."
+      kaki: true
+    - url: "/soal-jawab/"
+      ms: "Soal Jawab"
+      en: "Q&A"
 - id: artikel
   url: /artikel/
   ms: Artikel
   en: Articles
   ket_ms: "Ulasan berita & kajian"
   ket_en: "News & research"
+  anak:
+    - url: "/artikel/"
+      ms: "Semua artikel"
+      en: "All articles"
+    - url: "/artikel/#topik-sekolah"
+      ms: "Sekolah & RPI"
+      en: "School & IEP"
+    - url: "/artikel/#topik-harian"
+      ms: "Kehidupan harian"
+      en: "Daily life"
+    - url: "/artikel/#topik-kajian"
+      ms: "Kajian"
+      en: "Research"
+    - url: "/artikel/#topik-adhd"
+      ms: "ADHD"
+      en: "ADHD"
+    - url: "/artikel/#topik-dasar"
+      ms: "Dasar & berita"
+      en: "Policy & news"
 - id: kajian
   url: /kajian/
   ms: Kajian
   en: Research
   ket_ms: "Kajian & penerbitan"
   ket_en: "Research & publications"
+  anak:
+    - url: "/kajian/"
+      ms: "Semua kajian"
+      en: "All research"
+    - url: "/kajian/tinjauan-ppki-2026/"
+      ms: "Tinjauan PPKI 2026"
+      en: "PPKI survey 2026"
+    - url: "/kajian/#penerbitan"
+      ms: "Penerbitan & manuskrip"
+      en: "Publications & manuscripts"
 - id: kerjasama
   url: /kerjasama/
   ms: Kerjasama
   en: Collaborate
   ket_ms: "Ceramah & projek"
   ket_en: "Speaking & projects"
+  anak:
+    - url: "/kerjasama/"
+      ms: "Ceramah & kerjasama"
+      en: "Speaking & collaboration"
+    - url: "/kerjasama/#sokong-kajian"
+      ms: "Sokong kajian PhD"
+      en: "Support the PhD research"
 - id: kedai
   url: /kedai/
   ms: Kedai

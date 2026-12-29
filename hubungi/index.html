@@ -1,6 +1,48 @@
 ---
-layout: alih
-ke: /kerjasama/
-title_ms: Hubungi
-sitemap: false
+layout: default
+halaman: hubungi
+title_ms: "Hubungi"
+title_en: "Contact"
+description: "Hubungi Naziera Aziz untuk pertanyaan umum, jemputan ceramah, kerjasama kajian atau media."
 ---
+<main>
+  <section class="block" id="hubungi">
+    <div class="wrap">
+      <h1 class="sect-h"><span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><span class="ms">Hubungi</span><span class="en">Contact</span></span></h1>
+      <div class="hubungi-grid">
+        <div class="hubungi-info">
+          <p class="lead"><span class="ms">Pilih jenis pertanyaan dan tulis mesej anda. Naziera menjawab dalam Bahasa Melayu atau Bahasa Inggeris.</span><span class="en">Choose the type of enquiry and write your message. Naziera replies in Malay or English.</span></p>
+        <ul class="contact">
+          <li>
+            <a href="mailto:nazieraaziz92@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              <span class="label"><span class="ms">E-mel</span><span class="en">Email</span></span>
+              <span class="value">nazieraaziz92@gmail.com</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/nazieraaziz/" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.5v.01M12 16v-5.5M12 13c0-1.7 1-2.5 2.2-2.5S16 11.3 16 13v3"/></svg>
+              <span class="label">LinkedIn</span>
+              <span class="value">linkedin.com/in/nazieraaziz</span>
+            </a>
+          </li>
+        </ul>
+          <p><span class="ms">Ada soalan tentang autisme atau anak anda? Hantar melalui <a href="/soal-jawab/">Soal Jawab</a> supaya jawapannya boleh membantu ibu bapa lain.</span><span class="en">Have a question about autism or your child? Send it through <a href="/soal-jawab/">Q&amp;A</a> so the answer can help other parents.</span></p>
+        </div>
+        <form class="ask" id="hubungi-borang" novalidate>
+          <fieldset class="jenis-mesej"><legend><span class="ms">Jenis pertanyaan</span><span class="en">Type of enquiry</span></legend><div><label><input type="radio" name="jenis" value="Umum" data-id="umum" checked><span><span class="ms">Umum</span><span class="en">General</span></span></label><label><input type="radio" name="jenis" value="Jemputan ceramah" data-id="ceramah"><span><span class="ms">Jemputan ceramah</span><span class="en">Speaking invitation</span></span></label><label><input type="radio" name="jenis" value="Kajian" data-id="kajian"><span><span class="ms">Kajian</span><span class="en">Research</span></span></label><label><input type="radio" name="jenis" value="Media" data-id="media"><span><span class="ms">Media</span><span class="en">Media</span></span></label></div></fieldset>
+          <div class="row">
+            <label><span><span class="ms">Nama</span><span class="en">Name</span></span><input type="text" name="nama" required maxlength="80" autocomplete="name"></label>
+            <label><span><span class="ms">E-mel</span><span class="en">Email</span></span><input type="email" name="email" required maxlength="120" autocomplete="email"></label>
+          </div>
+          <label><span><span class="ms">Mesej</span><span class="en">Message</span></span><textarea name="mesej" required maxlength="3000"></textarea></label>
+          <p class="hint"><span class="ms">Untuk jemputan ceramah, nyatakan tarikh, tempat dan khalayak. Mesej dihantar ke e-mel Naziera melalui FormSubmit dan tidak dipaparkan di laman ini.</span><span class="en">For speaking invitations, include the date, place and audience. Messages go to Naziera&#39;s email through FormSubmit and are not shown on this site.</span></p>
+          <label class="hp" aria-hidden="true" hidden>Jangan isi <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true"></label>
+          <button type="submit" class="hubungi"><span class="ms">Hantar mesej</span><span class="en">Send message</span></button>
+          <p class="status" id="hubungi-status" role="status" hidden></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
