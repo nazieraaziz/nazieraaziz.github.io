@@ -1,23 +1,25 @@
-# Menu utama laman (6 pilihan). Ubah di sini sahaja: semua halaman guna senarai ini.
+# Menu utama laman (7 pilihan). Ubah di sini sahaja: semua halaman guna senarai ini.
 # anak: halaman di bawah pilihan itu. Dipaparkan dalam jalur kecil di bawah menu, dalam menu telefon dan di kaki halaman.
 # id anak = nilai "tiang" halaman itu, supaya pilihan induk ditanda. kaki: false = sudah ada dalam lajur "Lagi" di kaki halaman.
 - id: tentang
   url: /tentang/
   ms: Tentang
   en: About
-  ket_ms: "Profil & advokasi"
-  ket_en: "Profile & advocacy"
+  ket_ms: "Profil & aktiviti"
+  ket_en: "Profile & activities"
   utama_ms: Profil
   utama_en: Profile
   anak:
-    - id: advokasi
-      url: /advokasi/
-      ms: Advokasi
-      en: Advocacy
     - url: /aktiviti/
       ms: Aktiviti
       en: Activities
       kaki: false
+- id: advokasi
+  url: /advokasi/
+  ms: Advokasi
+  en: Advocacy
+  ket_ms: "Komuniti, penulisan & media"
+  ket_en: "Community, writing & media"
 - id: hab
   url: /panduan/
   ms: Panduan Ibu Bapa
