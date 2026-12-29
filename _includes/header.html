@@ -3,15 +3,24 @@
   <div class="wrap">
     <a class="mark" href="/">{{ infiniti }}<span class="mark-text">Naziera Aziz<span class="mark-sep" aria-hidden="true"> | </span><span class="mark-tag">Neurodiversity Advocate</span></span></a>
     <div class="head-right">
-      <nav aria-label="Sections">
+      <nav aria-label="Menu">
         <ul>
 {%- for t in site.data.menu -%}
 {%- assign kini = '' -%}
 {%- if page.url == t.url -%}{%- assign kini = 'page' -%}{%- elsif page.tiang == t.id -%}{%- assign kini = 'true' -%}{%- else -%}{%- for a in t.anak -%}{%- if a.id and page.tiang == a.id -%}{%- assign kini = 'true' -%}{%- endif -%}{%- endfor -%}{%- endif %}
-          <li><a href="{{ t.url }}"{% if kini != '' %} aria-current="{{ kini }}"{% endif %}><span class="ms">{{ t.ms }}</span><span class="en">{{ t.en }}</span></a></li>
+          <li{% if t.anak %} class="ada-anak"{% endif %}><a href="{{ t.url }}"{% if kini != '' %} aria-current="{{ kini }}"{% endif %}><span class="ms">{{ t.ms }}</span><span class="en">{{ t.en }}</span></a>
+{%- if t.anak %}
+            <button type="button" class="buka" aria-expanded="false" aria-controls="sub-{{ t.id }}"><span class="sr"><span class="ms">Sub topik {{ t.ms }}</span><span class="en">{{ t.en }} subtopics</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <ul class="anak" id="sub-{{ t.id }}" hidden>
+{%- for a in t.anak %}
+              <li><a href="{{ a.url }}"{% if page.url == a.url %} aria-current="page"{% endif %}><span class="ms">{{ a.ms | escape }}</span><span class="en">{{ a.en | escape }}</span></a></li>
+{%- endfor %}
+            </ul>
+{%- endif %}</li>
 {%- endfor %}
         </ul>
       </nav>
+      <a class="hubungi" href="/hubungi/"{% if page.halaman == 'hubungi' %} aria-current="page"{% endif %}><span class="ms">Hubungi</span><span class="en">Contact</span></a>
       <div class="lang" role="group" aria-label="Language / Bahasa">
         <button type="button" id="lang-ms" data-set="ms" aria-pressed="true">BM</button>
         <button type="button" id="lang-en" data-set="en" aria-pressed="false">EN</button>
@@ -31,9 +40,14 @@
 {%- for t in site.data.menu -%}
 {%- assign kini = '' -%}
 {%- if page.url == t.url -%}{%- assign kini = 'page' -%}{%- elsif page.tiang == t.id -%}{%- assign kini = 'true' -%}{%- else -%}{%- for a in t.anak -%}{%- if a.id and page.tiang == a.id -%}{%- assign kini = 'true' -%}{%- endif -%}{%- endfor -%}{%- endif %}
-          <li><a href="{{ t.url }}"{% if kini != '' %} aria-current="{{ kini }}"{% endif %}><span><span class="ms">{{ t.ms }}</span><span class="en">{{ t.en }}</span></span><small><span class="ms">{{ t.ket_ms }}</span><span class="en">{{ t.ket_en }}</span></small></a>
+          <li{% if t.anak %} class="ada-anak"{% endif %}><a href="{{ t.url }}"{% if kini != '' %} aria-current="{{ kini }}"{% endif %}><span><span class="ms">{{ t.ms }}</span><span class="en">{{ t.en }}</span></span><small><span class="ms">{{ t.ket_ms }}</span><span class="en">{{ t.ket_en }}</span></small></a>
 {%- if t.anak %}
-            <p class="drawer-anak">{% for a in t.anak %}<a href="{{ a.url }}"{% if page.url == a.url %} aria-current="page"{% endif %}><span class="ms">{{ a.ms | escape }}</span><span class="en">{{ a.en | escape }}</span></a>{% endfor %}</p>
+            <button type="button" class="buka" aria-expanded="false" aria-controls="laci-{{ t.id }}"><span class="sr"><span class="ms">Sub topik {{ t.ms }}</span><span class="en">{{ t.en }} subtopics</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <ul class="anak" id="laci-{{ t.id }}" hidden>
+{%- for a in t.anak %}
+              <li><a href="{{ a.url }}"{% if page.url == a.url %} aria-current="page"{% endif %}><span class="ms">{{ a.ms | escape }}</span><span class="en">{{ a.en | escape }}</span></a></li>
+{%- endfor %}
+            </ul>
 {%- endif %}</li>
 {%- endfor %}
         </ul>
@@ -43,7 +57,7 @@
           <button type="button" data-set="ms" aria-pressed="true">BM</button>
           <button type="button" data-set="en" aria-pressed="false">EN</button>
         </div>
-        <a class="btn btn-primary" href="/kerjasama/"><span class="ms">Hubungi</span><span class="en">Get in touch</span></a>
+        <a class="hubungi" href="/hubungi/"{% if page.halaman == 'hubungi' %} aria-current="page"{% endif %}><span class="ms">Hubungi</span><span class="en">Contact</span></a>
       </div>
     </div>
   </div>
