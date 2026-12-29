@@ -10,6 +10,9 @@
         <ul>
 {%- for t in site.data.menu %}
           <li><a href="{{ t.url }}"><span class="ms">{{ t.ms }}</span><span class="en">{{ t.en }}</span></a></li>
+{%- for a in t.anak %}{% unless a.kaki == false %}
+          <li><a href="{{ a.url }}"><span class="ms">{{ a.ms | escape }}</span><span class="en">{{ a.en | escape }}</span></a></li>
+{%- endunless %}{% endfor %}
 {%- endfor %}
         </ul>
       </div>

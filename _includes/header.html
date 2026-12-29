@@ -5,8 +5,10 @@
     <div class="head-right">
       <nav aria-label="Sections">
         <ul>
-{%- for t in site.data.menu %}
-          <li><a href="{{ t.url }}"{% if page.tiang == t.id %} aria-current="page"{% endif %}><span class="ms">{{ t.ms }}</span><span class="en">{{ t.en }}</span></a></li>
+{%- for t in site.data.menu -%}
+{%- assign kini = '' -%}
+{%- if page.url == t.url -%}{%- assign kini = 'page' -%}{%- elsif page.tiang == t.id -%}{%- assign kini = 'true' -%}{%- else -%}{%- for a in t.anak -%}{%- if a.id and page.tiang == a.id -%}{%- assign kini = 'true' -%}{%- endif -%}{%- endfor -%}{%- endif %}
+          <li><a href="{{ t.url }}"{% if kini != '' %} aria-current="{{ kini }}"{% endif %}><span class="ms">{{ t.ms }}</span><span class="en">{{ t.en }}</span></a></li>
 {%- endfor %}
         </ul>
       </nav>
@@ -26,12 +28,16 @@
     <div class="wrap">
       <nav aria-label="Menu">
         <ul>
-{%- for t in site.data.menu %}
-          <li><a href="{{ t.url }}"{% if page.tiang == t.id %} aria-current="page"{% endif %}><span><span class="ms">{{ t.ms }}</span><span class="en">{{ t.en }}</span></span><small><span class="ms">{{ t.ket_ms }}</span><span class="en">{{ t.ket_en }}</span></small></a></li>
+{%- for t in site.data.menu -%}
+{%- assign kini = '' -%}
+{%- if page.url == t.url -%}{%- assign kini = 'page' -%}{%- elsif page.tiang == t.id -%}{%- assign kini = 'true' -%}{%- else -%}{%- for a in t.anak -%}{%- if a.id and page.tiang == a.id -%}{%- assign kini = 'true' -%}{%- endif -%}{%- endfor -%}{%- endif %}
+          <li><a href="{{ t.url }}"{% if kini != '' %} aria-current="{{ kini }}"{% endif %}><span><span class="ms">{{ t.ms }}</span><span class="en">{{ t.en }}</span></span><small><span class="ms">{{ t.ket_ms }}</span><span class="en">{{ t.ket_en }}</span></small></a>
+{%- if t.anak %}
+            <p class="drawer-anak">{% for a in t.anak %}<a href="{{ a.url }}"{% if page.url == a.url %} aria-current="page"{% endif %}><span class="ms">{{ a.ms | escape }}</span><span class="en">{{ a.en | escape }}</span></a>{% endfor %}</p>
+{%- endif %}</li>
 {%- endfor %}
         </ul>
       </nav>
-      <p class="drawer-more"><a href="/aktiviti/"><span class="ms">Aktiviti</span><span class="en">Activities</span></a><a href="/soal-jawab/"><span class="ms">Soal Jawab</span><span class="en">Q&amp;A</span></a></p>
       <div class="drawer-foot">
         <div class="lang" role="group" aria-label="Language / Bahasa">
           <button type="button" data-set="ms" aria-pressed="true">BM</button>

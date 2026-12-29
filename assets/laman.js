@@ -424,7 +424,7 @@
   };
   btn.addEventListener('click', () => setOpen(drawer.hidden));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) { setOpen(false); btn.focus(); } });
-  window.addEventListener('resize', () => { if (!drawer.hidden && window.innerWidth > 1240) setOpen(false); });
+  window.addEventListener('resize', () => { if (!drawer.hidden && window.innerWidth > 1000) setOpen(false); });
 })();
 
 /* Utama: "Penulisan & aktiviti terpilih" adds the newest posts that have a picture (data/aktiviti.json) after the fixed article card. */
