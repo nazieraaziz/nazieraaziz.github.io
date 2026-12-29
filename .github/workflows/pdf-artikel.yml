@@ -1,0 +1,50 @@
+# Bina PDF (BM dan EN) apabila artikel diterbitkan atau diubah, kemudian simpan dalam pdf/artikel/.
+# Hanya artikel yang berubah dibina semula (scripts/artikel-pdf/cap-jari.json).
+name: Bina PDF artikel
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "artikel/**"
+      - "images/artikel/**"
+      - "scripts/artikel-pdf/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pdf-artikel
+  cancel-in-progress: false
+
+jobs:
+  bina:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Pasang alat
+        run: |
+          pip install beautifulsoup4 pillow pypdf cryptography
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Bina PDF
+        run: python scripts/artikel-pdf/bina.py
+      - name: Simpan jika ada perubahan
+        run: |
+          git add pdf/artikel scripts/artikel-pdf/cap-jari.json
+          if git diff --cached --quiet; then
+            echo "Tiada PDF baharu."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Bina PDF artikel"
+          git pull --rebase origin main
+          git push
