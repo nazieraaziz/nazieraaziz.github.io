@@ -1,0 +1,13 @@
+{%- comment -%} Butang muat turun dan kongsi PDF artikel. Muncul hanya jika PDF sudah dibina (scripts/artikel-pdf/bina.py). {%- endcomment -%}
+{%- assign pdf_slug = page.url | remove: '/artikel/' | remove: '/' -%}
+{%- assign pdf_bm = '/pdf/artikel/naziera-aziz-' | append: pdf_slug | append: '-bm.pdf' -%}
+{%- assign pdf_en = '/pdf/artikel/naziera-aziz-' | append: pdf_slug | append: '-en.pdf' -%}
+{%- assign ada_bm = site.static_files | where: 'path', pdf_bm | first -%}
+{%- assign ada_en = site.static_files | where: 'path', pdf_en | first -%}
+{%- if ada_bm and ada_en -%}
+<div class="pdf-artikel">
+  <div class="ms"><a class="btn btn-primary" href="{{ pdf_bm }}" download>Muat turun PDF</a><button class="btn btn-secondary" type="button" data-kongsi-pdf="{{ pdf_bm }}" data-tajuk="{{ page.title_ms | escape }}" hidden>Kongsi PDF</button></div>
+  <div class="en"><a class="btn btn-primary" href="{{ pdf_en }}" download>Download PDF</a><button class="btn btn-secondary" type="button" data-kongsi-pdf="{{ pdf_en }}" data-tajuk="{{ page.title_en | escape }}" hidden>Share PDF</button></div>
+  <p><span class="ms">© Naziera Aziz. Boleh dikongsi secara percuma tanpa diubah, dengan nama penulis dikekalkan.</span><span class="en">© Naziera Aziz. Free to share unchanged, with the author's name kept on it.</span></p>
+</div>
+{% endif -%}

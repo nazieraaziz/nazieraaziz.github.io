@@ -10,7 +10,12 @@
 
 {% include header.html %}
 {% include jalur.html %}
-{{ content | replace_first: '<main', '<main id="kandungan" tabindex="-1"' }}
+{%- assign isi = content | replace_first: '<main', '<main id="kandungan" tabindex="-1"' -%}
+{%- if page.tiang == 'artikel' and page.url contains '/artikel/' -%}
+{%- capture pdf_blok %}{% include artikel-pdf.html %}<p class="lead">{% endcapture -%}
+{%- assign isi = isi | replace_first: '<p class="lead">', pdf_blok -%}
+{%- endif %}
+{{ isi }}
 {% include footer.html %}
 </body>
 </html>

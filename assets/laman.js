@@ -702,3 +702,30 @@
   // Pautan dari luar ke #bahagian-n: sasaran baru wujud sekarang.
   if (/^#bahagian-\d+$/.test(location.hash)) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
 })();
+
+/* Kongsi PDF artikel: hantar fail PDF terus ke WhatsApp dan aplikasi lain. Butang kekal tersembunyi jika pelayar tidak menyokongnya. */
+(function () {
+  const butang = document.querySelectorAll('[data-kongsi-pdf]');
+  if (!butang.length || !navigator.canShare) return;
+  const jadiFail = (blob, url) => new File([blob], url.split('/').pop(), { type: 'application/pdf' });
+  if (!navigator.canShare({ files: [jadiFail(new Blob(['x']), 'x.pdf')] })) return;
+  butang.forEach(b => {
+    let fail = null;
+    b.hidden = false;
+    b.addEventListener('click', async () => {
+      const url = b.dataset.kongsiPdf;
+      b.disabled = true;
+      try {
+        if (!fail) {
+          const r = await fetch(url);
+          if (!r.ok) throw new Error('PDF ' + r.status);
+          fail = jadiFail(await r.blob(), url);
+        }
+        await navigator.share({ files: [fail], title: b.dataset.tajuk });
+      } catch (e) {
+        // AbortError: pengguna menutup menu kongsi. Selain itu, buka PDF supaya masih boleh dikongsi.
+        if (e.name !== 'AbortError') location.href = url;
+      } finally { b.disabled = false; }
+    });
+  });
+})();
