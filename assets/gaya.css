@@ -519,7 +519,6 @@ section.block .sect-h { font-size: clamp(2.5rem, 5vw, 3.5rem); line-height: 1.08
 .ig-table td { font-variant-numeric: tabular-nums; }
 .ig-table tbody tr:last-child > * { border-bottom: 0; }
 .teks-rata .ig-list li, .teks-rata .ig-limits li { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
-@media (max-width: 359px) { .teks-rata .ig-list li, .teks-rata .ig-limits li { text-align: left; } }
 .block.ig.teks-rata .content > p.brand:not(.status), .block.ig.teks-rata .content > p.lead:not(.status) { text-align: left; }
 
 /* Footer */
@@ -542,16 +541,16 @@ section.block .sect-h { font-size: clamp(2.5rem, 5vw, 3.5rem); line-height: 1.08
 .artikel-gambar img { display: block; width: 100%; height: auto; border-radius: var(--r-m); border: 1px solid var(--line); }
 .artikel-tutup { font-weight: 600; color: var(--head); }
 .artikel-gambar.tegak img { max-width: 30rem; margin-inline: auto; }
-/* Teks rata kiri-kanan (justify) secara lalai untuk semua artikel dan panduan (<section class="block guide">).
-   Kelas teks-rata masih boleh digunakan untuk halaman lain. */
-.guide .content > p:not(.status):not(.artikel-tutup):not(.note):not(.crumb),
-.guide .langkah p, .guide .findings li,
+/* Teks rata kiri-kanan (justify) secara lalai untuk semua artikel dan panduan (<section class="block guide">), pada semua
+   saiz skrin: setiap perenggan, senarai, rujukan, nota dan kad. Artikel baharu ikut sendiri, tiada kelas perlu ditambah.
+   Pembaca masih boleh memilih rata kiri dalam Tetapan bacaan. Kelas teks-rata boleh digunakan untuk halaman lain. */
+.guide .content p, .guide .content li,
 .teks-rata .content > p:not(.status):not(.artikel-tutup):not(.note), .teks-rata .langkah p {
   text-align: justify; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word;
 }
-/* Skrin sangat sempit: rata kiri supaya tiada jarak besar antara perkataan */
-@media (max-width: 359px) {
-  .guide .content > p, .guide .langkah p, .guide .findings li, .teks-rata .content > p, .teks-rata .langkah p { text-align: left; }
+/* Baris pendek, butang, kotak "Dalam halaman ini" dan kad cetak kekal rata kiri */
+.guide .content .status, .guide .content .artikel-tutup, .guide .content .pdf-artikel p, .guide .content .isi li, .guide .content .kad-rpi :is(p, li) {
+  text-align: left; hyphens: manual; -webkit-hyphens: manual;
 }
 
 /* Butang PDF artikel (_includes/artikel-pdf.html) */
@@ -578,7 +577,6 @@ section.block .sect-h { font-size: clamp(2.5rem, 5vw, 3.5rem); line-height: 1.08
 /* Akses & Peluang: senarai langkah bernombor */
 .langkah-ringkas { margin: 0; padding-left: 1.4rem; display: grid; gap: .75rem; }
 .langkah-ringkas li::marker { color: var(--accent); font-weight: 700; }
-.guide .langkah-ringkas li { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 
 /* Tanda [SAHKAN] dan "Akan datang" */
 .tanda-sahkan, .tanda-datang { display: inline-block; font: 600 .7rem/1.4 var(--body); letter-spacing: .06em; text-transform: uppercase; padding: .1rem .45rem; border-radius: 999px; vertical-align: .1em; }

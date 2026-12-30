@@ -63,9 +63,9 @@ figure.tegak img { max-height: 250mm; }
 .hak h2 { margin: 0 0 2mm; font-size: 13pt; }
 .hak p { margin-bottom: 2mm; }
 .hak p:last-child { margin: 0; overflow-wrap: anywhere; }
-/* Teks rata kiri dan kanan. Tajuk, rujukan dan baris petikan (pautan panjang) kekal rata kiri. */
+/* Teks rata kiri dan kanan. Tajuk dan baris petikan (pautan panjang) kekal rata kiri. */
 p, li { text-align: justify; hyphens: auto; }
-.status, .artikel-tutup, .refs li, .hak p:last-child { text-align: left; hyphens: manual; }
+.status, .artikel-tutup, .hak p:last-child { text-align: left; hyphens: manual; }
 """
 
 INFINITI = '<svg viewBox="0 0 200 110" aria-hidden="true"><path d="M100 55C125 15 180 15 180 55S125 95 100 55 20 95 20 55 75 15 100 55Z" fill="none" stroke="#7A244F" stroke-width="15"/></svg>'
