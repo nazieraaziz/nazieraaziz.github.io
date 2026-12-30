@@ -74,13 +74,13 @@ def notis(bhs, tajuk, url, hari, bulan, tahun):
     pautan = f'<a href="{url}">{url}</a>'
     if bhs == 'ms':
         return f"""<section class="hak"><h2>Hak cipta dan cara berkongsi</h2>
-<p><b>Hak cipta teks © {tahun} Naziera Aziz. Hak cipta terpelihara.</b> Karya ini dilindungi di bawah Akta Hak Cipta 1987 (Malaysia).</p>
+<p><b>Teks © Naziera Aziz. Hak cipta terpelihara.</b> Karya ini dilindungi di bawah Akta Hak Cipta 1987 (Malaysia).</p>
 <p><b>Boleh:</b> berkongsi PDF ini secara percuma, dengan syarat fail ini lengkap, tidak diubah, dan nama penulis serta pautan asal dikekalkan. Petikan pendek juga boleh digunakan jika sumbernya dinyatakan.</p>
 <p><b>Perlu kebenaran bertulis:</b> menerbitkan semula artikel ini di tempat lain, mengubah atau menterjemahkannya, atau menggunakannya untuk jualan. Menerbitkannya atas nama orang lain tidak dibenarkan. Untuk memohon kebenaran, e-mel {emel}.</p>
 <p>Poster dan infografik dihasilkan dengan bantuan AI. Kredit: <a href="{LAMAN}/rujukan/">nazieraaziz.com/rujukan</a>.</p>
 <p><b>Cara memetik:</b> Naziera Aziz. ({tahun}, {bulan} {hari}). <i>{t}</i>. {pautan}</p></section>"""
     return f"""<section class="hak"><h2>Copyright and sharing</h2>
-<p><b>Text copyright © {tahun} Naziera Aziz. All rights reserved.</b> This work is protected under the Copyright Act 1987 (Malaysia).</p>
+<p><b>Text © Naziera Aziz. All rights reserved.</b> This work is protected under the Copyright Act 1987 (Malaysia).</p>
 <p><b>You may:</b> share this PDF for free, as long as the file is complete and unchanged, and the author's name and original link stay on it. Short quotations are also fine if you credit the source.</p>
 <p><b>Written permission needed:</b> republishing this article elsewhere, changing or translating it, or using it for sale. Publishing it under someone else's name is not allowed. To ask for permission, email {emel}.</p>
 <p>Posters and infographics were made with the help of AI. Credits: <a href="{LAMAN}/rujukan/">nazieraaziz.com/rujukan</a>.</p>
